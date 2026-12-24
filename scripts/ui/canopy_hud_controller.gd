@@ -1,31 +1,38 @@
 class_name CanopyHUDController
 extends Control
 ## Mobile-first Interactive HUD Overlay for Canopy of Salt & Glass.
-## Provides touch-friendly drawers for:
+## Provides touch-friendly drawers & controls for:
 ## - Branching NPC Dialogues (with Reactive Posture badges)
 ## - Active Storylets, Status Quests & Surprise Events
 ## - Archipelago Travel & Reactive Public Transit Routes
 ## - Lore Codex, World Variables & Active World Mutations
-## - Living Bio-Silicon Crafting Recipes
+## - Living Bio-Silicon Crafting & Vehicle Fleet Inspection
+## - Non-Violent Solarpunk Encounter Pacification Modal
+## - Touch Virtual Joystick + Jump/Solar-Glide Button
 
 signal location_travel_requested(location_id: String, via_transit_route: Dictionary)
 signal dialogue_requested(dialogue_id: String, npc_id: String)
 signal storylet_choice_selected(storylet_id: String, choice_id: String)
+signal crafting_requested(item_id: String)
+signal encounter_resolve_requested(enemy_id: String)
+signal jump_or_glide_pressed()
+signal joystick_moved(vec: Vector2)
 
 var _action_bar: HBoxContainer
 var _events_button: Button
+var _glide_button: Button
 var _drawer_panel: PanelContainer
 var _drawer_title: Label
 var _drawer_body: VBoxContainer
 var _close_button: Button
-
-var _active_dialogue_npc_id: String = ""
+var _joystick: TouchJoystickPad
 
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_build_quick_action_bar()
+	_build_touch_controls()
 	_build_drawer_panel()
 
 
@@ -45,18 +52,43 @@ func _build_quick_action_bar() -> void:
 
 	var btn_travel := Button.new()
 	btn_travel.text = "Travel & Transit"
-	btn_travel.pressed.connect(func(): emit_signal(&"location_travel_requested", "__OPEN_DRAWER__", {}))
+	btn_travel.pressed.connect(func(): location_travel_requested.emit("__OPEN_DRAWER__", {}))
 	_action_bar.add_child(btn_travel)
 
 	_events_button = Button.new()
 	_events_button.text = "Stories & Events"
-	_events_button.pressed.connect(func(): emit_signal(&"storylet_choice_selected", "__OPEN_DRAWER__", ""))
+	_events_button.pressed.connect(func(): storylet_choice_selected.emit("__OPEN_DRAWER__", ""))
 	_action_bar.add_child(_events_button)
 
 	var btn_codex := Button.new()
 	btn_codex.text = "World & NPCs"
-	btn_codex.pressed.connect(func(): emit_signal(&"dialogue_requested", "__OPEN_CODEX__", ""))
+	btn_codex.pressed.connect(func(): dialogue_requested.emit("__OPEN_CODEX__", ""))
 	_action_bar.add_child(btn_codex)
+
+	var btn_craft := Button.new()
+	btn_craft.text = "Craft & Fleet"
+	btn_craft.pressed.connect(func(): crafting_requested.emit("__OPEN_DRAWER__"))
+	_action_bar.add_child(btn_craft)
+
+	_glide_button = Button.new()
+	_glide_button.text = "Jump / Solar Glide"
+	_glide_button.pressed.connect(func(): jump_or_glide_pressed.emit())
+	_action_bar.add_child(_glide_button)
+
+
+func _build_touch_controls() -> void:
+	_joystick = TouchJoystickPad.new()
+	_joystick.name = "TouchJoystickPad"
+	_joystick.anchor_left = 0.0
+	_joystick.anchor_top = 1.0
+	_joystick.anchor_right = 0.0
+	_joystick.anchor_bottom = 1.0
+	_joystick.offset_left = 22.0
+	_joystick.offset_top = -270.0
+	_joystick.offset_right = 162.0
+	_joystick.offset_bottom = -130.0
+	_joystick.joystick_changed.connect(func(v: Vector2): joystick_moved.emit(v))
+	add_child(_joystick)
 
 
 func _build_drawer_panel() -> void:
@@ -69,7 +101,7 @@ func _build_drawer_panel() -> void:
 	_drawer_panel.anchor_bottom = 1.0
 	_drawer_panel.offset_left = 16.0
 	_drawer_panel.offset_top = 64.0
-	_drawer_panel.offset_right = 470.0
+	_drawer_panel.offset_right = 490.0
 	_drawer_panel.offset_bottom = -124.0
 	add_child(_drawer_panel)
 
@@ -108,6 +140,17 @@ func close_drawer() -> void:
 func update_events_badge(count: int) -> void:
 	if _events_button != null:
 		_events_button.text = "Stories & Events (%d)" % count
+
+
+func update_glide_badge(is_gliding: bool, is_submerged: bool) -> void:
+	if _glide_button == null:
+		return
+	if is_submerged:
+		_glide_button.text = "Surface / Swim Up"
+	elif is_gliding:
+		_glide_button.text = "Fold Solar Wings"
+	else:
+		_glide_button.text = "Jump / Solar Glide"
 
 
 func show_dialogue_node(dlg_node: Dictionary, npc_name: String, posture_label: String) -> void:
@@ -227,6 +270,81 @@ func show_storylets_drawer(storylets: Array) -> void:
 				storylet_choice_selected.emit(sid, cid)
 			)
 			_drawer_body.add_child(cbtn)
+
+
+func show_crafting_and_fleet_drawer(crafting: ModBioCrafting, inventory: Array, vehicles_by_id: Dictionary) -> void:
+	_open_drawer("Bio-Silicon Crafting & Pelagic Vehicle Fleet")
+
+	var inv_lbl := Label.new()
+	inv_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	inv_lbl.text = "Carried Gear (%d): %s" % [inventory.size(), ", ".join(inventory)]
+	_drawer_body.add_child(inv_lbl)
+
+	var h1 := Label.new()
+	h1.text = "Craftable Bio-Silicon Blueprints:"
+	_drawer_body.add_child(h1)
+
+	for item_id in crafting.items_by_id.keys():
+		var it: Dictionary = crafting.items_by_id[item_id]
+		var rec: Array = it.get("crafting_recipe", [])
+		if rec.is_empty():
+			continue
+		var can_make := crafting.can_craft_item(str(item_id), inventory)
+		var btn := Button.new()
+		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		btn.disabled = not can_make
+		btn.text = "%s%s (%s)" % [
+			"[Craft] " if can_make else "[Need Mats] ",
+			str(it.get("name", item_id)),
+			" + ".join(rec),
+		]
+		var iid := str(item_id)
+		btn.pressed.connect(func():
+			close_drawer()
+			crafting_requested.emit(iid)
+		)
+		_drawer_body.add_child(btn)
+
+	var h2 := Label.new()
+	h2.text = "Pelagic Crown Fleet (%d Craft):" % vehicles_by_id.size()
+	_drawer_body.add_child(h2)
+	for vid in vehicles_by_id.keys():
+		var v: Dictionary = vehicles_by_id[vid]
+		var vl := Label.new()
+		vl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		vl.text = "- %s [T%d %s | +%dm / -%dm]" % [
+			str(v.get("name", vid)),
+			int(v.get("tier", 1)),
+			str(v.get("vehicle_class", "")),
+			int(v.get("max_altitude_m", 0)),
+			int(v.get("max_depth_m", 0)),
+		]
+		_drawer_body.add_child(vl)
+
+
+func show_encounter_modal(enemy: Dictionary, resolution_check: Dictionary) -> void:
+	_open_drawer("Non-Violent Encounter — %s" % str(enemy.get("name", "")))
+
+	var lore_lbl := Label.new()
+	lore_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	lore_lbl.text = "Origin: %s\n\nBehavior: %s\n\nSolarpunk Resolution: %s" % [
+		str(enemy.get("lore_origin", "")),
+		str(enemy.get("behavior_pattern", "")),
+		str(enemy.get("non_lethal_resolution", "")),
+	]
+	_drawer_body.add_child(lore_lbl)
+
+	var can_resolve := bool(resolution_check.get("ok", false))
+	var btn := Button.new()
+	btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	btn.disabled = not can_resolve
+	btn.text = "Execute Non-Lethal Resolution (%s)" % ", ".join(resolution_check.get("matched_countermeasures", [])) if can_resolve else "Missing Countermeasure: %s" % ", ".join(enemy.get("countermeasure_items", []))
+	var eid := str(enemy.get("id", ""))
+	btn.pressed.connect(func():
+		close_drawer()
+		encounter_resolve_requested.emit(eid)
+	)
+	_drawer_body.add_child(btn)
 
 
 func show_world_codex_drawer(

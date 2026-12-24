@@ -1,10 +1,18 @@
 extends Node3D
 ## Standalone Entry Scene Controller for Canopy of Salt & Glass.
-## Wires the native Rust ChronicleRuntime, procedural 3D Inner Canopy vertical slice,
-## surfacing Archive Whale Cetacea-IX, mobile CanopyHUDController, ReactiveWorldDirector,
-## all 4 Tier-3 Gameplay Modules, and dynamic 4-slot solarpunk atmosphere lighting.
+## Wires the native Rust ChronicleRuntime, InnerCanopyWorld + ArchipelagoRegionBuilder
+## (all 8 regions / 38 zones), surfacing Archive Whale Cetacea-IX, CanopyPlayerController
+## (solar-wing gliding + thermal updrafts + diving), AcousticChimeSynth, mobile
+## CanopyHUDController, ReactiveWorldDirector, and all 4 Tier-3 Gameplay Modules.
 
 const WORLD_PATH := "res://world/world.json"
+const INNER_CANOPY_3D_ZONES := [
+	"mangrove_terrace",
+	"glass_spire_rooftops",
+	"luminous_kelp_reef",
+	"sunken_atrium",
+	"cetacea_surfacing_berth",
+]
 
 @onready var title_label: Label = $HUD/TopBar/TitleLabel
 @onready var status_label: Label = $HUD/TopBar/StatusLabel
@@ -12,10 +20,12 @@ const WORLD_PATH := "res://world/world.json"
 @onready var patron_button: Button = $HUD/BottomBar/PatronButton
 @onready var world_env: WorldEnvironment = $Environment/WorldEnvironment
 @onready var sun_light: DirectionalLight3D = $Environment/SunLight
-@onready var player_body: CharacterBody3D = $Player
+@onready var player_body: CanopyPlayerController = $Player
 
 var reactive_director: ReactiveWorldDirector
 var inner_canopy: InnerCanopyWorld
+var outer_regions: ArchipelagoRegionBuilder
+var acoustic_synth: AcousticChimeSynth
 var canopy_hud: CanopyHUDController
 var mod_skiff_glider: ModSkiffAndGlider
 var mod_diving_salvage: ModDivingSalvage
@@ -25,6 +35,7 @@ var mod_ecology_web: ModEcologyWeb
 var current_location_id: String = "mangrove_terrace"
 var cached_world_vars: Dictionary = {}
 var dialogue_by_npc: Dictionary = {}
+var player_inventory: Array[String] = []
 
 
 func _ready() -> void:
@@ -32,17 +43,39 @@ func _ready() -> void:
 	reactive_director.name = "ReactiveWorldDirector"
 	add_child(reactive_director)
 
+	acoustic_synth = AcousticChimeSynth.new()
+	acoustic_synth.name = "AcousticChimeSynth"
+	add_child(acoustic_synth)
+
 	inner_canopy = InnerCanopyWorld.new()
 	inner_canopy.name = "InnerCanopyWorld"
 	inner_canopy.interactable_activated.connect(_on_3d_interactable_activated)
 	add_child(inner_canopy)
+
+	outer_regions = ArchipelagoRegionBuilder.new()
+	outer_regions.name = "ArchipelagoRegionBuilder"
+	outer_regions.interactable_activated.connect(_on_3d_interactable_activated)
+	add_child(outer_regions)
 
 	canopy_hud = CanopyHUDController.new()
 	canopy_hud.name = "CanopyHUDController"
 	canopy_hud.location_travel_requested.connect(_on_hud_travel_requested)
 	canopy_hud.dialogue_requested.connect(_on_hud_dialogue_requested)
 	canopy_hud.storylet_choice_selected.connect(_on_hud_storylet_selected)
+	canopy_hud.crafting_requested.connect(_on_hud_crafting_requested)
+	canopy_hud.encounter_resolve_requested.connect(_on_hud_encounter_resolve)
+	canopy_hud.jump_or_glide_pressed.connect(_on_hud_jump_or_glide)
+	canopy_hud.joystick_moved.connect(_on_hud_joystick_moved)
 	$HUD.add_child(canopy_hud)
+
+	if player_body != null:
+		player_body.glide_state_changed.connect(func(g: bool):
+			if canopy_hud != null:
+				canopy_hud.update_glide_badge(g, player_body.is_submerged_zone)
+		)
+		player_body.thermal_entered.connect(func(tid: String):
+			log_box.append_text("[color=#9bf6ff]Caught sunlit thermal updraft (%s)![/color]\n" % tid)
+		)
 
 	mod_skiff_glider = ModSkiffAndGlider.new()
 	mod_diving_salvage = ModDivingSalvage.new()
@@ -75,6 +108,10 @@ func _on_world_loaded(world_id: String, manifest: Dictionary) -> void:
 		if typeof(wv) == TYPE_DICTIONARY and wv.has("id"):
 			cached_world_vars[str(wv["id"])] = wv.get("initial")
 
+	player_inventory.clear()
+	for item_id in manifest.get("starting_items", []):
+		player_inventory.append(str(item_id))
+
 	dialogue_by_npc.clear()
 	for dlg in ChronicleRuntime.cartridge_preview.get("dialogues", []):
 		if typeof(dlg) == TYPE_DICTIONARY and dlg.has("npc_id") and dlg.has("id"):
@@ -84,7 +121,7 @@ func _on_world_loaded(world_id: String, manifest: Dictionary) -> void:
 	var mode := "Native Rust GDExtension" if ChronicleRuntime.is_native_rust_active() else "Preview"
 	var loc_count: int = manifest.get("locations", []).size()
 	log_box.clear()
-	log_box.append_text("[b]%s[/b] (%s)\n[b]Modules:[/b] %s\n[b]Pelagic Crown:[/b] %d zones | %d transit routes | 4 playable 3D Inner Canopy zones\n" % [
+	log_box.append_text("[b]%s[/b] (%s)\n[b]Modules:[/b] %s\n[b]Pelagic Crown:[/b] %d zones | %d transit routes | All 8 Regions playable in 3D\n" % [
 		manifest.get("title", world_id),
 		mode,
 		", ".join(manifest.get("enabled_modules", [])),
@@ -97,6 +134,8 @@ func _on_world_loaded(world_id: String, manifest: Dictionary) -> void:
 
 func _on_time_changed(_day: int, slot: String) -> void:
 	_apply_atmosphere_for_slot(slot)
+	if not (current_location_id in INNER_CANOPY_3D_ZONES):
+		_rebuild_outer_stage(current_location_id)
 	_refresh_status_bar()
 
 
@@ -116,6 +155,8 @@ func _refresh_status_bar() -> void:
 	]
 	if canopy_hud != null:
 		canopy_hud.update_events_badge(storylets.size())
+		if player_body != null:
+			canopy_hud.update_glide_badge(player_body.is_gliding, player_body.is_submerged_zone)
 
 
 func _on_3d_interactable_activated(item: CanopyInteractable) -> void:
@@ -124,9 +165,13 @@ func _on_3d_interactable_activated(item: CanopyInteractable) -> void:
 			var dlg_id := item.aux_id if not item.aux_id.is_empty() else str(dialogue_by_npc.get(item.target_id, ""))
 			if not dlg_id.is_empty():
 				_open_dialogue(dlg_id, item.target_id)
+			else:
+				var npc_rec: Dictionary = reactive_director.npcs_by_id.get(item.target_id, {})
+				log_box.append_text("[b]%s:[/b] %s\n" % [str(npc_rec.get("name", item.target_id)), str(npc_rec.get("bio", ""))])
 		"chime":
 			var tool := item.aux_id if not item.aux_id.is_empty() else "tuning_fork_chime"
-			log_box.append_text("[color=#80ffdb]Struck %s...[/color]\n" % item.display_name)
+			var freq := acoustic_synth.play_chime_note(item.target_id)
+			log_box.append_text("[color=#80ffdb]Struck %s (%.1f Hz)...[/color]\n" % [item.display_name, freq])
 			mod_skiff_glider.tune_chime(item.target_id, tool)
 		"kelp":
 			var tool := item.aux_id if not item.aux_id.is_empty() else "kelp_harvester_shears"
@@ -137,7 +182,13 @@ func _on_3d_interactable_activated(item: CanopyInteractable) -> void:
 			var spore := item.aux_id if not item.aux_id.is_empty() else "coral_spore_ampoule"
 			mod_ecology_web.plant_coral(item.target_id, spore)
 		"lore_clue":
+			acoustic_synth.play_lore_awakened()
 			ChronicleRuntime.discover_lore(item.target_id)
+		"encounter":
+			var enm: Dictionary = reactive_director.enemies_by_id.get(item.target_id, {})
+			if not enm.is_empty():
+				var res := reactive_director.resolve_non_lethal_encounter(item.target_id, player_inventory)
+				canopy_hud.show_encounter_modal(enm, res)
 		"zone_portal":
 			_travel_to_location(item.target_id, {})
 	_refresh_status_bar()
@@ -171,6 +222,38 @@ func _on_hud_storylet_selected(storylet_id: String, choice_id: String) -> void:
 	_refresh_status_bar()
 
 
+func _on_hud_crafting_requested(item_id: String) -> void:
+	if item_id == "__OPEN_DRAWER__":
+		canopy_hud.show_crafting_and_fleet_drawer(mod_bio_crafting, player_inventory, reactive_director.vehicles_by_id)
+		return
+	if mod_bio_crafting.can_craft_item(item_id, player_inventory):
+		player_inventory.append(item_id)
+		log_box.append_text("[color=#a3f7bf][Bio-Crafted] %s[/color]\n" % item_id)
+
+
+func _on_hud_encounter_resolve(enemy_id: String) -> void:
+	var res := reactive_director.resolve_non_lethal_encounter(enemy_id, player_inventory)
+	if bool(res.get("ok", false)):
+		acoustic_synth.play_lore_awakened()
+		log_box.append_text("[color=#7bf1a8][Non-Lethal Resolution] %s: %s[/color]\n" % [
+			str(res.get("enemy_name", enemy_id)),
+			str(res.get("non_lethal_resolution", "")),
+		])
+		for drop_id in res.get("drops", []):
+			if not (str(drop_id) in player_inventory):
+				player_inventory.append(str(drop_id))
+
+
+func _on_hud_jump_or_glide() -> void:
+	if player_body != null:
+		player_body.trigger_jump_or_glide()
+
+
+func _on_hud_joystick_moved(vec: Vector2) -> void:
+	if player_body != null:
+		player_body.set_virtual_joystick_vector(vec)
+
+
 func _open_dialogue(dialogue_id: String, npc_id: String) -> void:
 	var dlg: Variant = ChronicleRuntime.start_dialogue(dialogue_id)
 	if typeof(dlg) != TYPE_DICTIONARY or dlg.is_empty():
@@ -196,9 +279,35 @@ func _travel_to_location(destination_id: String, via_transit_route: Dictionary) 
 
 
 func _sync_player_to_location(location_id: String) -> void:
-	if player_body != null and inner_canopy != null:
+	if player_body == null:
+		return
+	player_body.clear_thermal_columns()
+	var loc_meta: Dictionary = reactive_director.locations_by_id.get(location_id, {})
+	var elev := int(loc_meta.get("elevation_m", 0))
+	player_body.set_submerged_zone(elev < -15 and location_id != "sunken_atrium")
+
+	if location_id in INNER_CANOPY_3D_ZONES:
+		outer_regions.clear_stage()
+		# Inner Canopy thermal updraft linking Mangrove Terrace up toward Glass Spire Rooftops
+		player_body.register_thermal_column("inner_canopy_spire_draft", Vector3(0.0, 0.0, -18.0), 5.0, 10.5, 19.0)
 		player_body.global_position = inner_canopy.get_spawn_position(location_id)
-		player_body.velocity = Vector3.ZERO
+	else:
+		_rebuild_outer_stage(location_id)
+		player_body.global_position = outer_regions.get_stage_spawn_position()
+	player_body.velocity = Vector3.ZERO
+
+
+func _rebuild_outer_stage(location_id: String) -> void:
+	var loc_meta: Dictionary = reactive_director.locations_by_id.get(location_id, {"id": location_id, "name": location_id})
+	var npcs_here := ChronicleRuntime.get_scheduled_npcs_for_location(location_id)
+	var enemies_here: Array = []
+	var slot := ChronicleRuntime.current_time_slot
+	for enm in reactive_director.enemies_by_id.values():
+		if typeof(enm) != TYPE_DICTIONARY:
+			continue
+		if location_id in enm.get("habitat_locations", []) and slot in enm.get("active_time_slots", []):
+			enemies_here.append(enm)
+	outer_regions.load_outer_location(loc_meta, npcs_here, enemies_here, cached_world_vars, dialogue_by_npc, player_body)
 
 
 func _on_action_reported(report: Dictionary) -> void:
@@ -215,12 +324,16 @@ func _on_silent_lore_awakened(trigger: Dictionary) -> void:
 	])
 	if trig_id == "silent_archive_whale_song":
 		cached_world_vars["archive_whale_surfaced"] = true
+		acoustic_synth.play_whale_song()
 		if inner_canopy != null:
 			inner_canopy.surface_archive_whale()
 	elif trig_id == "silent_kelp_blight_trigger":
 		cached_world_vars["kelp_blight_active"] = true
+		acoustic_synth.play_lore_awakened()
 		if inner_canopy != null:
 			inner_canopy.set_kelp_blight_visual(true)
+	else:
+		acoustic_synth.play_lore_awakened()
 
 
 func _on_plot_twist_revealed(twist_id: String) -> void:

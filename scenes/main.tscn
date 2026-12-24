@@ -1,7 +1,7 @@
 [gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/game_main.gd" id="1_main"]
-[ext_resource type="Script" path="res://addons/chronicle_engine/scripts/player/hybrid_touch_controller.gd" id="2_player"]
+[ext_resource type="Script" path="res://scripts/player/canopy_player_controller.gd" id="2_player"]
 [ext_resource type="Shader" path="res://addons/chronicle_engine/shaders/stylized_world.gdshader" id="3_world_shader"]
 [ext_resource type="Shader" path="res://addons/chronicle_engine/shaders/stylized_water.gdshader" id="4_water_shader"]
 

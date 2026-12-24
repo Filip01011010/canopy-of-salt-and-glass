@@ -1,0 +1,59 @@
+name: Build Android Debug APK (Godot 4.7.2 + Rust GDExtension)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17 & Android SDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Verify Lore DB & Cartridge Consistency
+        run: python3 lore/verify_lore.py --summary
+
+      - name: Download Godot 4.7.2-stable & Export Templates
+        run: |
+          mkdir -p /tmp/godot "$HOME/.local/share/godot/export_templates/4.7.2.stable"
+          curl -fsSL -o /tmp/godot.zip "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          chmod +x /tmp/godot/Godot_v4.7.2-stable_linux.x86_64
+
+          curl -fsSL -o /tmp/templates.tpz "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_export_templates.tpz"
+          unzip -q /tmp/templates.tpz -d /tmp/tpl_extract
+          mv /tmp/tpl_extract/templates/* "$HOME/.local/share/godot/export_templates/4.7.2.stable/"
+
+      - name: Generate CI Debug Keystore & Configure Export Preset
+        run: |
+          mkdir -p "$HOME/.android" build
+          keytool -genkey -v -keystore "$HOME/.android/debug.keystore" \
+            -storepass android -alias androiddebugkey -keypass android \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
+          sed -i "s|/home/antigravity/.android/debug.keystore|$HOME/.android/debug.keystore|g" export_presets.cfg
+
+      - name: Import project & Run Live Rust GDExtension Tests
+        run: |
+          /tmp/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --import --quit || true
+          /tmp/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --path . -s res://tests/run_game_tests.gd
+
+      - name: Export Signed Android Debug APK (arm64-v8a + armeabi-v7a)
+        run: |
+          /tmp/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --export-debug "Android" build/canopy-of-salt-and-glass-debug.apk
+          ls -lh build/canopy-of-salt-and-glass-debug.apk
+
+      - name: Upload Android APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: canopy-of-salt-and-glass-debug-apk
+          path: build/canopy-of-salt-and-glass-debug.apk

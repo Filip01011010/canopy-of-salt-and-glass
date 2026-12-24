@@ -1,5 +1,6 @@
 extends SceneTree
-## Game-specific Godot 4.7.2 + Live Native Rust GDExtension End-to-End Test for Canopy of Salt & Glass.
+## Comprehensive Multi-Act Godot 4.7.2 + Live Native Rust GDExtension End-to-End Test Suite
+## for Canopy of Salt & Glass.
 ## Run with: godot --headless --path . -s res://tests/run_game_tests.gd
 
 func _init() -> void:
@@ -22,10 +23,10 @@ func _run() -> void:
 		if runtime.active_world_id != "canopy_of_salt_and_glass":
 			failures.append("Expected world_id 'canopy_of_salt_and_glass', got '%s'" % runtime.active_world_id)
 
-		# 1. Verify ReactiveWorldDirector & all 4 Tier-3 modules loaded cleanly
+		# 1. Verify ReactiveWorldDirector, Transit Disruptions, NPC Postures & Continuity Contracts
 		var director := inst.get_node_or_null("ReactiveWorldDirector")
 		if director == null:
-			failures.append("ReactiveWorldDirector child missing from GameMain")
+			failures.append("ReactiveWorldDirector missing from GameMain")
 		else:
 			if director.locations_by_id.size() < 38:
 				failures.append("Expected 38+ locations in ReactiveWorldDirector, got %d" % director.locations_by_id.size())
@@ -44,8 +45,33 @@ func _run() -> void:
 			var encounter: Dictionary = director.resolve_non_lethal_encounter("enm_violet_blight_bloom", ["counterphase_resonator"])
 			if not bool(encounter.get("ok", false)):
 				failures.append("Expected counterphase_resonator to resolve enm_violet_blight_bloom non-lethally")
+			var final_boss: Dictionary = director.resolve_non_lethal_encounter("enm_boss_echo_one_aegis", ["vane_harmonic_key", "tuning_fork_chime"])
+			if not bool(final_boss.get("ok", false)):
+				failures.append("Expected vane_harmonic_key to resolve Echo-One non-lethally")
 
-		# 1b. Verify 3D Inner Canopy Vertical Slice & HUD Overlay built cleanly
+		# 2. Verify CanopyPlayerController (gliding, thermal lift, underwater dive) & AcousticChimeSynth
+		var player := inst.get_node_or_null("Player")
+		if player == null or not (player is CanopyPlayerController):
+			failures.append("Player node must use CanopyPlayerController")
+		else:
+			player.global_position = Vector3(0.0, 5.0, -18.0)
+			player.trigger_jump_or_glide()
+			if not player.is_gliding:
+				failures.append("Expected player to deploy solar wings when airborne")
+			player.set_submerged_zone(true)
+			if player.is_gliding or not player.is_submerged_zone:
+				failures.append("Submerging should fold solar wings and activate dive mode")
+			player.set_submerged_zone(false)
+
+		var synth := inst.get_node_or_null("AcousticChimeSynth")
+		if synth == null:
+			failures.append("AcousticChimeSynth missing from GameMain")
+		else:
+			var f_c5: float = synth.play_chime_note("spire_high_c")
+			if absf(f_c5 - 523.25) > 0.1:
+				failures.append("Expected spire_high_c = 523.25 Hz, got %.2f" % f_c5)
+
+		# 3. Verify 3D Inner Canopy Vertical Slice, Touch Joystick & HUD Overlay
 		var canopy_world := inst.get_node_or_null("InnerCanopyWorld")
 		if canopy_world == null:
 			failures.append("InnerCanopyWorld 3D builder missing from GameMain")
@@ -53,17 +79,29 @@ func _run() -> void:
 			for zone_node in ["Zone_MangroveTerrace", "Zone_GlassSpireRooftops", "Zone_LuminousKelpReef", "Zone_SunkenAtrium", "ArchiveWhale_CetaceaIX"]:
 				if canopy_world.get_node_or_null(zone_node) == null:
 					failures.append("Missing 3D zone node '%s' inside InnerCanopyWorld" % zone_node)
-		if inst.get_node_or_null("HUD/CanopyHUDController") == null:
-			failures.append("CanopyHUDController missing under HUD")
+		var hud_ctrl := inst.get_node_or_null("HUD/CanopyHUDController")
+		if hud_ctrl == null or hud_ctrl.get_node_or_null("TouchJoystickPad") == null:
+			failures.append("CanopyHUDController or TouchJoystickPad missing under HUD")
 
-		# 2. Verify Bio-Crafting recipe loader
+		# 4. Verify Outer Archipelago 3D Region Builder across Acts II-V
+		var outer := inst.get_node_or_null("ArchipelagoRegionBuilder")
+		if outer == null:
+			failures.append("ArchipelagoRegionBuilder missing from GameMain")
+		else:
+			for test_loc in ["heron_crown_roost", "halite_citadel_terrace", "abyssal_seed_vault"]:
+				inst.call(&"_travel_to_location", test_loc, {})
+				if outer.active_location_id != test_loc:
+					failures.append("ArchipelagoRegionBuilder failed to load outer zone '%s'" % test_loc)
+			inst.call(&"_travel_to_location", "mangrove_terrace", {})
+
+		# 5. Verify Bio-Crafting recipe loader
 		var crafting := ModBioCrafting.new()
 		root.add_child(crafting)
 		if not crafting.can_craft_item("bio_sealant_gel", ["luminous_kelp_gel", "mangrove_resin"]):
 			failures.append("Expected bio_sealant_gel to be craftable from luminous_kelp_gel + mangrove_resin")
 		crafting.queue_free()
 
-		# 3. Test branching dialogue -> clue discovery -> Intentional Silent Archive Whale -> Plot Twist!
+		# 6. Act I: Branching dialogue -> clue discovery -> Intentional Archive Whale -> Plot Twist -> 3D Whale Surfacing!
 		var dlg: Variant = runtime.start_dialogue("sable_terrace_chat")
 		if typeof(dlg) != TYPE_DICTIONARY or dlg.get("node_id") != "greet":
 			failures.append("Failed to open sable_terrace_chat dialogue")
@@ -86,7 +124,31 @@ func _run() -> void:
 			failures.append("Expected 3D Archive Whale Cetacea-IX to surface on silent_archive_whale_song")
 		chime.queue_free()
 
-		# 4. Verify Save/Load roundtrip through live Rust engine
+		# 7. Act IV: Lore-Driven Orbital Downlink Silent Trigger (`silent_orbital_zenith_ping` — Accidental vs Intentional!)
+		runtime.discover_lore("echo_twelve_orbital_ephemeris")
+		runtime.move_to("stratosphere_observatory")
+		runtime.set_time_slot("deep_night")
+		var glider := ModSkiffAndGlider.new()
+		var diving := ModDivingSalvage.new()
+		root.add_child(glider)
+		root.add_child(diving)
+		glider.align_mirror("observatory_dish_14e", "opti_decryptor_lens")
+		var orb_rep: Dictionary = diving.pulse_strobe("zenith_needle_aperture", "biolum_strobe_lantern")
+		var orb_trigs: Array = orb_rep.get("silent_triggers", [])
+		if orb_trigs.size() != 1 or orb_trigs[0].get("mode") != "Intentional":
+			failures.append("Expected Intentional Silent Trigger 'Starlight Downlink (Echo-Twelve)', got: %s" % str(orb_trigs))
+		glider.queue_free()
+		diving.queue_free()
+
+		# 8. Act V: Echo-One Abyssal Trial Dialogue Resolution
+		runtime.move_to("abyssal_seed_vault")
+		var fin_dlg: Variant = runtime.start_dialogue("echo_one_abyssal_trial")
+		if typeof(fin_dlg) != TYPE_DICTIONARY or fin_dlg.get("node_id") != "greet":
+			failures.append("Failed to open Act V echo_one_abyssal_trial dialogue")
+		runtime.choose_dialogue_option("request_quiet_seal")
+		runtime.choose_dialogue_option("end_quiet")
+
+		# 9. Verify Save/Load roundtrip through live Rust engine
 		var saved: String = runtime.export_save_json()
 		if saved.length() < 20 or not runtime.import_save_json(saved):
 			failures.append("Save/Load JSON roundtrip failed")
@@ -94,7 +156,7 @@ func _run() -> void:
 		inst.queue_free()
 
 	if failures.is_empty():
-		print("[Canopy of Salt & Glass | Godot 4.7.2 + LIVE RUST] ALL TESTS PASSED!")
+		print("[Canopy of Salt & Glass | Godot 4.7.2 + LIVE RUST] ALL MULTI-ACT TESTS PASSED!")
 		quit(0)
 	else:
 		for f in failures:
