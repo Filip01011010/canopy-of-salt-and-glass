@@ -45,6 +45,17 @@ func _run() -> void:
 			if not bool(encounter.get("ok", false)):
 				failures.append("Expected counterphase_resonator to resolve enm_violet_blight_bloom non-lethally")
 
+		# 1b. Verify 3D Inner Canopy Vertical Slice & HUD Overlay built cleanly
+		var canopy_world := inst.get_node_or_null("InnerCanopyWorld")
+		if canopy_world == null:
+			failures.append("InnerCanopyWorld 3D builder missing from GameMain")
+		else:
+			for zone_node in ["Zone_MangroveTerrace", "Zone_GlassSpireRooftops", "Zone_LuminousKelpReef", "Zone_SunkenAtrium", "ArchiveWhale_CetaceaIX"]:
+				if canopy_world.get_node_or_null(zone_node) == null:
+					failures.append("Missing 3D zone node '%s' inside InnerCanopyWorld" % zone_node)
+		if inst.get_node_or_null("HUD/CanopyHUDController") == null:
+			failures.append("CanopyHUDController missing under HUD")
+
 		# 2. Verify Bio-Crafting recipe loader
 		var crafting := ModBioCrafting.new()
 		root.add_child(crafting)
@@ -71,6 +82,8 @@ func _run() -> void:
 			failures.append("Expected Intentional Silent Trigger 'Awakening of the Archive Whale', got: %s" % str(trigs))
 		if not ("twist_sable_echo_symbiosis" in rep.get("revealed_twists", [])):
 			failures.append("Expected Plot Twist 'twist_sable_echo_symbiosis' to fire")
+		if canopy_world != null and not canopy_world.is_whale_surfaced():
+			failures.append("Expected 3D Archive Whale Cetacea-IX to surface on silent_archive_whale_song")
 		chime.queue_free()
 
 		# 4. Verify Save/Load roundtrip through live Rust engine

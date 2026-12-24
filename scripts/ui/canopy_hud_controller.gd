@@ -1,0 +1,289 @@
+class_name CanopyHUDController
+extends Control
+## Mobile-first Interactive HUD Overlay for Canopy of Salt & Glass.
+## Provides touch-friendly drawers for:
+## - Branching NPC Dialogues (with Reactive Posture badges)
+## - Active Storylets, Status Quests & Surprise Events
+## - Archipelago Travel & Reactive Public Transit Routes
+## - Lore Codex, World Variables & Active World Mutations
+## - Living Bio-Silicon Crafting Recipes
+
+signal location_travel_requested(location_id: String, via_transit_route: Dictionary)
+signal dialogue_requested(dialogue_id: String, npc_id: String)
+signal storylet_choice_selected(storylet_id: String, choice_id: String)
+
+var _action_bar: HBoxContainer
+var _events_button: Button
+var _drawer_panel: PanelContainer
+var _drawer_title: Label
+var _drawer_body: VBoxContainer
+var _close_button: Button
+
+var _active_dialogue_npc_id: String = ""
+
+
+func _ready() -> void:
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_build_quick_action_bar()
+	_build_drawer_panel()
+
+
+func _build_quick_action_bar() -> void:
+	_action_bar = HBoxContainer.new()
+	_action_bar.name = "CanopyActionBar"
+	_action_bar.anchor_top = 1.0
+	_action_bar.anchor_bottom = 1.0
+	_action_bar.anchor_left = 0.0
+	_action_bar.anchor_right = 1.0
+	_action_bar.offset_left = 16.0
+	_action_bar.offset_top = -112.0
+	_action_bar.offset_right = -16.0
+	_action_bar.offset_bottom = -68.0
+	_action_bar.add_theme_constant_override(&"separation", 10)
+	add_child(_action_bar)
+
+	var btn_travel := Button.new()
+	btn_travel.text = "Travel & Transit"
+	btn_travel.pressed.connect(func(): emit_signal(&"location_travel_requested", "__OPEN_DRAWER__", {}))
+	_action_bar.add_child(btn_travel)
+
+	_events_button = Button.new()
+	_events_button.text = "Stories & Events"
+	_events_button.pressed.connect(func(): emit_signal(&"storylet_choice_selected", "__OPEN_DRAWER__", ""))
+	_action_bar.add_child(_events_button)
+
+	var btn_codex := Button.new()
+	btn_codex.text = "World & NPCs"
+	btn_codex.pressed.connect(func(): emit_signal(&"dialogue_requested", "__OPEN_CODEX__", ""))
+	_action_bar.add_child(btn_codex)
+
+
+func _build_drawer_panel() -> void:
+	_drawer_panel = PanelContainer.new()
+	_drawer_panel.name = "CanopyDrawer"
+	_drawer_panel.visible = false
+	_drawer_panel.anchor_left = 0.0
+	_drawer_panel.anchor_top = 0.0
+	_drawer_panel.anchor_right = 0.0
+	_drawer_panel.anchor_bottom = 1.0
+	_drawer_panel.offset_left = 16.0
+	_drawer_panel.offset_top = 64.0
+	_drawer_panel.offset_right = 470.0
+	_drawer_panel.offset_bottom = -124.0
+	add_child(_drawer_panel)
+
+	var outer := VBoxContainer.new()
+	outer.add_theme_constant_override(&"separation", 8)
+	_drawer_panel.add_child(outer)
+
+	var header := HBoxContainer.new()
+	outer.add_child(header)
+
+	_drawer_title = Label.new()
+	_drawer_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_drawer_title.text = "Canopy Panel"
+	header.add_child(_drawer_title)
+
+	_close_button = Button.new()
+	_close_button.text = "Close"
+	_close_button.pressed.connect(close_drawer)
+	header.add_child(_close_button)
+
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	outer.add_child(scroll)
+
+	_drawer_body = VBoxContainer.new()
+	_drawer_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_drawer_body.add_theme_constant_override(&"separation", 8)
+	scroll.add_child(_drawer_body)
+
+
+func close_drawer() -> void:
+	_drawer_panel.visible = false
+	_clear_body()
+
+
+func update_events_badge(count: int) -> void:
+	if _events_button != null:
+		_events_button.text = "Stories & Events (%d)" % count
+
+
+func show_dialogue_node(dlg_node: Dictionary, npc_name: String, posture_label: String) -> void:
+	_open_drawer("%s [%s]" % [npc_name, posture_label])
+	var text_lbl := Label.new()
+	text_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	text_lbl.text = str(dlg_node.get("text", "..."))
+	_drawer_body.add_child(text_lbl)
+
+	var options: Array = dlg_node.get("options", [])
+	if options.is_empty():
+		var done_btn := Button.new()
+		done_btn.text = "End Conversation"
+		done_btn.pressed.connect(close_drawer)
+		_drawer_body.add_child(done_btn)
+		return
+
+	for opt in options:
+		if typeof(opt) != TYPE_DICTIONARY:
+			continue
+		var btn := Button.new()
+		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		btn.text = "-> %s" % str(opt.get("label", "Continue"))
+		var opt_id := str(opt.get("id", ""))
+		btn.pressed.connect(func():
+			var res: Dictionary = ChronicleRuntime.choose_dialogue_option(opt_id)
+			var nxt: Variant = res.get("next_node")
+			if typeof(nxt) == TYPE_DICTIONARY and not nxt.is_empty():
+				show_dialogue_node(nxt, npc_name, posture_label)
+			else:
+				close_drawer()
+		)
+		_drawer_body.add_child(btn)
+
+
+func show_travel_drawer(current_loc: Dictionary, all_locs_by_id: Dictionary, transit_routes: Array) -> void:
+	_open_drawer("Travel & Transit — %s" % str(current_loc.get("name", "Canopy")))
+
+	var desc := Label.new()
+	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	desc.text = str(current_loc.get("description", ""))
+	_drawer_body.add_child(desc)
+
+	var h1 := Label.new()
+	h1.text = "Connected Zones (Glide / Skiff / Dive):"
+	_drawer_body.add_child(h1)
+
+	for cid in current_loc.get("connected_to", []):
+		var loc_id := str(cid)
+		var target_loc: Dictionary = all_locs_by_id.get(loc_id, {})
+		var btn := Button.new()
+		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		btn.text = "Move -> %s (%dm)" % [
+			str(target_loc.get("name", loc_id)),
+			int(target_loc.get("elevation_m", 0)),
+		]
+		btn.pressed.connect(func():
+			close_drawer()
+			location_travel_requested.emit(loc_id, {})
+		)
+		_drawer_body.add_child(btn)
+
+	if not transit_routes.is_empty():
+		var h2 := Label.new()
+		h2.text = "Active Public Transit Lines Here:"
+		_drawer_body.add_child(h2)
+		for route in transit_routes:
+			for stop_id in route.get("stops", []):
+				var sid := str(stop_id)
+				if sid == str(current_loc.get("id", "")):
+					continue
+				var stop_loc: Dictionary = all_locs_by_id.get(sid, {})
+				var tbtn := Button.new()
+				tbtn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+				tbtn.text = "[%s] -> %s" % [str(route.get("name", "Transit")), str(stop_loc.get("name", sid))]
+				var rcopy: Dictionary = route
+				tbtn.pressed.connect(func():
+					close_drawer()
+					location_travel_requested.emit(sid, rcopy)
+				)
+				_drawer_body.add_child(tbtn)
+
+
+func show_storylets_drawer(storylets: Array) -> void:
+	_open_drawer("Active Stories, Status Quests & Surprise Events")
+	if storylets.is_empty():
+		var empty := Label.new()
+		empty.text = "No pending storylets right now. Explore hidden zones, advance time slots, or read lore clues!"
+		empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_drawer_body.add_child(empty)
+		return
+
+	for st in storylets:
+		if typeof(st) != TYPE_DICTIONARY:
+			continue
+		var sid := str(st.get("id", ""))
+		var title_lbl := Label.new()
+		title_lbl.text = "[%s] %s" % [str(st.get("kind", "event")).to_upper(), str(st.get("title", sid))]
+		_drawer_body.add_child(title_lbl)
+
+		var prompt_lbl := Label.new()
+		prompt_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		prompt_lbl.text = str(st.get("prompt", ""))
+		_drawer_body.add_child(prompt_lbl)
+
+		for ch in st.get("choices", []):
+			if typeof(ch) != TYPE_DICTIONARY:
+				continue
+			var cid := str(ch.get("id", ""))
+			var cbtn := Button.new()
+			cbtn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			cbtn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			cbtn.text = "  * %s" % str(ch.get("label", cid))
+			cbtn.pressed.connect(func():
+				close_drawer()
+				storylet_choice_selected.emit(sid, cid)
+			)
+			_drawer_body.add_child(cbtn)
+
+
+func show_world_codex_drawer(
+	world_vars: Dictionary,
+	mutations: Array,
+	npcs_here: Array,
+	dialogue_by_npc: Dictionary,
+	director: ReactiveWorldDirector
+) -> void:
+	_open_drawer("Pelagic Crown Status & Local NPCs")
+
+	var vars_lbl := Label.new()
+	vars_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var lines: Array[String] = []
+	for k in world_vars.keys():
+		lines.append("%s: %s" % [str(k), str(world_vars[k])])
+	vars_lbl.text = "World State:\n" + " | ".join(lines)
+	_drawer_body.add_child(vars_lbl)
+
+	if not mutations.is_empty():
+		var mut_lbl := Label.new()
+		mut_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		var mtexts: Array[String] = []
+		for m in mutations:
+			mtexts.append("- %s" % str(m.get("environment_changes", "")))
+		mut_lbl.text = "Active World Mutations:\n" + "\n".join(mtexts)
+		_drawer_body.add_child(mut_lbl)
+
+	var npc_hdr := Label.new()
+	npc_hdr.text = "NPCs Present Here (%d):" % npcs_here.size()
+	_drawer_body.add_child(npc_hdr)
+
+	for npc in npcs_here:
+		if typeof(npc) != TYPE_DICTIONARY:
+			continue
+		var nid := str(npc.get("id", ""))
+		var nname := str(npc.get("name", nid))
+		var posture := director.get_npc_posture(nid, npc.get("stats", npc.get("initial_stats", {})))
+		var dlg_id := str(dialogue_by_npc.get(nid, ""))
+		if not dlg_id.is_empty():
+			var btn := Button.new()
+			btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			btn.text = "Talk -> %s (%s | %s)" % [nname, str(npc.get("role", "")), str(posture.get("tier_id", "cordial"))]
+			btn.pressed.connect(func(): dialogue_requested.emit(dlg_id, nid))
+			_drawer_body.add_child(btn)
+		else:
+			var nl := Label.new()
+			nl.text = "  %s — %s (%s)" % [nname, str(npc.get("role", "")), str(posture.get("tier_id", "cordial"))]
+			_drawer_body.add_child(nl)
+
+
+func _open_drawer(title: String) -> void:
+	_clear_body()
+	_drawer_title.text = title
+	_drawer_panel.visible = true
+
+
+func _clear_body() -> void:
+	for child in _drawer_body.get_children():
+		child.queue_free()
