@@ -75,7 +75,8 @@
     "ALIGN_MIRROR",
     "PULSE_STROBE",
     "INJECT_SPORE",
-    "PLAY_GLASS_HARP"
+    "PLAY_GLASS_HARP",
+    "GIVE_GIFT"
   ],
   "quest_trigger_paradigms": [
     {
@@ -122,7 +123,7 @@
     {
       "id": "Mod_Bio_Crafting",
       "name": "Living Bio-Silicon Crafting & Vessel Refits",
-      "verbs": ["SEAL_VENT"],
+      "verbs": ["SEAL_VENT", "GIVE_GIFT"],
       "gameplay_loop": "Combine ethically harvested kelp-silk, mangrove resin, sea-glass, coral-crete, and salvaged pre-flood photovoltaics to upgrade gliders, brew social tea gifts, craft alkaline buffers, and cast piezoelectric acoustic resonators.",
       "vehicle_classes": ["living_vessel"]
     },

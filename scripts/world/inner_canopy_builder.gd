@@ -23,10 +23,12 @@ var _zone_spawns: Dictionary = {
 }
 
 var _kelp_materials: Array[ShaderMaterial] = []
+var _npc_interactables: Dictionary = {}
 var _whale_root: Node3D
 var _whale_surfaced: bool = false
 var _whale_target_y: float = -18.0
 var _echo_holo_mesh: MeshInstance3D
+var _blight_active: bool = false
 
 
 func _ready() -> void:
@@ -67,11 +69,29 @@ func surface_archive_whale() -> void:
 
 
 func set_kelp_blight_visual(active: bool) -> void:
+	_blight_active = active
 	var kelp_col := Color(0.56, 0.22, 0.78, 1.0) if active else Color(0.14, 0.82, 0.54, 1.0)
 	var rim_col := Color(0.92, 0.55, 1.0, 1.0) if active else Color(0.62, 1.0, 0.84, 1.0)
 	for mat in _kelp_materials:
 		mat.set_shader_parameter(&"albedo_color", kelp_col)
 		mat.set_shader_parameter(&"rim_color", rim_col)
+
+
+func set_reef_bleaching_visual(bleached: bool) -> void:
+	if _blight_active:
+		return
+	var kelp_col := Color(0.54, 0.56, 0.50, 1.0) if bleached else Color(0.14, 0.82, 0.54, 1.0)
+	var rim_col := Color(0.76, 0.76, 0.70, 1.0) if bleached else Color(0.62, 1.0, 0.84, 1.0)
+	for mat in _kelp_materials:
+		mat.set_shader_parameter(&"albedo_color", kelp_col)
+		mat.set_shader_parameter(&"rim_color", rim_col)
+
+
+func update_npc_posture_colors(npc_colors: Dictionary) -> void:
+	for npc_id in _npc_interactables.keys():
+		var node: CanopyInteractable = _npc_interactables[npc_id]
+		if node != null and is_instance_valid(node) and npc_colors.has(npc_id):
+			node.set_label_color(npc_colors[npc_id])
 
 
 func _make_toon_mat(albedo: Color, rim: Color = Color(0.92, 0.98, 0.92, 1.0), rim_strength: float = 0.42) -> ShaderMaterial:
@@ -119,6 +139,8 @@ func _add_interactable(
 	node.configure(kind, target_id, display_name, mesh, mat, shape, aux_id, label_height)
 	node.interacted.connect(func(item: CanopyInteractable): interactable_activated.emit(item))
 	parent.add_child(node)
+	if kind == "npc" or kind == "whale_hatch":
+		_npc_interactables[target_id] = node
 	return node
 
 

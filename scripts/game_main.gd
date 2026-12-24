@@ -34,8 +34,15 @@ var mod_ecology_web: ModEcologyWeb
 
 var current_location_id: String = "mangrove_terrace"
 var cached_world_vars: Dictionary = {}
+var live_world_vars: Dictionary = {}
+var live_npc_stats: Dictionary = {}
+var live_discovered_lore: Array = []
+var live_quests: Dictionary = {}
+var live_triggered_twists: Array = []
+var live_journal: Array = []
 var dialogue_by_npc: Dictionary = {}
 var player_inventory: Array[String] = []
+var _last_outer_mutation_sig: String = ""
 
 
 func _ready() -> void:
@@ -61,6 +68,8 @@ func _ready() -> void:
 	canopy_hud.name = "CanopyHUDController"
 	canopy_hud.location_travel_requested.connect(_on_hud_travel_requested)
 	canopy_hud.dialogue_requested.connect(_on_hud_dialogue_requested)
+	canopy_hud.dialogue_option_chosen.connect(_on_hud_dialogue_option_chosen)
+	canopy_hud.gift_offered.connect(_on_hud_gift_offered)
 	canopy_hud.storylet_choice_selected.connect(_on_hud_storylet_selected)
 	canopy_hud.crafting_requested.connect(_on_hud_crafting_requested)
 	canopy_hud.encounter_resolve_requested.connect(_on_hud_encounter_resolve)
@@ -104,9 +113,12 @@ func _ready() -> void:
 func _on_world_loaded(world_id: String, manifest: Dictionary) -> void:
 	current_location_id = str(manifest.get("starting_location", "mangrove_terrace"))
 	cached_world_vars.clear()
+	live_world_vars.clear()
+	live_npc_stats.clear()
 	for wv in manifest.get("world_vars", []):
 		if typeof(wv) == TYPE_DICTIONARY and wv.has("id"):
 			cached_world_vars[str(wv["id"])] = wv.get("initial")
+			live_world_vars[str(wv["id"])] = wv.get("initial")
 
 	player_inventory.clear()
 	for item_id in manifest.get("starting_items", []):
@@ -128,14 +140,127 @@ func _on_world_loaded(world_id: String, manifest: Dictionary) -> void:
 		loc_count,
 		reactive_director.transit_routes.size(),
 	])
+	_sync_live_state_from_rust(false)
 	_sync_player_to_location(current_location_id)
 	_refresh_status_bar()
 
 
+func _sync_live_state_from_rust(log_deltas: bool = true) -> void:
+	if not ChronicleRuntime.is_native_rust_active():
+		return
+	var raw := ChronicleRuntime.export_save_json()
+	var parsed: Variant = JSON.parse_string(raw)
+	if typeof(parsed) != TYPE_DICTIONARY:
+		return
+
+	var prev_vars := live_world_vars.duplicate(true)
+	var prev_stats := live_npc_stats.duplicate(true)
+
+	# 1. Sync World Variables
+	var new_vars: Dictionary = parsed.get("world_vars", {})
+	for k in new_vars.keys():
+		var val: Variant = new_vars[k]
+		if typeof(val) == TYPE_FLOAT and is_equal_approx(val, round(val)):
+			val = int(round(val))
+		if log_deltas and prev_vars.has(k) and prev_vars[k] != val:
+			log_box.append_text("[color=#7bdff2][World Shift] %s: %s -> %s[/color]\n" % [str(k), str(prev_vars[k]), str(val)])
+		live_world_vars[str(k)] = val
+		cached_world_vars[str(k)] = val
+
+	# 2. Sync Live NPC Social Stats (all 5 axes across all 42 NPCs)
+	var new_stats: Dictionary = parsed.get("npc_stats", {})
+	for npc_id in new_stats.keys():
+		var raw_axes: Variant = new_stats[npc_id]
+		if typeof(raw_axes) != TYPE_DICTIONARY:
+			continue
+		var clean_axes: Dictionary = {}
+		for ax in raw_axes.keys():
+			clean_axes[str(ax)] = int(round(float(raw_axes[ax])))
+		if log_deltas and prev_stats.has(npc_id):
+			var old_axes: Dictionary = prev_stats[npc_id]
+			var diffs: Array[String] = []
+			for ax in clean_axes.keys():
+				var delta := int(clean_axes[ax]) - int(old_axes.get(ax, 0))
+				if delta != 0:
+					diffs.append("%s %+d" % [ax, delta])
+			if not diffs.is_empty():
+				var nrec: Dictionary = reactive_director.npcs_by_id.get(npc_id, {})
+				var nname := str(nrec.get("name", npc_id))
+				var old_tier := str(reactive_director.get_npc_posture(npc_id, old_axes).get("tier_id", ""))
+				var new_posture := reactive_director.get_npc_posture(npc_id, clean_axes)
+				var new_tier := str(new_posture.get("tier_id", ""))
+				var tier_note := ""
+				if old_tier != new_tier:
+					tier_note = " -> Posture: %s" % new_tier.replace("posture_", "").replace("_", " ").capitalize()
+				log_box.append_text("[color=#ffd6a5][Social Shift] %s (%s)%s[/color]\n" % [nname, ", ".join(diffs), tier_note])
+		live_npc_stats[str(npc_id)] = clean_axes
+
+	# 3. Sync Lore, Quests, Twists, Journal & Inventory
+	live_discovered_lore = parsed.get("discovered_lore", [])
+	live_quests = parsed.get("quests", {})
+	live_triggered_twists = parsed.get("triggered_twists", [])
+	live_journal = parsed.get("journal", [])
+	for item in parsed.get("inventory", []):
+		var iid := str(item)
+		if not (iid in player_inventory):
+			player_inventory.append(iid)
+
+	# 4. Apply Live Visual Mutations to 3D World & NPC Nameplates
+	_apply_live_world_visuals()
+
+
+func _apply_live_world_visuals() -> void:
+	if inner_canopy != null:
+		if bool(live_world_vars.get("archive_whale_surfaced", false)) and not inner_canopy.is_whale_surfaced():
+			inner_canopy.surface_archive_whale()
+		var blight := bool(live_world_vars.get("kelp_blight_active", false))
+		inner_canopy.set_kelp_blight_visual(blight)
+		if not blight:
+			var bleached := int(live_world_vars.get("reef_health", 65)) <= 45
+			inner_canopy.set_reef_bleaching_visual(bleached)
+
+	var npc_colors: Dictionary = {}
+	for npc_id in live_npc_stats.keys():
+		var posture := reactive_director.get_npc_posture(npc_id, live_npc_stats[npc_id])
+		npc_colors[npc_id] = reactive_director.get_posture_color(str(posture.get("tier_id", "posture_cordial")))
+	if inner_canopy != null:
+		inner_canopy.update_npc_posture_colors(npc_colors)
+	if outer_regions != null:
+		outer_regions.update_npc_posture_colors(npc_colors)
+
+	# Rebuild outer stage if major regional mutation flipped while standing in an outer zone
+	var mut_sig := "%s|%s|%s" % [
+		str(int(live_world_vars.get("syndicate_pressure", 60)) <= 30),
+		str(bool(live_world_vars.get("kelp_blight_active", false))),
+		str(int(live_world_vars.get("reef_health", 65)) <= 45),
+	]
+	if mut_sig != _last_outer_mutation_sig:
+		_last_outer_mutation_sig = mut_sig
+		if not (current_location_id in INNER_CANOPY_3D_ZONES) and outer_regions != null and outer_regions.active_location_id == current_location_id:
+			_rebuild_outer_stage(current_location_id)
+			outer_regions.update_npc_posture_colors(npc_colors)
+
+
+func get_live_npc_stats(npc_id: String) -> Dictionary:
+	if live_npc_stats.has(npc_id):
+		return live_npc_stats[npc_id]
+	var npc_rec: Dictionary = reactive_director.npcs_by_id.get(npc_id, {})
+	return npc_rec.get("initial_stats", {})
+
+
+func offer_reconciliation_gift(npc_id: String, item_id: String) -> Dictionary:
+	var rep := ChronicleRuntime.emit_action("GIVE_GIFT", npc_id, item_id)
+	_sync_live_state_from_rust(true)
+	_refresh_status_bar()
+	return rep
+
+
 func _on_time_changed(_day: int, slot: String) -> void:
 	_apply_atmosphere_for_slot(slot)
+	_sync_live_state_from_rust(true)
 	if not (current_location_id in INNER_CANOPY_3D_ZONES):
 		_rebuild_outer_stage(current_location_id)
+		_apply_live_world_visuals()
 	_refresh_status_bar()
 
 
@@ -143,13 +268,14 @@ func _refresh_status_bar() -> void:
 	var day := ChronicleRuntime.current_day
 	var slot := ChronicleRuntime.current_time_slot
 	var npcs := ChronicleRuntime.get_scheduled_npcs_for_location(current_location_id)
-	var routes := reactive_director.get_available_transit_routes(current_location_id, slot, cached_world_vars)
+	var routes := reactive_director.get_available_transit_routes(current_location_id, slot, live_world_vars)
 	var storylets := ChronicleRuntime.available_storylets()
 	var loc_meta: Dictionary = reactive_director.locations_by_id.get(current_location_id, {})
-	status_label.text = "%s | Day %d (%s) | NPCs: %d | Transit: %d" % [
+	status_label.text = "%s | Day %d (%s) | Reef: %d | NPCs: %d | Transit: %d" % [
 		str(loc_meta.get("name", current_location_id)),
 		day,
 		slot,
+		int(live_world_vars.get("reef_health", 65)),
 		npcs.size(),
 		routes.size(),
 	]
@@ -167,7 +293,8 @@ func _on_3d_interactable_activated(item: CanopyInteractable) -> void:
 				_open_dialogue(dlg_id, item.target_id)
 			else:
 				var npc_rec: Dictionary = reactive_director.npcs_by_id.get(item.target_id, {})
-				log_box.append_text("[b]%s:[/b] %s\n" % [str(npc_rec.get("name", item.target_id)), str(npc_rec.get("bio", ""))])
+				var pre := reactive_director.build_reactive_npc_preamble(item.target_id, get_live_npc_stats(item.target_id), live_world_vars)
+				log_box.append_text("[b]%s:[/b] %s\n%s\n" % [str(npc_rec.get("name", item.target_id)), str(npc_rec.get("bio", "")), pre])
 		"chime":
 			var tool := item.aux_id if not item.aux_id.is_empty() else "tuning_fork_chime"
 			var freq := acoustic_synth.play_chime_note(item.target_id)
@@ -198,7 +325,7 @@ func _on_hud_travel_requested(location_id: String, via_transit_route: Dictionary
 	if location_id == "__OPEN_DRAWER__":
 		var cur: Dictionary = reactive_director.locations_by_id.get(current_location_id, {"id": current_location_id, "name": current_location_id})
 		var routes := reactive_director.get_available_transit_routes(
-			current_location_id, ChronicleRuntime.current_time_slot, cached_world_vars
+			current_location_id, ChronicleRuntime.current_time_slot, live_world_vars
 		)
 		canopy_hud.show_travel_drawer(cur, reactive_director.locations_by_id, routes)
 		return
@@ -207,11 +334,33 @@ func _on_hud_travel_requested(location_id: String, via_transit_route: Dictionary
 
 func _on_hud_dialogue_requested(dialogue_id: String, npc_id: String) -> void:
 	if dialogue_id == "__OPEN_CODEX__":
-		var muts := reactive_director.get_active_world_mutations(cached_world_vars)
+		_sync_live_state_from_rust(false)
+		var muts := reactive_director.get_active_world_mutations(live_world_vars)
 		var npcs_here := ChronicleRuntime.get_scheduled_npcs_for_location(current_location_id)
-		canopy_hud.show_world_codex_drawer(cached_world_vars, muts, npcs_here, dialogue_by_npc, reactive_director)
+		canopy_hud.show_world_codex_drawer(
+			live_world_vars, muts, npcs_here, dialogue_by_npc, reactive_director,
+			live_npc_stats, live_discovered_lore.size(), live_triggered_twists
+		)
 		return
 	_open_dialogue(dialogue_id, npc_id)
+
+
+func _on_hud_dialogue_option_chosen(_option_id: String, npc_id: String) -> void:
+	_sync_live_state_from_rust(true)
+	_refresh_status_bar()
+	if not npc_id.is_empty():
+		var stats := get_live_npc_stats(npc_id)
+		var posture := reactive_director.get_npc_posture(npc_id, stats)
+		canopy_hud.refresh_active_dialogue_posture(
+			str(posture.get("tier_id", "posture_cordial")).replace("posture_", "").replace("_", " ").capitalize(),
+			stats,
+			reactive_director.build_reactive_npc_preamble(npc_id, stats, live_world_vars)
+		)
+
+
+func _on_hud_gift_offered(npc_id: String, item_id: String) -> void:
+	acoustic_synth.play_lore_awakened()
+	offer_reconciliation_gift(npc_id, item_id)
 
 
 func _on_hud_storylet_selected(storylet_id: String, choice_id: String) -> void:
@@ -219,6 +368,7 @@ func _on_hud_storylet_selected(storylet_id: String, choice_id: String) -> void:
 		canopy_hud.show_storylets_drawer(ChronicleRuntime.available_storylets())
 		return
 	ChronicleRuntime.choose_storylet(storylet_id, choice_id)
+	_sync_live_state_from_rust(true)
 	_refresh_status_bar()
 
 
@@ -255,16 +405,25 @@ func _on_hud_joystick_moved(vec: Vector2) -> void:
 
 
 func _open_dialogue(dialogue_id: String, npc_id: String) -> void:
+	_sync_live_state_from_rust(false)
 	var dlg: Variant = ChronicleRuntime.start_dialogue(dialogue_id)
 	if typeof(dlg) != TYPE_DICTIONARY or dlg.is_empty():
 		log_box.append_text("[i]Dialogue '%s' is not available right now.[/i]\n" % dialogue_id)
 		return
 	var npc_rec: Dictionary = reactive_director.npcs_by_id.get(npc_id, {})
-	var posture := reactive_director.get_npc_posture(npc_id, npc_rec.get("initial_stats", {}))
+	var live_stats := get_live_npc_stats(npc_id)
+	var posture := reactive_director.get_npc_posture(npc_id, live_stats)
+	var preamble := reactive_director.build_reactive_npc_preamble(npc_id, live_stats, live_world_vars)
+	var fav_items: Array = npc_rec.get("favorite_items", [])
 	canopy_hud.show_dialogue_node(
 		dlg,
+		npc_id,
 		str(npc_rec.get("name", npc_id)),
-		str(posture.get("tier_id", "posture_cordial")).replace("posture_", "").capitalize(),
+		str(posture.get("tier_id", "posture_cordial")).replace("posture_", "").replace("_", " ").capitalize(),
+		live_stats,
+		preamble,
+		fav_items,
+		player_inventory
 	)
 
 
@@ -275,6 +434,7 @@ func _travel_to_location(destination_id: String, via_transit_route: Dictionary) 
 		ChronicleRuntime.move_to(destination_id)
 	current_location_id = destination_id
 	_sync_player_to_location(destination_id)
+	_apply_live_world_visuals()
 	_refresh_status_bar()
 
 
@@ -300,19 +460,14 @@ func _sync_player_to_location(location_id: String) -> void:
 func _rebuild_outer_stage(location_id: String) -> void:
 	var loc_meta: Dictionary = reactive_director.locations_by_id.get(location_id, {"id": location_id, "name": location_id})
 	var npcs_here := ChronicleRuntime.get_scheduled_npcs_for_location(location_id)
-	var enemies_here: Array = []
-	var slot := ChronicleRuntime.current_time_slot
-	for enm in reactive_director.enemies_by_id.values():
-		if typeof(enm) != TYPE_DICTIONARY:
-			continue
-		if location_id in enm.get("habitat_locations", []) and slot in enm.get("active_time_slots", []):
-			enemies_here.append(enm)
-	outer_regions.load_outer_location(loc_meta, npcs_here, enemies_here, cached_world_vars, dialogue_by_npc, player_body)
+	var enemies_here := reactive_director.get_zone_enemies(location_id, ChronicleRuntime.current_time_slot)
+	outer_regions.load_outer_location(loc_meta, npcs_here, enemies_here, live_world_vars, dialogue_by_npc, player_body)
 
 
 func _on_action_reported(report: Dictionary) -> void:
 	for line in report.get("logs", []):
 		log_box.append_text("%s\n" % str(line))
+	_sync_live_state_from_rust(true)
 	_refresh_status_bar()
 
 
@@ -323,21 +478,25 @@ func _on_silent_lore_awakened(trigger: Dictionary) -> void:
 		str(trigger.get("title", trig_id)),
 	])
 	if trig_id == "silent_archive_whale_song":
+		live_world_vars["archive_whale_surfaced"] = true
 		cached_world_vars["archive_whale_surfaced"] = true
 		acoustic_synth.play_whale_song()
 		if inner_canopy != null:
 			inner_canopy.surface_archive_whale()
 	elif trig_id == "silent_kelp_blight_trigger":
+		live_world_vars["kelp_blight_active"] = true
 		cached_world_vars["kelp_blight_active"] = true
 		acoustic_synth.play_lore_awakened()
 		if inner_canopy != null:
 			inner_canopy.set_kelp_blight_visual(true)
 	else:
 		acoustic_synth.play_lore_awakened()
+	_sync_live_state_from_rust(false)
 
 
 func _on_plot_twist_revealed(twist_id: String) -> void:
 	log_box.append_text("[color=#ffd166][b][PLOT TWIST REVEALED][/b] %s[/color]\n" % twist_id)
+	_sync_live_state_from_rust(false)
 
 
 func _apply_atmosphere_for_slot(slot: String) -> void:

@@ -15,6 +15,7 @@ const OUTER_STAGE_ORIGIN := Vector3(120.0, 0.0, 0.0)
 
 var _world_shader: Shader
 var _active_stage: Node3D
+var _npc_interactables: Dictionary = {}
 var active_location_id: String = ""
 var active_region_id: String = ""
 var spawned_npc_count: int = 0
@@ -29,10 +30,18 @@ func clear_stage() -> void:
 	if _active_stage != null:
 		_active_stage.queue_free()
 		_active_stage = null
+	_npc_interactables.clear()
 	active_location_id = ""
 	active_region_id = ""
 	spawned_npc_count = 0
 	spawned_encounter_count = 0
+
+
+func update_npc_posture_colors(npc_colors: Dictionary) -> void:
+	for npc_id in _npc_interactables.keys():
+		var node: CanopyInteractable = _npc_interactables[npc_id]
+		if node != null and is_instance_valid(node) and npc_colors.has(npc_id):
+			node.set_label_color(npc_colors[npc_id])
 
 
 func get_stage_spawn_position() -> Vector3:
@@ -95,10 +104,11 @@ func load_outer_location(
 		var ang := -0.7 + float(n_idx) * 0.45
 		var pos := Vector3(sin(ang) * 6.2, 0.95, -cos(ang) * 5.8)
 		var dlg_id := str(dialogue_by_npc.get(nid, ""))
-		_add_interactable(
+		var npc_node := _add_interactable(
 			_active_stage, pos, "npc", nid,
 			"%s [Talk]" % nname, npc_mesh, npc_mat, 1.1, dlg_id, 2.1
 		)
+		_npc_interactables[nid] = npc_node
 		n_idx += 1
 	spawned_npc_count = n_idx
 

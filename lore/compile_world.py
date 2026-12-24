@@ -86,8 +86,26 @@ LORE_EDGE_KIND_MAP = {
     "foreshadows": "foreshadows",
 }
 
-# Rich contextual NPC action reactions for Chronicle Engine's live witness system
+# Rich contextual NPC action reactions for Chronicle Engine's live witness & ripple system
 NPC_ACTION_REACTIONS: dict[str, list[dict[str, Any]]] = {
+    "elder_sable": [
+        {
+            "verb": "PLANT_CORAL",
+            "location_filter": None,
+            "must_be_present": False,
+            "axis": "eco_stewardship",
+            "delta": 10,
+            "memory_note": "Heard you nurtured living coral polyps on the reefs",
+        },
+        {
+            "verb": "INJECT_SPORE",
+            "location_filter": None,
+            "must_be_present": False,
+            "axis": "harmony",
+            "delta": 10,
+            "memory_note": "Sensed your careful nutrient pulse through the Sky-Mangrove roots",
+        },
+    ],
     "artificer_lin": [
         {
             "verb": "TUNE_CHIME",
@@ -96,7 +114,15 @@ NPC_ACTION_REACTIONS: dict[str, list[dict[str, Any]]] = {
             "axis": "ingenuity",
             "delta": 15,
             "memory_note": "Witnessed your harmonic tuning atop the Glass Spires",
-        }
+        },
+        {
+            "verb": "ALIGN_MIRROR",
+            "location_filter": None,
+            "must_be_present": False,
+            "axis": "ingenuity",
+            "delta": 10,
+            "memory_note": "Admired your precision Fresnel mirror alignment",
+        },
     ],
     "botanist_mira_chen": [
         {
@@ -106,6 +132,98 @@ NPC_ACTION_REACTIONS: dict[str, list[dict[str, Any]]] = {
             "axis": "eco_stewardship",
             "delta": 12,
             "memory_note": "Heard you grafted new coral polyps onto the luminous reef",
+        },
+        {
+            "verb": "HARVEST_KELP",
+            "location_filter": "luminous_kelp_reef",
+            "must_be_present": False,
+            "axis": "eco_stewardship",
+            "delta": -10,
+            "memory_note": "Worried that aggressive kelp shearing disturbed the lantern-ray nursery",
+        },
+    ],
+    "warden_ilona": [
+        {
+            "verb": "PLANT_CORAL",
+            "location_filter": None,
+            "must_be_present": False,
+            "axis": "harmony",
+            "delta": 8,
+            "memory_note": "Noted your respect for Reef Council ecological restoration",
+        },
+        {
+            "verb": "DECRYPT_PRISM",
+            "location_filter": None,
+            "must_be_present": False,
+            "axis": "trust",
+            "delta": -6,
+            "memory_note": "Grew cautious upon hearing you unlocked Old-World silicon archives",
+        },
+    ],
+    "master_orion_kade": [
+        {
+            "verb": "DIVE_SALVAGE",
+            "location_filter": None,
+            "must_be_present": False,
+            "axis": "ingenuity",
+            "delta": 10,
+            "memory_note": "Respected your skilled deep-salvage engineering",
+        },
+        {
+            "verb": "ALIGN_MIRROR",
+            "location_filter": "sun_forge_decks",
+            "must_be_present": False,
+            "axis": "trust",
+            "delta": 12,
+            "memory_note": "Praised your mastery of the Sun-Forge parabolic mirrors",
+        },
+    ],
+    "diver_kora": [
+        {
+            "verb": "DIVE_SALVAGE",
+            "location_filter": "meridian_junction_b",
+            "must_be_present": False,
+            "axis": "trust",
+            "delta": 12,
+            "memory_note": "Impressed by your calm diving inside Meridian Junction B",
+        },
+        {
+            "verb": "DEPLOY_BUOY",
+            "location_filter": None,
+            "must_be_present": False,
+            "axis": "harmony",
+            "delta": 8,
+            "memory_note": "Appreciated your non-lethal hydrophone herding around reef fauna",
+        },
+    ],
+    "captain_mirek": [
+        {
+            "verb": "GLIDE_THERMAL",
+            "location_filter": None,
+            "must_be_present": False,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Beamed watching you ride the high thermals like a true Wind-Weaver",
+        }
+    ],
+    "glider_ace_ren": [
+        {
+            "verb": "GLIDE_THERMAL",
+            "location_filter": "heron_crown_roost",
+            "must_be_present": False,
+            "axis": "ingenuity",
+            "delta": 12,
+            "memory_note": "Cheered your daring thermal climb off Heron's Crown",
+        }
+    ],
+    "cartographer_elara": [
+        {
+            "verb": "PULSE_STROBE",
+            "location_filter": "stratosphere_observatory",
+            "must_be_present": False,
+            "axis": "ingenuity",
+            "delta": 15,
+            "memory_note": "Thrilled by your midnight optical handshake with orbital Echo-Twelve",
         }
     ],
     "cantor_naomi": [
@@ -116,6 +234,24 @@ NPC_ACTION_REACTIONS: dict[str, list[dict[str, Any]]] = {
             "axis": "harmony",
             "delta": 12,
             "memory_note": "Heard your pure sea-glass harmonics echoing across the basin",
+        },
+        {
+            "verb": "TUNE_CHIME",
+            "location_filter": None,
+            "must_be_present": False,
+            "axis": "harmony",
+            "delta": 8,
+            "memory_note": "Listened warmly as your bronze fork resonated across the swell",
+        },
+    ],
+    "listener_sara": [
+        {
+            "verb": "DEPLOY_BUOY",
+            "location_filter": "whispering_grotto",
+            "must_be_present": False,
+            "axis": "harmony",
+            "delta": 14,
+            "memory_note": "Delighted by your gentle whale-lullaby inside Whispering Grotto",
         }
     ],
     "chemist_lyra_kestrel": [
@@ -124,18 +260,18 @@ NPC_ACTION_REACTIONS: dict[str, list[dict[str, Any]]] = {
             "location_filter": None,
             "must_be_present": False,
             "axis": "eco_stewardship",
-            "delta": 10,
+            "delta": 12,
             "memory_note": "Learned you neutralized acidic geothermal plumes with alkali buffers",
         }
     ],
-    "echo_seven": [
+    "warden_sela_voss": [
         {
-            "verb": "RECALIBRATE_DRONE",
+            "verb": "BUFFER_BRINE",
             "location_filter": None,
             "must_be_present": False,
-            "axis": "ingenuity",
+            "axis": "trust",
             "delta": 10,
-            "memory_note": "Logged your non-destructive Pelagia sentinel recalibration",
+            "memory_note": "Respected your effort keeping caldera air and water safe for her crews",
         }
     ],
     "foreman_bren_kors": [
@@ -144,8 +280,36 @@ NPC_ACTION_REACTIONS: dict[str, list[dict[str, Any]]] = {
             "location_filter": None,
             "must_be_present": False,
             "axis": "trust",
-            "delta": 10,
+            "delta": 12,
             "memory_note": "Respected your steady work sealing geothermal fissures safely",
+        }
+    ],
+    "echo_seven": [
+        {
+            "verb": "RECALIBRATE_DRONE",
+            "location_filter": None,
+            "must_be_present": False,
+            "axis": "ingenuity",
+            "delta": 12,
+            "memory_note": "Logged your non-destructive Pelagia sentinel recalibration",
+        },
+        {
+            "verb": "DECRYPT_PRISM",
+            "location_filter": None,
+            "must_be_present": False,
+            "axis": "trust",
+            "delta": 8,
+            "memory_note": "Recorded your careful study of pre-flood optical archives",
+        },
+    ],
+    "cetacea_nine_mind": [
+        {
+            "verb": "TUNE_CHIME",
+            "location_filter": "cetacea_surfacing_berth",
+            "must_be_present": False,
+            "axis": "harmony",
+            "delta": 15,
+            "memory_note": "Answered your resonant bronze triad aboard the Archive Whale",
         }
     ],
 }
@@ -500,6 +664,42 @@ def compile_world() -> dict[str, Any]:
     compiled_npcs: list[dict[str, Any]] = []
     for n in npcs_db["npcs"]:
         nid = n["id"]
+        reactions = list(NPC_ACTION_REACTIONS.get(nid, []))
+        # Universal hospitality reaction when gifted while present
+        reactions.append(
+            {
+                "verb": "GIVE_GIFT",
+                "location_filter": None,
+                "must_be_present": True,
+                "axis": "warmth",
+                "delta": 10,
+                "memory_note": "Welcomed your thoughtful hospitality gift in person",
+            }
+        )
+        # Cherished favorite-item reconciliation boosts Trust & Harmony + 2-hop Rumor Ripples
+        for fav_item in n.get("favorite_items", [])[:2]:
+            reactions.append(
+                {
+                    "verb": "GIVE_GIFT",
+                    "item_filter": fav_item,
+                    "location_filter": None,
+                    "must_be_present": True,
+                    "axis": "trust",
+                    "delta": 14,
+                    "memory_note": f"Deeply moved that you brought their cherished {fav_item}",
+                }
+            )
+            reactions.append(
+                {
+                    "verb": "GIVE_GIFT",
+                    "item_filter": fav_item,
+                    "location_filter": None,
+                    "must_be_present": True,
+                    "axis": "harmony",
+                    "delta": 12,
+                    "memory_note": f"Felt renewed kinship over your thoughtful gift ({fav_item})",
+                }
+            )
         compiled_npcs.append(
             {
                 "id": nid,
@@ -511,7 +711,7 @@ def compile_world() -> dict[str, Any]:
                 "bio": n["bio"],
                 "initial_stats": dict(n["initial_stats"]),
                 "belief_lore_id": n["belief_lore_id"],
-                "action_reactions": NPC_ACTION_REACTIONS.get(nid, []),
+                "action_reactions": reactions,
             }
         )
 
@@ -725,13 +925,21 @@ def compile_world() -> dict[str, Any]:
         primary_npc = q.get("giver_npc_id") or (q["npcs"][0] if q["npcs"] else None)
         primary_loc = q["locations"][0] if q["locations"] else None
 
-        # NPC Status-Driven quest conditions (with Continuity Fallback OR-branch!)
+        # NPC Status-Driven quest conditions (Multi-Stat + World-Var + Continuity Fallback OR-branch!)
         if cat == "npc_status_quest":
             sreqs = q["status_conditions"]["social_requirements"]
             social_conds = []
             for sr in sreqs:
                 ctype = "npc_stat_gte" if sr["op"] == ">=" else "npc_stat_lte"
                 social_conds.append({"type": ctype, "npc": sr["npc_id"], "axis": sr["axis"], "value": sr["value"]})
+            for wreq in q["status_conditions"].get("world_state_requirements", []):
+                or_parts = [p.strip() for p in wreq.split(" OR ") if p.strip()]
+                parsed_or = [parse_world_condition_clause(p, valid_vars) for p in or_parts]
+                parsed_or = [c for c in parsed_or if c is not None]
+                if len(parsed_or) == 1:
+                    social_conds.append(parsed_or[0])
+                elif len(parsed_or) > 1:
+                    social_conds.append({"type": "any", "conditions": parsed_or})
             primary_branch: dict[str, Any] = (
                 {"type": "all", "conditions": social_conds} if len(social_conds) > 1 else social_conds[0]
             )

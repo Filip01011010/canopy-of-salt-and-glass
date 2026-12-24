@@ -12,6 +12,8 @@ extends Control
 
 signal location_travel_requested(location_id: String, via_transit_route: Dictionary)
 signal dialogue_requested(dialogue_id: String, npc_id: String)
+signal dialogue_option_chosen(option_id: String, npc_id: String)
+signal gift_offered(npc_id: String, item_id: String)
 signal storylet_choice_selected(storylet_id: String, choice_id: String)
 signal crafting_requested(item_id: String)
 signal encounter_resolve_requested(enemy_id: String)
@@ -153,12 +155,57 @@ func update_glide_badge(is_gliding: bool, is_submerged: bool) -> void:
 		_glide_button.text = "Jump / Solar Glide"
 
 
-func show_dialogue_node(dlg_node: Dictionary, npc_name: String, posture_label: String) -> void:
+var _active_dialogue_npc_name: String = ""
+var _active_dialogue_stats_lbl: Label = null
+var _active_dialogue_preamble_lbl: Label = null
+
+
+func show_dialogue_node(
+	dlg_node: Dictionary,
+	npc_id: String,
+	npc_name: String,
+	posture_label: String,
+	live_stats: Dictionary = {},
+	reactive_preamble: String = "",
+	favorite_items: Array = [],
+	player_inventory: Array = []
+) -> void:
+	_active_dialogue_npc_name = npc_name
 	_open_drawer("%s [%s]" % [npc_name, posture_label])
+
+	if not live_stats.is_empty():
+		_active_dialogue_stats_lbl = Label.new()
+		_active_dialogue_stats_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_active_dialogue_stats_lbl.text = _format_social_axes(live_stats)
+		_drawer_body.add_child(_active_dialogue_stats_lbl)
+	else:
+		_active_dialogue_stats_lbl = null
+
+	if not reactive_preamble.is_empty():
+		_active_dialogue_preamble_lbl = Label.new()
+		_active_dialogue_preamble_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_active_dialogue_preamble_lbl.text = reactive_preamble
+		_drawer_body.add_child(_active_dialogue_preamble_lbl)
+	else:
+		_active_dialogue_preamble_lbl = null
+
 	var text_lbl := Label.new()
 	text_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text_lbl.text = str(dlg_node.get("text", "..."))
 	_drawer_body.add_child(text_lbl)
+
+	# Social Reconciliation / Hospitality Gift button if carrying a cherished gift
+	for fav in favorite_items:
+		var fid := str(fav)
+		if fid in player_inventory:
+			var gbtn := Button.new()
+			gbtn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			gbtn.text = "[Offer Cherished Gift: %s (+Trust/+Harmony/+Warmth)]" % fid
+			gbtn.pressed.connect(func():
+				gift_offered.emit(npc_id, fid)
+			)
+			_drawer_body.add_child(gbtn)
+			break
 
 	var options: Array = dlg_node.get("options", [])
 	if options.is_empty():
@@ -180,11 +227,33 @@ func show_dialogue_node(dlg_node: Dictionary, npc_name: String, posture_label: S
 			var res: Dictionary = ChronicleRuntime.choose_dialogue_option(opt_id)
 			var nxt: Variant = res.get("next_node")
 			if typeof(nxt) == TYPE_DICTIONARY and not nxt.is_empty():
-				show_dialogue_node(nxt, npc_name, posture_label)
+				show_dialogue_node(nxt, npc_id, npc_name, posture_label, live_stats, reactive_preamble, favorite_items, player_inventory)
 			else:
 				close_drawer()
+			dialogue_option_chosen.emit(opt_id, npc_id)
 		)
 		_drawer_body.add_child(btn)
+
+
+func refresh_active_dialogue_posture(posture_label: String, live_stats: Dictionary, reactive_preamble: String) -> void:
+	if not _drawer_panel.visible:
+		return
+	if not _active_dialogue_npc_name.is_empty():
+		_drawer_title.text = "%s [%s]" % [_active_dialogue_npc_name, posture_label]
+	if _active_dialogue_stats_lbl != null and is_instance_valid(_active_dialogue_stats_lbl):
+		_active_dialogue_stats_lbl.text = _format_social_axes(live_stats)
+	if _active_dialogue_preamble_lbl != null and is_instance_valid(_active_dialogue_preamble_lbl) and not reactive_preamble.is_empty():
+		_active_dialogue_preamble_lbl.text = reactive_preamble
+
+
+func _format_social_axes(stats: Dictionary) -> String:
+	return "Social: Harmony %d | Trust %d | Ingenuity %d | Eco %d | Warmth %d" % [
+		int(stats.get("harmony", 0)),
+		int(stats.get("trust", 0)),
+		int(stats.get("ingenuity", 0)),
+		int(stats.get("eco_stewardship", 0)),
+		int(stats.get("warmth", 0)),
+	]
 
 
 func show_travel_drawer(current_loc: Dictionary, all_locs_by_id: Dictionary, transit_routes: Array) -> void:
@@ -352,16 +421,24 @@ func show_world_codex_drawer(
 	mutations: Array,
 	npcs_here: Array,
 	dialogue_by_npc: Dictionary,
-	director: ReactiveWorldDirector
+	director: ReactiveWorldDirector,
+	live_npc_stats: Dictionary = {},
+	discovered_lore_count: int = 0,
+	revealed_twists: Array = []
 ) -> void:
 	_open_drawer("Pelagic Crown Status & Local NPCs")
+
+	var summary_lbl := Label.new()
+	summary_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	summary_lbl.text = "Lore Discovered: %d | Plot Twists Revealed: %d" % [discovered_lore_count, revealed_twists.size()]
+	_drawer_body.add_child(summary_lbl)
 
 	var vars_lbl := Label.new()
 	vars_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var lines: Array[String] = []
 	for k in world_vars.keys():
 		lines.append("%s: %s" % [str(k), str(world_vars[k])])
-	vars_lbl.text = "World State:\n" + " | ".join(lines)
+	vars_lbl.text = "Live World State:\n" + " | ".join(lines)
 	_drawer_body.add_child(vars_lbl)
 
 	if not mutations.is_empty():
@@ -382,18 +459,40 @@ func show_world_codex_drawer(
 			continue
 		var nid := str(npc.get("id", ""))
 		var nname := str(npc.get("name", nid))
-		var posture := director.get_npc_posture(nid, npc.get("stats", npc.get("initial_stats", {})))
+		var stats: Dictionary = live_npc_stats.get(nid, npc.get("stats", npc.get("initial_stats", {})))
+		var posture := director.get_npc_posture(nid, stats)
+		var tier_id := str(posture.get("tier_id", "posture_cordial"))
+		var tier_label := tier_id.replace("posture_", "").replace("_", " ").capitalize()
 		var dlg_id := str(dialogue_by_npc.get(nid, ""))
 		if not dlg_id.is_empty():
 			var btn := Button.new()
 			btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
-			btn.text = "Talk -> %s (%s | %s)" % [nname, str(npc.get("role", "")), str(posture.get("tier_id", "cordial"))]
+			btn.text = "Talk -> %s [%s] (H:%d T:%d I:%d E:%d W:%d)" % [
+				nname, tier_label,
+				int(stats.get("harmony", 0)), int(stats.get("trust", 0)),
+				int(stats.get("ingenuity", 0)), int(stats.get("eco_stewardship", 0)),
+				int(stats.get("warmth", 0)),
+			]
 			btn.pressed.connect(func(): dialogue_requested.emit(dlg_id, nid))
 			_drawer_body.add_child(btn)
 		else:
 			var nl := Label.new()
-			nl.text = "  %s — %s (%s)" % [nname, str(npc.get("role", "")), str(posture.get("tier_id", "cordial"))]
+			nl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			nl.text = "  %s [%s] — H:%d T:%d I:%d E:%d W:%d" % [
+				nname, tier_label,
+				int(stats.get("harmony", 0)), int(stats.get("trust", 0)),
+				int(stats.get("ingenuity", 0)), int(stats.get("eco_stewardship", 0)),
+				int(stats.get("warmth", 0)),
+			]
 			_drawer_body.add_child(nl)
+
+		if tier_id == "posture_estranged":
+			var fbs := director.get_continuity_fallback_for_npc(nid)
+			if not fbs.is_empty():
+				var fl := Label.new()
+				fl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				fl.text = "    [Continuity Fallback] %s" % str(fbs[0].get("guarantee", ""))
+				_drawer_body.add_child(fl)
 
 
 func _open_drawer(title: String) -> void:

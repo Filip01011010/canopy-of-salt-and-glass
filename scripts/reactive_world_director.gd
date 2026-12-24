@@ -120,9 +120,9 @@ func get_npc_posture(npc_id: String, npc_stats: Dictionary) -> Dictionary:
 	var score := int(round((float(trust_val) + float(harmony_val)) * 0.5))
 
 	var tier_id := "posture_cordial"
-	if score <= -15:
+	if score <= -15 or trust_val <= -20 or harmony_val <= -20:
 		tier_id = "posture_estranged"
-	elif score < 0:
+	elif score < 0 or trust_val < 0 or harmony_val < 0:
 		tier_id = "posture_wary"
 	elif score >= 65:
 		tier_id = "posture_confidant"
@@ -147,6 +147,74 @@ func get_npc_posture(npc_id: String, npc_stats: Dictionary) -> Dictionary:
 
 func get_continuity_fallback(milestone_quest_id: String) -> Dictionary:
 	return continuity_contracts.get(milestone_quest_id, {})
+
+
+func get_continuity_fallback_for_npc(npc_id: String) -> Array:
+	var matches: Array = []
+	for cc in continuity_contracts.values():
+		if typeof(cc) == TYPE_DICTIONARY and str(cc.get("primary_npc_id", "")) == npc_id:
+			matches.append(cc)
+	return matches
+
+
+func get_posture_color(tier_id: String) -> Color:
+	match tier_id:
+		"posture_confidant":
+			return Color(1.0, 0.88, 0.36, 1.0)
+		"posture_trusted_ally":
+			return Color(0.42, 0.96, 0.72, 1.0)
+		"posture_wary":
+			return Color(1.0, 0.68, 0.28, 1.0)
+		"posture_estranged":
+			return Color(1.0, 0.34, 0.42, 1.0)
+		_:
+			return Color(0.95, 0.99, 0.96, 1.0)
+
+
+func build_reactive_npc_preamble(npc_id: String, npc_stats: Dictionary, world_vars: Dictionary) -> String:
+	var posture := get_npc_posture(npc_id, npc_stats)
+	var tier_id := str(posture.get("tier_id", "posture_cordial"))
+	var tier_data: Dictionary = posture.get("tier", {})
+	var profile: Dictionary = posture.get("reactive_profile", {})
+	var lines: Array[String] = []
+
+	if tier_id == "posture_estranged":
+		var alien := str(profile.get("alienated_behavior", tier_data.get("dialogue_behavior", "Guarded and distant.")))
+		lines.append("[Estranged] %s" % alien)
+		var fallbacks := get_continuity_fallback_for_npc(npc_id)
+		if not fallbacks.is_empty():
+			var fb_names: Array[String] = []
+			for f_id in fallbacks[0].get("fallback_npc_ids", []):
+				var frec: Dictionary = npcs_by_id.get(str(f_id), {})
+				fb_names.append(str(frec.get("name", f_id)))
+			lines.append("[Continuity Path Active] Main story remains open via: %s." % ", ".join(fb_names))
+	elif tier_id == "posture_wary":
+		lines.append("[Wary] %s" % str(tier_data.get("dialogue_behavior", "Watches your recent actions cautiously.")))
+	elif tier_id == "posture_confidant" or tier_id == "posture_trusted_ally":
+		var warm := str(profile.get("warm_ally_behavior", tier_data.get("dialogue_behavior", "Greets you warmly.")))
+		lines.append("[%s] %s" % [tier_id.replace("posture_", "").replace("_", " ").capitalize(), warm])
+
+	# Surface immediate live world-state context
+	if bool(world_vars.get("kelp_blight_active", false)):
+		lines.append("[World Crisis] Violet Kelp Blight spores are active on the inner reef.")
+	elif int(world_vars.get("reef_health", 65)) <= 45:
+		lines.append("[World Crisis] Reef vitality has fallen critically (%d) — lantern-rays are migrating away." % int(world_vars.get("reef_health", 0)))
+	if bool(world_vars.get("pact_publicly_known", false)):
+		lines.append("[Canopy News] The Living Silicon Pact between Elder Sable and Echo-Seven is public knowledge.")
+	if int(world_vars.get("syndicate_pressure", 60)) <= 30:
+		lines.append("[Canopy News] Halite Syndicate dredging pressure has eased across Meridian Junction.")
+
+	return "\n".join(lines)
+
+
+func get_zone_enemies(location_id: String, time_slot: String) -> Array:
+	var result: Array = []
+	for enm in enemies_by_id.values():
+		if typeof(enm) != TYPE_DICTIONARY:
+			continue
+		if location_id in enm.get("habitat_locations", []) and time_slot in enm.get("active_time_slots", []):
+			result.append(enm)
+	return result
 
 
 func resolve_non_lethal_encounter(enemy_id: String, player_items: Array) -> Dictionary:

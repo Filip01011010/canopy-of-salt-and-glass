@@ -153,10 +153,72 @@ func _run() -> void:
 		if saved.length() < 20 or not runtime.import_save_json(saved):
 			failures.append("Save/Load JSON roundtrip failed")
 
+		# 10. Live Reactivity Test: Non-dialogue witness action (TUNE_CHIME in Lin's presence)
+		#     AND Multi-Stat Quest Unlock (lin_atrium_dive requires BOTH trust >= 45 AND ingenuity >= 50)
+		runtime.load_world_file("res://world/world.json")
+		await process_frame
+		var lin_init_ing := int(inst.call(&"get_live_npc_stats", "artificer_lin").get("ingenuity", 0))
+		runtime.move_to("glass_spire_rooftops")
+		runtime.set_time_slot("zenith_tide")  # Lin is scheduled on glass_spire_rooftops during zenith_tide
+		runtime.emit_action("TUNE_CHIME", "spire_high_c", "tuning_fork_chime")
+		var lin_after_ing := int(inst.call(&"get_live_npc_stats", "artificer_lin").get("ingenuity", 0))
+		if lin_after_ing != lin_init_ing + 15:
+			failures.append("Expected Lin live ingenuity +15 after witnessed TUNE_CHIME (%d -> %d)" % [lin_init_ing, lin_after_ing])
+
+		var before_ids: Array[String] = []
+		for st in runtime.available_storylets():
+			before_ids.append(str(st.get("id", "")))
+		if "lin_atrium_dive" in before_ids:
+			failures.append("lin_atrium_dive should remain locked until BOTH Lin trust >= 45 AND ingenuity >= 50")
+
+		# Co-design hybrid solar capacitor (+30 ingenuity, +30 trust on Lin) -> unlocks multi-stat quest lin_atrium_dive!
+		runtime.choose_storylet("spire_solar_allocation", "route_to_reef_and_lin")
+		var after_ids: Array[String] = []
+		for st in runtime.available_storylets():
+			after_ids.append(str(st.get("id", "")))
+		if not ("lin_atrium_dive" in after_ids):
+			failures.append("Expected multi-stat quest 'lin_atrium_dive' to unlock after raising BOTH trust & ingenuity")
+
+		# 11. Live Reactivity Test: Ecological Harm -> Delayed World Ripple -> NPC Estrangement -> Continuity Fallback -> Reconciliation Gift
+		runtime.load_world_file("res://world/world.json")
+		await process_frame
+		var sable_init: Dictionary = inst.call(&"get_live_npc_stats", "elder_sable")
+		var sable_init_posture: Dictionary = director.get_npc_posture("elder_sable", sable_init)
+		if sable_init_posture.get("tier_id") != "posture_cordial":
+			failures.append("Expected Sable initial posture_cordial, got %s" % str(sable_init_posture.get("tier_id")))
+
+		# Overclock winch: reef_health 65 -> 40, elder_sable harmony 25 -> -5 (posture_wary)
+		runtime.choose_storylet("spire_solar_allocation", "overclock_salvage_winch")
+		if int(inst.live_world_vars.get("reef_health", -1)) != 40:
+			failures.append("Expected live reef_health == 40 after overclock_salvage_winch, got %s" % str(inst.live_world_vars.get("reef_health")))
+		var sable_mid: Dictionary = inst.call(&"get_live_npc_stats", "elder_sable")
+		if int(sable_mid.get("harmony", 999)) != -5:
+			failures.append("Expected Sable live harmony == -5 after winch choice, got %s" % str(sable_mid.get("harmony")))
+
+		# Advance 1 day -> delayed reef_decline_ripple fires (-10 salvage_power, -20 reef_keepers harmony -> Sable harmony -25 -> Estranged!)
+		runtime.advance_day()
+		var sable_estranged: Dictionary = inst.call(&"get_live_npc_stats", "elder_sable")
+		var sable_post: Dictionary = director.get_npc_posture("elder_sable", sable_estranged)
+		if sable_post.get("tier_id") != "posture_estranged":
+			failures.append("Expected Sable posture_estranged after reef_decline_ripple, got %s (stats=%s)" % [str(sable_post.get("tier_id")), str(sable_estranged)])
+		var preamble: String = director.build_reactive_npc_preamble("elder_sable", sable_estranged, inst.live_world_vars)
+		if not preamble.contains("[Estranged]") or not preamble.contains("[Continuity Path Active]"):
+			failures.append("Expected reactive preamble to surface [Estranged] and [Continuity Path Active], got: %s" % preamble)
+
+		# 12. Reconciliation via GIVE_GIFT (favorite item kelp_jasmine_tea_tin at mangrove_terrace during sun_rise)
+		runtime.move_to("mangrove_terrace")
+		runtime.set_time_slot("sun_rise")
+		var pre_gift_trust := int(inst.call(&"get_live_npc_stats", "elder_sable").get("trust", 0))
+		var pre_gift_warmth := int(inst.call(&"get_live_npc_stats", "elder_sable").get("warmth", 0))
+		inst.call(&"offer_reconciliation_gift", "elder_sable", "kelp_jasmine_tea_tin")
+		var post_gift: Dictionary = inst.call(&"get_live_npc_stats", "elder_sable")
+		if int(post_gift.get("trust", 0)) <= pre_gift_trust or int(post_gift.get("warmth", 0)) <= pre_gift_warmth:
+			failures.append("Expected GIVE_GIFT with kelp_jasmine_tea_tin to boost Sable live trust & warmth (%s -> %s)" % [str(sable_estranged), str(post_gift)])
+
 		inst.queue_free()
 
 	if failures.is_empty():
-		print("[Canopy of Salt & Glass | Godot 4.7.2 + LIVE RUST] ALL MULTI-ACT TESTS PASSED!")
+		print("[Canopy of Salt & Glass | Godot 4.7.2 + LIVE RUST] ALL MULTI-ACT & LIVE REACTIVITY TESTS PASSED!")
 		quit(0)
 	else:
 		for f in failures:

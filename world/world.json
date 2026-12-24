@@ -712,7 +712,8 @@
       "ALIGN_MIRROR",
       "PULSE_STROBE",
       "INJECT_SPORE",
-      "PLAY_GLASS_HARP"
+      "PLAY_GLASS_HARP",
+      "GIVE_GIFT"
     ]
   },
   "lore": {
@@ -1539,7 +1540,68 @@
           "warmth": 20
         },
         "belief_lore_id": "reef_council_charter",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "PLANT_CORAL",
+            "location_filter": null,
+            "must_be_present": false,
+            "axis": "eco_stewardship",
+            "delta": 10,
+            "memory_note": "Heard you nurtured living coral polyps on the reefs"
+          },
+          {
+            "verb": "INJECT_SPORE",
+            "location_filter": null,
+            "must_be_present": false,
+            "axis": "harmony",
+            "delta": 10,
+            "memory_note": "Sensed your careful nutrient pulse through the Sky-Mangrove roots"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "coral_spore_ampoule",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished coral_spore_ampoule"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "coral_spore_ampoule",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (coral_spore_ampoule)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "kelp_jasmine_tea_tin",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished kelp_jasmine_tea_tin"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "kelp_jasmine_tea_tin",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (kelp_jasmine_tea_tin)"
+          }
+        ]
       },
       {
         "id": "artificer_lin",
@@ -1570,6 +1632,58 @@
             "axis": "ingenuity",
             "delta": 15,
             "memory_note": "Witnessed your harmonic tuning atop the Glass Spires"
+          },
+          {
+            "verb": "ALIGN_MIRROR",
+            "location_filter": null,
+            "must_be_present": false,
+            "axis": "ingenuity",
+            "delta": 10,
+            "memory_note": "Admired your precision Fresnel mirror alignment"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "salvaged_solar_ribbon",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished salvaged_solar_ribbon"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "salvaged_solar_ribbon",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (salvaged_solar_ribbon)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "opti_crystal_prism",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished opti_crystal_prism"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "opti_crystal_prism",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (opti_crystal_prism)"
           }
         ]
       },
@@ -1600,8 +1714,60 @@
             "location_filter": null,
             "must_be_present": false,
             "axis": "ingenuity",
-            "delta": 10,
+            "delta": 12,
             "memory_note": "Logged your non-destructive Pelagia sentinel recalibration"
+          },
+          {
+            "verb": "DECRYPT_PRISM",
+            "location_filter": null,
+            "must_be_present": false,
+            "axis": "trust",
+            "delta": 8,
+            "memory_note": "Recorded your careful study of pre-flood optical archives"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "opti_crystal_prism",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished opti_crystal_prism"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "opti_crystal_prism",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (opti_crystal_prism)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "blight_sample_vial",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished blight_sample_vial"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "blight_sample_vial",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (blight_sample_vial)"
           }
         ]
       },
@@ -1634,6 +1800,58 @@
             "axis": "eco_stewardship",
             "delta": 12,
             "memory_note": "Heard you grafted new coral polyps onto the luminous reef"
+          },
+          {
+            "verb": "HARVEST_KELP",
+            "location_filter": "luminous_kelp_reef",
+            "must_be_present": false,
+            "axis": "eco_stewardship",
+            "delta": -10,
+            "memory_note": "Worried that aggressive kelp shearing disturbed the lantern-ray nursery"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "coral_spore_ampoule",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished coral_spore_ampoule"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "coral_spore_ampoule",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (coral_spore_ampoule)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "alkaline_buffer_pod",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished alkaline_buffer_pod"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "alkaline_buffer_pod",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (alkaline_buffer_pod)"
           }
         ]
       },
@@ -1658,7 +1876,52 @@
           "warmth": 30
         },
         "belief_lore_id": "reef_council_charter",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "sky_mangrove_spar",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished sky_mangrove_spar"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "sky_mangrove_spar",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (sky_mangrove_spar)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "cloud_citrus_marmalade",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished cloud_citrus_marmalade"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "cloud_citrus_marmalade",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (cloud_citrus_marmalade)"
+          }
+        ]
       },
       {
         "id": "warden_ilona",
@@ -1681,7 +1944,68 @@
           "warmth": 5
         },
         "belief_lore_id": "caldera_cascade_myth",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "PLANT_CORAL",
+            "location_filter": null,
+            "must_be_present": false,
+            "axis": "harmony",
+            "delta": 8,
+            "memory_note": "Noted your respect for Reef Council ecological restoration"
+          },
+          {
+            "verb": "DECRYPT_PRISM",
+            "location_filter": null,
+            "must_be_present": false,
+            "axis": "trust",
+            "delta": -6,
+            "memory_note": "Grew cautious upon hearing you unlocked Old-World silicon archives"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "reef_ceramic_shard",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished reef_ceramic_shard"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "reef_ceramic_shard",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (reef_ceramic_shard)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "kelp_jasmine_tea_tin",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished kelp_jasmine_tea_tin"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "kelp_jasmine_tea_tin",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (kelp_jasmine_tea_tin)"
+          }
+        ]
       },
       {
         "id": "steward_kael_drift",
@@ -1704,7 +2028,52 @@
           "warmth": 20
         },
         "belief_lore_id": "taboo_kelp_blight",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "alkaline_buffer_pod",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished alkaline_buffer_pod"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "alkaline_buffer_pod",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (alkaline_buffer_pod)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "bio_sealant_gel",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished bio_sealant_gel"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "bio_sealant_gel",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (bio_sealant_gel)"
+          }
+        ]
       },
       {
         "id": "orchardist_yara",
@@ -1727,7 +2096,52 @@
           "warmth": 30
         },
         "belief_lore_id": "maren_solis_tea_stitch",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "mangrove_resin",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished mangrove_resin"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "mangrove_resin",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (mangrove_resin)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "coral_spore_ampoule",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished coral_spore_ampoule"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "coral_spore_ampoule",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (coral_spore_ampoule)"
+          }
+        ]
       },
       {
         "id": "gondolier_bina",
@@ -1750,7 +2164,52 @@
           "warmth": 30
         },
         "belief_lore_id": "mycelium_root_whisper",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "carbon_mycelium_cable",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished carbon_mycelium_cable"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "carbon_mycelium_cable",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (carbon_mycelium_cable)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "kelp_jasmine_tea_tin",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished kelp_jasmine_tea_tin"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "kelp_jasmine_tea_tin",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (kelp_jasmine_tea_tin)"
+          }
+        ]
       },
       {
         "id": "herbalist_linnea",
@@ -1773,7 +2232,52 @@
           "warmth": 20
         },
         "belief_lore_id": "mycelium_root_whisper",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "spore_splicer_pipette",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished spore_splicer_pipette"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "spore_splicer_pipette",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (spore_splicer_pipette)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "luminous_kelp_gel",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished luminous_kelp_gel"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "luminous_kelp_gel",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (luminous_kelp_gel)"
+          }
+        ]
       },
       {
         "id": "caretaker_maren_junior",
@@ -1796,7 +2300,52 @@
           "warmth": 35
         },
         "belief_lore_id": "lantern_ray_migration_song",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "luminous_kelp_gel",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished luminous_kelp_gel"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "luminous_kelp_gel",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (luminous_kelp_gel)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "cloud_citrus_marmalade",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished cloud_citrus_marmalade"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "cloud_citrus_marmalade",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (cloud_citrus_marmalade)"
+          }
+        ]
       },
       {
         "id": "master_orion_kade",
@@ -1819,7 +2368,68 @@
           "warmth": 15
         },
         "belief_lore_id": "diver_nursery_buoy",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "DIVE_SALVAGE",
+            "location_filter": null,
+            "must_be_present": false,
+            "axis": "ingenuity",
+            "delta": 10,
+            "memory_note": "Respected your skilled deep-salvage engineering"
+          },
+          {
+            "verb": "ALIGN_MIRROR",
+            "location_filter": "sun_forge_decks",
+            "must_be_present": false,
+            "axis": "trust",
+            "delta": 12,
+            "memory_note": "Praised your mastery of the Sun-Forge parabolic mirrors"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "salvaged_capacitor",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished salvaged_capacitor"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "salvaged_capacitor",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (salvaged_capacitor)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "titanium_filament",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished titanium_filament"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "titanium_filament",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (titanium_filament)"
+          }
+        ]
       },
       {
         "id": "diver_kora",
@@ -1842,7 +2452,68 @@
           "warmth": 20
         },
         "belief_lore_id": "whispering_siphon_riddle",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "DIVE_SALVAGE",
+            "location_filter": "meridian_junction_b",
+            "must_be_present": false,
+            "axis": "trust",
+            "delta": 12,
+            "memory_note": "Impressed by your calm diving inside Meridian Junction B"
+          },
+          {
+            "verb": "DEPLOY_BUOY",
+            "location_filter": null,
+            "must_be_present": false,
+            "axis": "harmony",
+            "delta": 8,
+            "memory_note": "Appreciated your non-lethal hydrophone herding around reef fauna"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "abyssal_rebreather_rig",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished abyssal_rebreather_rig"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "abyssal_rebreather_rig",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (abyssal_rebreather_rig)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "bio_sealant_gel",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished bio_sealant_gel"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "bio_sealant_gel",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (bio_sealant_gel)"
+          }
+        ]
       },
       {
         "id": "lensmaker_soren",
@@ -1865,7 +2536,52 @@
           "warmth": 10
         },
         "belief_lore_id": "sun_forge_mirror_almanac",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "opti_crystal_prism",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished opti_crystal_prism"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "opti_crystal_prism",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (opti_crystal_prism)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "opti_decryptor_lens",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished opti_decryptor_lens"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "opti_decryptor_lens",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (opti_decryptor_lens)"
+          }
+        ]
       },
       {
         "id": "rigger_joss",
@@ -1888,7 +2604,52 @@
           "warmth": 25
         },
         "belief_lore_id": "gilded_crab_shanty",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "salt_bronze_ingot",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished salt_bronze_ingot"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "salt_bronze_ingot",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (salt_bronze_ingot)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "salvaged_capacitor",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished salvaged_capacitor"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "salvaged_capacitor",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (salvaged_capacitor)"
+          }
+        ]
       },
       {
         "id": "mechanic_zed",
@@ -1911,7 +2672,52 @@
           "warmth": 20
         },
         "belief_lore_id": "truth_caldera_cascade",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "titanium_filament",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished titanium_filament"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "titanium_filament",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (titanium_filament)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "bio_sealant_gel",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished bio_sealant_gel"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "bio_sealant_gel",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (bio_sealant_gel)"
+          }
+        ]
       },
       {
         "id": "tinker_nessa",
@@ -1934,7 +2740,52 @@
           "warmth": 25
         },
         "belief_lore_id": "sun_forge_mirror_almanac",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "salvaged_solar_ribbon",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished salvaged_solar_ribbon"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "salvaged_solar_ribbon",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (salvaged_solar_ribbon)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "sea_glass_lens",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished sea_glass_lens"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "sea_glass_lens",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (sea_glass_lens)"
+          }
+        ]
       },
       {
         "id": "captain_mirek",
@@ -1957,7 +2808,60 @@
           "warmth": 35
         },
         "belief_lore_id": "sky_weave_migration_map",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "GLIDE_THERMAL",
+            "location_filter": null,
+            "must_be_present": false,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Beamed watching you ride the high thermals like a true Wind-Weaver"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "kelp_silk_weave",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished kelp_silk_weave"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "kelp_silk_weave",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (kelp_silk_weave)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "salt_wren_compass",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished salt_wren_compass"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "salt_wren_compass",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (salt_wren_compass)"
+          }
+        ]
       },
       {
         "id": "glider_ace_ren",
@@ -1980,7 +2884,60 @@
           "warmth": 30
         },
         "belief_lore_id": "sky_weave_migration_map",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "GLIDE_THERMAL",
+            "location_filter": "heron_crown_roost",
+            "must_be_present": false,
+            "axis": "ingenuity",
+            "delta": 12,
+            "memory_note": "Cheered your daring thermal climb off Heron's Crown"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "solar_glider_wing",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished solar_glider_wing"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "solar_glider_wing",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (solar_glider_wing)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "thermal_glider_harness",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished thermal_glider_harness"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "thermal_glider_harness",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (thermal_glider_harness)"
+          }
+        ]
       },
       {
         "id": "cartographer_elara",
@@ -2003,7 +2960,60 @@
           "warmth": 15
         },
         "belief_lore_id": "echo_twelve_orbital_ephemeris",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "PULSE_STROBE",
+            "location_filter": "stratosphere_observatory",
+            "must_be_present": false,
+            "axis": "ingenuity",
+            "delta": 15,
+            "memory_note": "Thrilled by your midnight optical handshake with orbital Echo-Twelve"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "thermal_glider_harness",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished thermal_glider_harness"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "thermal_glider_harness",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (thermal_glider_harness)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "barometric_sponge_pearl",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished barometric_sponge_pearl"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "barometric_sponge_pearl",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (barometric_sponge_pearl)"
+          }
+        ]
       },
       {
         "id": "weaver_tali",
@@ -2026,7 +3036,52 @@
           "warmth": 25
         },
         "belief_lore_id": "era_great_thaw",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "kelp_silk_weave",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished kelp_silk_weave"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "kelp_silk_weave",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (kelp_silk_weave)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "carbon_mycelium_cable",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished carbon_mycelium_cable"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "carbon_mycelium_cable",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (carbon_mycelium_cable)"
+          }
+        ]
       },
       {
         "id": "smuggler_pip",
@@ -2049,7 +3104,52 @@
           "warmth": 25
         },
         "belief_lore_id": "drift_navigator_tide_stone",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "acoustic_decoy_chime",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished acoustic_decoy_chime"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "acoustic_decoy_chime",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (acoustic_decoy_chime)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "cloud_citrus_marmalade",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished cloud_citrus_marmalade"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "cloud_citrus_marmalade",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (cloud_citrus_marmalade)"
+          }
+        ]
       },
       {
         "id": "cantor_naomi",
@@ -2080,6 +3180,58 @@
             "axis": "harmony",
             "delta": 12,
             "memory_note": "Heard your pure sea-glass harmonics echoing across the basin"
+          },
+          {
+            "verb": "TUNE_CHIME",
+            "location_filter": null,
+            "must_be_present": false,
+            "axis": "harmony",
+            "delta": 8,
+            "memory_note": "Listened warmly as your bronze fork resonated across the swell"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "piezo_coral_shard",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished piezo_coral_shard"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "piezo_coral_shard",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (piezo_coral_shard)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "echo_five_sheet_music",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished echo_five_sheet_music"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "echo_five_sheet_music",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (echo_five_sheet_music)"
           }
         ]
       },
@@ -2104,7 +3256,52 @@
           "warmth": 20
         },
         "belief_lore_id": "whale_acoustic_protocol",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "salt_bronze_ingot",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished salt_bronze_ingot"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "salt_bronze_ingot",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (salt_bronze_ingot)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "piezo_coral_shard",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished piezo_coral_shard"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "piezo_coral_shard",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (piezo_coral_shard)"
+          }
+        ]
       },
       {
         "id": "listener_sara",
@@ -2127,7 +3324,60 @@
           "warmth": 30
         },
         "belief_lore_id": "cetacea_seven_beacon_chant",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "DEPLOY_BUOY",
+            "location_filter": "whispering_grotto",
+            "must_be_present": false,
+            "axis": "harmony",
+            "delta": 14,
+            "memory_note": "Delighted by your gentle whale-lullaby inside Whispering Grotto"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "hydrophone_lure_buoy",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished hydrophone_lure_buoy"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "hydrophone_lure_buoy",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (hydrophone_lure_buoy)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "echo_five_sheet_music",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished echo_five_sheet_music"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "echo_five_sheet_music",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (echo_five_sheet_music)"
+          }
+        ]
       },
       {
         "id": "chorister_darius",
@@ -2150,7 +3400,52 @@
           "warmth": 10
         },
         "belief_lore_id": "choir_glass_harmonics",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "piezo_coral_shard",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished piezo_coral_shard"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "piezo_coral_shard",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (piezo_coral_shard)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "coral_spore_ampoule",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished coral_spore_ampoule"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "coral_spore_ampoule",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (coral_spore_ampoule)"
+          }
+        ]
       },
       {
         "id": "scribe_corin",
@@ -2173,7 +3468,52 @@
           "warmth": 25
         },
         "belief_lore_id": "era_great_thaw",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "opti_decryptor_lens",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished opti_decryptor_lens"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "opti_decryptor_lens",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (opti_decryptor_lens)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "echo_four_weather_wafer",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished echo_four_weather_wafer"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "echo_four_weather_wafer",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (echo_four_weather_wafer)"
+          }
+        ]
       },
       {
         "id": "lighthouse_keeper_finn",
@@ -2196,7 +3536,52 @@
           "warmth": 25
         },
         "belief_lore_id": "prism_lighthouse_log",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "sea_glass_lens",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished sea_glass_lens"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "sea_glass_lens",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (sea_glass_lens)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "barometric_sponge_pearl",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished barometric_sponge_pearl"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "barometric_sponge_pearl",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (barometric_sponge_pearl)"
+          }
+        ]
       },
       {
         "id": "wrecker_maris",
@@ -2219,7 +3604,52 @@
           "warmth": 20
         },
         "belief_lore_id": "echo_four_weather_log",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "biolum_strobe_lantern",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished biolum_strobe_lantern"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "biolum_strobe_lantern",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (biolum_strobe_lantern)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "barometric_sponge_pearl",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished barometric_sponge_pearl"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "barometric_sponge_pearl",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (barometric_sponge_pearl)"
+          }
+        ]
       },
       {
         "id": "director_varek_dorn",
@@ -2242,7 +3672,52 @@
           "warmth": -5
         },
         "belief_lore_id": "syndicate_manifest_409",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "titanium_filament",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished titanium_filament"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "titanium_filament",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (titanium_filament)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "opti_crystal_prism",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished opti_crystal_prism"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "opti_crystal_prism",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (opti_crystal_prism)"
+          }
+        ]
       },
       {
         "id": "warden_sela_voss",
@@ -2265,7 +3740,60 @@
           "warmth": 5
         },
         "belief_lore_id": "caldera_cascade_myth",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "BUFFER_BRINE",
+            "location_filter": null,
+            "must_be_present": false,
+            "axis": "trust",
+            "delta": 10,
+            "memory_note": "Respected your effort keeping caldera air and water safe for her crews"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "salvaged_capacitor",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished salvaged_capacitor"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "salvaged_capacitor",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (salvaged_capacitor)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "alkaline_buffer_pod",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished alkaline_buffer_pod"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "alkaline_buffer_pod",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (alkaline_buffer_pod)"
+          }
+        ]
       },
       {
         "id": "chemist_lyra_kestrel",
@@ -2294,8 +3822,52 @@
             "location_filter": null,
             "must_be_present": false,
             "axis": "eco_stewardship",
-            "delta": 10,
+            "delta": 12,
             "memory_note": "Learned you neutralized acidic geothermal plumes with alkali buffers"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "halite_alkali_salt",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished halite_alkali_salt"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "halite_alkali_salt",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (halite_alkali_salt)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "salt_lotus_seed_bulb",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished salt_lotus_seed_bulb"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "salt_lotus_seed_bulb",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (salt_lotus_seed_bulb)"
           }
         ]
       },
@@ -2326,8 +3898,52 @@
             "location_filter": null,
             "must_be_present": false,
             "axis": "trust",
-            "delta": 10,
+            "delta": 12,
             "memory_note": "Respected your steady work sealing geothermal fissures safely"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "bio_sealant_gel",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished bio_sealant_gel"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "bio_sealant_gel",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (bio_sealant_gel)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "titanium_filament",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished titanium_filament"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "titanium_filament",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (titanium_filament)"
           }
         ]
       },
@@ -2352,7 +3968,52 @@
           "warmth": 30
         },
         "belief_lore_id": "varek_medical_slate",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "highland_honey_jar",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished highland_honey_jar"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "highland_honey_jar",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (highland_honey_jar)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "salt_lotus_seed_bulb",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished salt_lotus_seed_bulb"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "salt_lotus_seed_bulb",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (salt_lotus_seed_bulb)"
+          }
+        ]
       },
       {
         "id": "broker_cassian",
@@ -2375,7 +4036,52 @@
           "warmth": 20
         },
         "belief_lore_id": "cassian_choir_signet",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "opti_crystal_prism",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished opti_crystal_prism"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "opti_crystal_prism",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (opti_crystal_prism)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "cassian_indigo_die",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished cassian_indigo_die"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "cassian_indigo_die",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (cassian_indigo_die)"
+          }
+        ]
       },
       {
         "id": "echo_one_aegis",
@@ -2398,7 +4104,52 @@
           "warmth": -20
         },
         "belief_lore_id": "sovereign_wake_cipher",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "vane_harmonic_key",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished vane_harmonic_key"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "vane_harmonic_key",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (vane_harmonic_key)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "parents_lullaby_stave",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished parents_lullaby_stave"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "parents_lullaby_stave",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (parents_lullaby_stave)"
+          }
+        ]
       },
       {
         "id": "echo_three_cinder",
@@ -2421,7 +4172,52 @@
           "warmth": -10
         },
         "belief_lore_id": "truth_caldera_cascade",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "opti_decryptor_lens",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished opti_decryptor_lens"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "opti_decryptor_lens",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (opti_decryptor_lens)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "bio_sealant_gel",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished bio_sealant_gel"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "bio_sealant_gel",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (bio_sealant_gel)"
+          }
+        ]
       },
       {
         "id": "echo_four_tempest",
@@ -2444,7 +4240,52 @@
           "warmth": 15
         },
         "belief_lore_id": "echo_four_weather_log",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "barometric_sponge_pearl",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished barometric_sponge_pearl"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "barometric_sponge_pearl",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (barometric_sponge_pearl)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "amber_lighthouse_shutter",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished amber_lighthouse_shutter"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "amber_lighthouse_shutter",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (amber_lighthouse_shutter)"
+          }
+        ]
       },
       {
         "id": "echo_five_archivist",
@@ -2467,7 +4308,52 @@
           "warmth": 30
         },
         "belief_lore_id": "vane_final_testament",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "piezo_coral_shard",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished piezo_coral_shard"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "piezo_coral_shard",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (piezo_coral_shard)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "echo_five_sheet_music",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished echo_five_sheet_music"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "echo_five_sheet_music",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (echo_five_sheet_music)"
+          }
+        ]
       },
       {
         "id": "echo_twelve_orbital",
@@ -2490,7 +4376,52 @@
           "warmth": 10
         },
         "belief_lore_id": "echo_twelve_orbital_ephemeris",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "echo_twelve_orbital_key",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished echo_twelve_orbital_key"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "echo_twelve_orbital_key",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (echo_twelve_orbital_key)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "biolum_strobe_lantern",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished biolum_strobe_lantern"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "biolum_strobe_lantern",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (biolum_strobe_lantern)"
+          }
+        ]
       },
       {
         "id": "cetacea_nine_mind",
@@ -2513,7 +4444,60 @@
           "warmth": 20
         },
         "belief_lore_id": "whale_acoustic_protocol",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "TUNE_CHIME",
+            "location_filter": "cetacea_surfacing_berth",
+            "must_be_present": false,
+            "axis": "harmony",
+            "delta": 15,
+            "memory_note": "Answered your resonant bronze triad aboard the Archive Whale"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "tuning_fork_chime",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished tuning_fork_chime"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "tuning_fork_chime",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (tuning_fork_chime)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "salt_wren_compass",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished salt_wren_compass"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "salt_wren_compass",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (salt_wren_compass)"
+          }
+        ]
       },
       {
         "id": "cetacea_eight_mind",
@@ -2536,7 +4520,52 @@
           "warmth": 25
         },
         "belief_lore_id": "cetacea_seven_beacon_chant",
-        "action_reactions": []
+        "action_reactions": [
+          {
+            "verb": "GIVE_GIFT",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "warmth",
+            "delta": 10,
+            "memory_note": "Welcomed your thoughtful hospitality gift in person"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "glass_harp_bow",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished glass_harp_bow"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "glass_harp_bow",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (glass_harp_bow)"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "cetacea_seven_echo_pearl",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 14,
+            "memory_note": "Deeply moved that you brought their cherished cetacea_seven_echo_pearl"
+          },
+          {
+            "verb": "GIVE_GIFT",
+            "item_filter": "cetacea_seven_echo_pearl",
+            "location_filter": null,
+            "must_be_present": true,
+            "axis": "harmony",
+            "delta": 12,
+            "memory_note": "Felt renewed kinship over your thoughtful gift (cetacea_seven_echo_pearl)"
+          }
+        ]
       }
     ],
     "relations": [
@@ -9358,6 +11387,21 @@
                     "npc": "elder_sable",
                     "axis": "harmony",
                     "value": 35
+                  },
+                  {
+                    "type": "any",
+                    "conditions": [
+                      {
+                        "type": "world_var_eq",
+                        "var": "pact_publicly_known",
+                        "value": false
+                      },
+                      {
+                        "type": "world_var_gte",
+                        "var": "reef_health",
+                        "value": 55
+                      }
+                    ]
                   }
                 ]
               },
@@ -9474,6 +11518,11 @@
                     "npc": "artificer_lin",
                     "axis": "trust",
                     "value": 45
+                  },
+                  {
+                    "type": "world_var_gte",
+                    "var": "salvage_power",
+                    "value": 45
                   }
                 ]
               },
@@ -9587,6 +11636,11 @@
                 "npc": "echo_seven",
                 "axis": "trust",
                 "value": 35
+              },
+              {
+                "type": "world_var_gte",
+                "var": "reef_health",
+                "value": 55
               }
             ]
           }
@@ -9679,10 +11733,30 @@
             "state": "completed"
           },
           {
-            "type": "npc_stat_gte",
-            "npc": "botanist_mira_chen",
-            "axis": "eco_stewardship",
-            "value": 45
+            "type": "all",
+            "conditions": [
+              {
+                "type": "npc_stat_gte",
+                "npc": "botanist_mira_chen",
+                "axis": "eco_stewardship",
+                "value": 45
+              },
+              {
+                "type": "any",
+                "conditions": [
+                  {
+                    "type": "world_var_eq",
+                    "var": "kelp_blight_active",
+                    "value": false
+                  },
+                  {
+                    "type": "world_var_gte",
+                    "var": "reef_health",
+                    "value": 60
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -9776,10 +11850,20 @@
             "type": "any",
             "conditions": [
               {
-                "type": "npc_stat_gte",
-                "npc": "skiffwright_toma",
-                "axis": "warmth",
-                "value": 45
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "npc_stat_gte",
+                    "npc": "skiffwright_toma",
+                    "axis": "warmth",
+                    "value": 45
+                  },
+                  {
+                    "type": "world_var_gte",
+                    "var": "reef_health",
+                    "value": 50
+                  }
+                ]
               },
               {
                 "type": "npc_stat_gte",
@@ -9878,10 +11962,20 @@
             "state": "completed"
           },
           {
-            "type": "npc_stat_gte",
-            "npc": "warden_ilona",
-            "axis": "harmony",
-            "value": 40
+            "type": "all",
+            "conditions": [
+              {
+                "type": "npc_stat_gte",
+                "npc": "warden_ilona",
+                "axis": "harmony",
+                "value": 40
+              },
+              {
+                "type": "world_var_gte",
+                "var": "archive_awakening_level",
+                "value": 35
+              }
+            ]
           }
         ]
       },
@@ -9985,6 +12079,11 @@
                 "npc": "master_orion_kade",
                 "axis": "trust",
                 "value": 35
+              },
+              {
+                "type": "world_var_lte",
+                "var": "syndicate_pressure",
+                "value": 75
               }
             ]
           }
@@ -10093,6 +12192,11 @@
                     "npc": "diver_kora",
                     "axis": "eco_stewardship",
                     "value": 30
+                  },
+                  {
+                    "type": "world_var_gte",
+                    "var": "syndicate_pressure",
+                    "value": 40
                   }
                 ]
               },
@@ -10203,10 +12307,20 @@
             "state": "completed"
           },
           {
-            "type": "npc_stat_gte",
-            "npc": "captain_mirek",
-            "axis": "warmth",
-            "value": 45
+            "type": "all",
+            "conditions": [
+              {
+                "type": "npc_stat_gte",
+                "npc": "captain_mirek",
+                "axis": "warmth",
+                "value": 45
+              },
+              {
+                "type": "world_var_eq",
+                "var": "archive_whale_surfaced",
+                "value": true
+              }
+            ]
           }
         ]
       },
@@ -10310,6 +12424,11 @@
                 "npc": "glider_ace_ren",
                 "axis": "ingenuity",
                 "value": 30
+              },
+              {
+                "type": "world_var_gte",
+                "var": "salvage_power",
+                "value": 40
               }
             ]
           }
@@ -10405,10 +12524,20 @@
             "type": "any",
             "conditions": [
               {
-                "type": "npc_stat_gte",
-                "npc": "cartographer_elara",
-                "axis": "ingenuity",
-                "value": 50
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "npc_stat_gte",
+                    "npc": "cartographer_elara",
+                    "axis": "ingenuity",
+                    "value": 50
+                  },
+                  {
+                    "type": "world_var_gte",
+                    "var": "archive_awakening_level",
+                    "value": 45
+                  }
+                ]
               },
               {
                 "type": "npc_stat_gte",
@@ -10510,10 +12639,20 @@
             "type": "any",
             "conditions": [
               {
-                "type": "npc_stat_gte",
-                "npc": "smuggler_pip",
-                "axis": "trust",
-                "value": 30
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "npc_stat_gte",
+                    "npc": "smuggler_pip",
+                    "axis": "trust",
+                    "value": 30
+                  },
+                  {
+                    "type": "world_var_gte",
+                    "var": "syndicate_pressure",
+                    "value": 45
+                  }
+                ]
               },
               {
                 "type": "npc_stat_gte",
@@ -10615,10 +12754,20 @@
             "type": "any",
             "conditions": [
               {
-                "type": "npc_stat_gte",
-                "npc": "cantor_naomi",
-                "axis": "harmony",
-                "value": 45
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "npc_stat_gte",
+                    "npc": "cantor_naomi",
+                    "axis": "harmony",
+                    "value": 45
+                  },
+                  {
+                    "type": "world_var_gte",
+                    "var": "reef_health",
+                    "value": 50
+                  }
+                ]
               },
               {
                 "type": "npc_stat_gte",
@@ -10735,6 +12884,11 @@
                 "npc": "listener_sara",
                 "axis": "warmth",
                 "value": 40
+              },
+              {
+                "type": "world_var_eq",
+                "var": "archive_whale_surfaced",
+                "value": true
               }
             ]
           }
@@ -10827,10 +12981,20 @@
             "state": "completed"
           },
           {
-            "type": "npc_stat_gte",
-            "npc": "lighthouse_keeper_finn",
-            "axis": "warmth",
-            "value": 35
+            "type": "all",
+            "conditions": [
+              {
+                "type": "npc_stat_gte",
+                "npc": "lighthouse_keeper_finn",
+                "axis": "warmth",
+                "value": 35
+              },
+              {
+                "type": "world_var_eq",
+                "var": "archive_whale_surfaced",
+                "value": true
+              }
+            ]
           }
         ]
       },
@@ -10939,10 +13103,20 @@
             "state": "completed"
           },
           {
-            "type": "npc_stat_gte",
-            "npc": "broker_cassian",
-            "axis": "trust",
-            "value": 35
+            "type": "all",
+            "conditions": [
+              {
+                "type": "npc_stat_gte",
+                "npc": "broker_cassian",
+                "axis": "trust",
+                "value": 35
+              },
+              {
+                "type": "world_var_gte",
+                "var": "syndicate_pressure",
+                "value": 35
+              }
+            ]
           }
         ]
       },
@@ -11043,10 +13217,20 @@
             "state": "completed"
           },
           {
-            "type": "npc_stat_gte",
-            "npc": "director_varek_dorn",
-            "axis": "ingenuity",
-            "value": 50
+            "type": "all",
+            "conditions": [
+              {
+                "type": "npc_stat_gte",
+                "npc": "director_varek_dorn",
+                "axis": "ingenuity",
+                "value": 50
+              },
+              {
+                "type": "world_var_lte",
+                "var": "syndicate_pressure",
+                "value": 65
+              }
+            ]
           }
         ]
       },
@@ -11158,10 +13342,20 @@
             "type": "any",
             "conditions": [
               {
-                "type": "npc_stat_gte",
-                "npc": "warden_sela_voss",
-                "axis": "trust",
-                "value": 30
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "npc_stat_gte",
+                    "npc": "warden_sela_voss",
+                    "axis": "trust",
+                    "value": 30
+                  },
+                  {
+                    "type": "world_var_gte",
+                    "var": "syndicate_pressure",
+                    "value": 30
+                  }
+                ]
               },
               {
                 "type": "npc_stat_gte",
@@ -11276,6 +13470,11 @@
                     "npc": "chemist_lyra_kestrel",
                     "axis": "trust",
                     "value": 35
+                  },
+                  {
+                    "type": "world_var_lte",
+                    "var": "reef_health",
+                    "value": 85
                   }
                 ]
               },
@@ -11386,10 +13585,20 @@
             "state": "completed"
           },
           {
-            "type": "npc_stat_gte",
-            "npc": "echo_three_cinder",
-            "axis": "harmony",
-            "value": 35
+            "type": "all",
+            "conditions": [
+              {
+                "type": "npc_stat_gte",
+                "npc": "echo_three_cinder",
+                "axis": "harmony",
+                "value": 35
+              },
+              {
+                "type": "world_var_gte",
+                "var": "archive_awakening_level",
+                "value": 40
+              }
+            ]
           }
         ]
       },
@@ -11495,10 +13704,20 @@
             "state": "completed"
           },
           {
-            "type": "npc_stat_gte",
-            "npc": "scribe_corin",
-            "axis": "trust",
-            "value": 40
+            "type": "all",
+            "conditions": [
+              {
+                "type": "npc_stat_gte",
+                "npc": "scribe_corin",
+                "axis": "trust",
+                "value": 40
+              },
+              {
+                "type": "world_var_gte",
+                "var": "coalition_unity",
+                "value": 40
+              }
+            ]
           }
         ]
       },
@@ -11600,10 +13819,20 @@
             "type": "any",
             "conditions": [
               {
-                "type": "npc_stat_lte",
-                "npc": "elder_sable",
-                "axis": "trust",
-                "value": 30
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "npc_stat_lte",
+                    "npc": "elder_sable",
+                    "axis": "trust",
+                    "value": 30
+                  },
+                  {
+                    "type": "world_var_eq",
+                    "var": "pact_publicly_known",
+                    "value": true
+                  }
+                ]
               },
               {
                 "type": "npc_stat_gte",
@@ -11715,10 +13944,20 @@
             "type": "any",
             "conditions": [
               {
-                "type": "npc_stat_lte",
-                "npc": "elder_sable",
-                "axis": "harmony",
-                "value": 10
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "npc_stat_lte",
+                    "npc": "elder_sable",
+                    "axis": "harmony",
+                    "value": 10
+                  },
+                  {
+                    "type": "world_var_lte",
+                    "var": "reef_health",
+                    "value": 50
+                  }
+                ]
               },
               {
                 "type": "npc_stat_gte",
