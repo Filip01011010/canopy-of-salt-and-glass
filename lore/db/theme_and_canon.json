@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0.0",
+  "world_id": "canopy_of_salt_and_glass",
+  "title": "Canopy of Salt & Glass",
+  "subtitle": "Sunlit Vertical Archipelagos, Living Biotech & Sunken Archives",
+  "current_year_ce": 3400,
+  "calendar_system": {
+    "name": "Pelagic Tide Calendar",
+    "epoch_year_ce": 2400,
+    "current_pelagic_year": "1000 PT (3400 CE)",
+    "seasons": [
+      {
+        "id": "bloom_monsoon",
+        "name": "Bloom Monsoon",
+        "description": "Warm nutrient upwellings trigger massive bioluminescent kelp blooms and vigorous sky-mangrove fruiting."
+      },
+      {
+        "id": "glass_calm",
+        "name": "Glass Calm",
+        "description": "Mirror-flat turquoise seas and high solar yield; ideal for deep bathysphere dives and high-spire gliding."
+      },
+      {
+        "id": "trade_gale",
+        "name": "Trade Gale",
+        "description": "Steady high-altitude thermals power Wind-Weaver sky-barges and make rooftop bronze chimes sing across basins."
+      },
+      {
+        "id": "salt_haze",
+        "name": "Salt Haze",
+        "description": "Evaporative brine mist coats glass spires in prismatic crust; acid-plume anomalies peak near thermal vents."
+      }
+    ],
+    "time_slots": [
+      {
+        "id": "sun_rise",
+        "name": "Sun-Rise",
+        "hours": "05:00-10:59",
+        "lighting_palette": "Warm amber gold over pale turquoise mist; condensation harvests peak.",
+        "gameplay_signature": "Morning markets, dew-collector yields, gentle gliding thermals, waking reef fauna."
+      },
+      {
+        "id": "zenith_tide",
+        "name": "Zenith Tide",
+        "hours": "11:00-16:59",
+        "lighting_palette": "Vivid sunlit cel-shaded aquamarine, blinding glass reflections, crisp turquoise water clarity.",
+        "gameplay_signature": "Maximum solar capacitor charge, highest diving visibility, perilous kelp-spore volatility."
+      },
+      {
+        "id": "twilight_glow",
+        "name": "Twilight Glow",
+        "hours": "17:00-21:59",
+        "lighting_palette": "Coral-orange sky transitioning to indigo; first bioluminescent veins ignite across kelp and mycelium.",
+        "gameplay_signature": "Acoustic resonance window for bronze chimes, Archive Whale surfacing, Reef Council gatherings."
+      },
+      {
+        "id": "deep_night",
+        "name": "Deep Night",
+        "hours": "22:00-04:59",
+        "lighting_palette": "Starlit obsidian sea illuminated by neon-emerald lantern-rays, violet blight spores, and submerged server glow.",
+        "gameplay_signature": "Stealthy Archive AI transmissions, nocturnal pelagic fauna, clandestine Halite Syndicate salvage runs."
+      }
+    ]
+  },
+  "theme": {
+    "central_thesis": "Survival after ecological collapse does not come from conquering nature or erasing technology, but from weaving living biology and patient memory into a shared canopy.",
+    "core_tension": "Living Biotech Stewardship (the Reef Keepers' purity ethos) versus Salvaged Old-World Silicon Archives (knowledge and engineering buried beneath the sea) versus Extractive Ambition (the Halite Syndicate's hunger to strip the past for power).",
+    "emotional_register": [
+      "Luminous wonder and quiet melancholy over a drowned ancestral world",
+      "Cozy daily community warmth balanced against deep-ocean mystery and slow-burn geopolitical intrigue",
+      "Hopeful resilience without naivete: paradise requires constant maintenance, difficult compromises, and honest secrets"
+    ],
+    "narrative_motifs": [
+      "Salt (preservation, corrosion, grief, buoyancy)",
+      "Glass (transparency, reflection, fragility, ancient skyscrapers turned greenhouses)",
+      "Roots & Mycelium (interconnection, hidden underground networks, mutualism)",
+      "Resonance & Song (acoustic frequencies bridging organic whales, bronze chimes, and submarine AIs)",
+      "Verticality (the ecological and social gradient from sunlit sky-crowns down to abyssal server vaults)"
+    ],
+    "aesthetic_pillars": {
+      "visual_identity": "Vibrant sunlit cel-shaded turquoise water, lush vertical greenery, salvaged glass skyscraper crowns, warm mycelium walkways, glowing bioluminescent reefs, hammered salt-bronze hardware, woven kelp-silk sails.",
+      "audio_identity": "Warm marimba, hydrophone whale songs, salt-patinated bronze wind chimes, gentle sail canvas snap, glass-harp harmonics, and subtle analog tape-hum inside sunken Old-World server domes.",
+      "architecture_rules": [
+        "No brutalist concrete bunkers above water; all human habitats grow organically onto or within pre-flood steel-and-glass skeletons.",
+        "Walkways use grown coral-crete and living luminescent mycelium braided over tensioned pre-flood fiber cables.",
+        "Technology looks repaired, botanical, and artisanal: solar cells framed in driftwood, diving lenses rimmed in sea-brass, optical crystals hung like lanterns."
+      ]
+    }
+  },
+  "canon_invariants": [
+    {
+      "id": "INV_NON_VIOLENT_SOLARPUNK",
+      "rule": "No firearms, gore, or lethal combat against humans or wildlife. All threats (enemies, hazards, rogue constructs, ideological rivals) are resolved through acoustic pacification, bio-containment, harmonic recalibration, evasion, puzzle engineering, or narrative diplomacy.",
+      "forbidden_tags": ["gun", "firearm", "gore", "bloodshed", "lethal_kill", "assassin_blade", "torture"],
+      "severity": "critical"
+    },
+    {
+      "id": "INV_NO_MAGIC_HARD_BIOTECH",
+      "rule": "No supernatural magic or gods. Every wondrous phenomenon—glowing reefs, sentient Archive Whales, living coral bridges, acoustic doors—has a grounded speculative-science explanation rooted in 22nd-century synthetic biology, piezoelectric acoustics, optical crystal storage, and distributed AI.",
+      "forbidden_tags": ["arcane_magic", "spellcasting", "demon", "undead_curse", "mana"],
+      "severity": "critical"
+    },
+    {
+      "id": "INV_TIMELINE_BOUNDARY",
+      "rule": "Present-day gameplay takes place in 3400 CE (1000 PT). No historical event, NPC birth/activation, or faction founding may post-date 3400 CE. The Great Thaw sea-level catastrophe occurred across 2080-2240 CE.",
+      "severity": "critical"
+    },
+    {
+      "id": "INV_NO_UNBROKEN_CONTINENTS",
+      "rule": "In the Pelagic Crown basin, no dry low-altitude pre-flood cities survive intact on open plains; all pre-flood urban remnants are either protruding skyscraper crowns, submerged ruins, or pressurized underwater domes.",
+      "severity": "high"
+    },
+    {
+      "id": "INV_SYMBIOSIS_AMBIGUITY",
+      "rule": "Neither pure anti-tech biocentrism nor unchecked Old-World silicon extraction is framed as effortlessly right. Every major faction holds a legitimate truth and a dangerous blind spot.",
+      "severity": "high"
+    },
+    {
+      "id": "INV_DUAL_RHYTHM_DESIGN",
+      "rule": "Gameplay systems and quests must respect both 5-minute daily check-in loops (NPC chats, rumor ripples, reef tending) and 30-minute deep dives (zone exploration, multi-clue mysteries, dungeon-like sunken vaults).",
+      "severity": "medium"
+    }
+  ],
+  "protagonist_canon": {
+    "title": "The Canopy Courier",
+    "default_callsign": "Kaelen (customizable name & pronouns)",
+    "age_range": "Early 20s",
+    "background": "An orphaned tide-runner raised aboard a drifting Wind-Weaver relay skiff who earned their bronze Courier's Fork after charting a storm-safe glider corridor across the Inner Crown. Unaffiliated at Day 1, trusted to carry sealed seed-ampoules, chimes, and optical logs between factions.",
+    "starting_location": "mangrove_terrace",
+    "starting_items": [
+      "tuning_fork_chime",
+      "kelp_harvester_shears",
+      "solar_glider_wing"
+    ],
+    "narrative_role": "The bridge between vertical strata and closed factions—the only figure free to glide from Sky-Weave Atoll down to the Hadal Vaults without triggering immediate diplomatic lockdown."
+  },
+  "glossary": [
+    { "term": "Pelagic Crown", "meaning": "The vast vertical archipelago formed atop a drowned 21st-century coastal megapolis and its surrounding volcanic seamounts." },
+    { "term": "Sky-Mangrove", "meaning": "Bio-engineered Rhizophora-titanica trees whose salt-filtering roots wrap glass skyscrapers and sustain habitable terraces." },
+    { "term": "Coral-Crete", "meaning": "Self-healing mineral lattice grown by symbiotic polyps around salvaged rebar; standard building material of the Reef Keepers." },
+    { "term": "Opti-Crystal", "meaning": "Five-dimensional fused-quartz data prism from the Old World, capable of surviving millennia submerged in saltwater." },
+    { "term": "The Silicon Silence", "meaning": "The historical treaty of 3112 CE banning autonomous Old-World AI awakenings after the Caldera Cascade disaster." },
+    { "term": "Harmonic Triad", "meaning": "A three-note acoustic resonance signature used by Pre-Flood oceanographic infrastructure to authenticate maintenance vessels and awaken dormant archives." },
+    { "term": "Violet Blight", "meaning": "A mutated pre-flood extremophile biofilm (originally designed to eat marine plastic) that blooms violently under zenith solar radiation when disturbed, choking native bioluminescent kelp." },
+    { "term": "Thermocline Veil", "meaning": "The sharp cold-water density boundary ~180 meters down that separates sunlit reef ecology from the dark pressure vaults of the Deep Archive." },
+    { "term": "Salt-Patina", "meaning": "Turquoise mineral oxidation on bronze instruments; seasoned Couriers judge a chime's age by its patina pitch." },
+    { "term": "Rumor Ripple", "meaning": "The archipelago's organic social grapevine—news travels across glider routes and tea terraces within 1-2 days, mutating slightly at each hop." }
+  ]
+}

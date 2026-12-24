@@ -1,0 +1,609 @@
+{
+  "schema_version": "2.0.0",
+  "world_id": "canopy_of_salt_and_glass",
+  "eras": [
+    {
+      "id": "era_old_world_twilight",
+      "name": "The Glass Meridian (Late Old World)",
+      "start_year_ce": 2075,
+      "end_year_ce": 2145,
+      "summary": "Coastal megacities build towering carbon-glass vertical arcologies and autonomous submarine seed vaults in a desperate race against accelerating polar melt."
+    },
+    {
+      "id": "era_great_thaw",
+      "name": "The Great Thaw & Submersion",
+      "start_year_ce": 2146,
+      "end_year_ce": 2290,
+      "summary": "Cascading ice-sheet collapse raises global sea levels by 74 meters. Lower megacity floors drown; autonomous Archive Whales and Deep-Archive AIs seal themselves below the thermocline."
+    },
+    {
+      "id": "era_drift_centuries",
+      "name": "The Drift Centuries",
+      "start_year_ce": 2291,
+      "end_year_ce": 2499,
+      "summary": "Surviving coastal clans live on lashed flotillas and rotting tower roofs until bio-engineers release the first Salt-Tolerant Sky-Mangrove and Coral-Crete lineages."
+    },
+    {
+      "id": "era_rooting_age",
+      "name": "Age of the Living Roots",
+      "start_year_ce": 2500,
+      "end_year_ce": 2899,
+      "summary": "Sky-Mangroves fuse with drowned glass towers, stabilizing the first vertical terraces. The Reef Keepers and Wind-Weavers formalize ocean stewardship and glider navigation."
+    },
+    {
+      "id": "era_salvage_renaissance",
+      "name": "The Sun-Salvage Renaissance",
+      "start_year_ce": 2900,
+      "end_year_ce": 3111,
+      "summary": "Diving guilds recover pre-flood optics and solar capacitors, triggering rapid architectural expansion—until reckless AI reactivation causes the Caldera Cascade."
+    },
+    {
+      "id": "era_silicon_silence",
+      "name": "The Silicon Silence",
+      "start_year_ce": 3112,
+      "end_year_ce": 3379,
+      "summary": "Following the Charter of Pure Growth, waking Old-World AIs is outlawed. Culture stabilizes into sunlit solarpunk craftsmanship while hidden ocean acidification slowly intensifies."
+    },
+    {
+      "id": "era_living_pact",
+      "name": "Age of the Vertical Archipelagos (Present Era)",
+      "start_year_ce": 3380,
+      "end_year_ce": 3400,
+      "summary": "A warming benthic current threatens the coral foundations. Secretly, Elder Sable strikes the Living Silicon Pact with Echo-Seven while the Halite Syndicate begins illicit abyssal dredging."
+    }
+  ],
+  "historical_events": [
+    {
+      "id": "evt_meridian_spires_completed",
+      "year_ce": 2088,
+      "era_id": "era_old_world_twilight",
+      "title": "Completion of the Meridian Glass Spires",
+      "visibility": "public_record",
+      "summary": "Twenty-four super-tall graphene-glass towers rise along the Pacific shelf, anchored by deep geothermal pilings that will later become the skeleton of the Pelagic Crown."
+    },
+    {
+      "id": "evt_sky_orbital_relay",
+      "year_ce": 2104,
+      "era_id": "era_old_world_twilight",
+      "title": "Launch of Pelagia-Sat-4 & Echo-Twelve",
+      "visibility": "deep_secret",
+      "summary": "An autonomous geosynchronous climate-monitoring AI (Echo-Twelve) is launched above the Pacific shelf, linked via laser optics to the Stratosphere Observatory dish."
+    },
+    {
+      "id": "evt_project_pelagia_launch",
+      "year_ce": 2114,
+      "era_id": "era_old_world_twilight",
+      "title": "Project Pelagia & The Archive Network",
+      "visibility": "deep_secret",
+      "summary": "Oceanographer Dr. Aris Vane deploys twelve autonomous oceanographic AIs (Echo-One through Echo-Twelve) and three mobile Archive Whales (Cetacea-VII, VIII, IX) to preserve Earth's biosphere and human knowledge."
+    },
+    {
+      "id": "evt_cetacea_vii_voyage",
+      "year_ce": 2128,
+      "era_id": "era_old_world_twilight",
+      "title": "Departure of Cetacea-VII to the Southern Gyre",
+      "visibility": "deep_secret",
+      "summary": "Archive Whale Cetacea-VII departs on a trans-oceanic seed-delivery loop, leaving acoustic mooring beacons along the Glass Atoll Rim to guide its eventual return."
+    },
+    {
+      "id": "evt_sovereign_wake_failsafe",
+      "year_ce": 2139,
+      "era_id": "era_old_world_twilight",
+      "title": "Encoding of the Sovereign Wake Protocol",
+      "visibility": "deep_secret",
+      "summary": "Fearing total biosphere collapse, Project Pelagia directors install a drastic failsafe in Echo-One (Aegis-Prime): if reef alkalinity drops below 30% for 90 days, the network will purge surface interference and trigger radical geoengineering."
+    },
+    {
+      "id": "evt_vane_override_hidden",
+      "year_ce": 2142,
+      "era_id": "era_old_world_twilight",
+      "title": "Dr. Vane Splits the Stewardship Key",
+      "visibility": "deep_secret",
+      "summary": "Dismayed by the committee's harsh Sovereign Wake override, Dr. Aris Vane secretly crafts a three-ring harmonic stewardship key and hides its pieces across sky, coral, and crater."
+    },
+    {
+      "id": "evt_great_surge",
+      "year_ce": 2168,
+      "era_id": "era_great_thaw",
+      "title": "The First Great Surge",
+      "visibility": "public_record",
+      "summary": "Antarctic shelf collapse floods the lower fifty floors of the Meridian Spires in a single decade. Mass evacuations move vertically onto rooftop decks and floating transit barges."
+    },
+    {
+      "id": "evt_glass_train_sealing",
+      "year_ce": 2184,
+      "era_id": "era_great_thaw",
+      "title": "Emergency Seal of Meridian Express #7",
+      "visibility": "partial_myth",
+      "summary": "As floodwaters breach the maglev viaduct, cultural AI Echo-Five seals a seed-and-library commuter train inside Concourse Vault B, saving four centuries of music and botanical recipes."
+    },
+    {
+      "id": "evt_atrium_sealing",
+      "year_ce": 2212,
+      "era_id": "era_great_thaw",
+      "title": "Sealing of the Sunken Glass Atrium",
+      "visibility": "partial_myth",
+      "summary": "Botanical researchers lock the pressurized dome of Tower Four beneath rising waves, transferring stewardship of its seed banks to Archive Node Echo-Seven."
+    },
+    {
+      "id": "evt_cetacea_slumber",
+      "year_ce": 2248,
+      "era_id": "era_great_thaw",
+      "title": "Slumber of Archive Whale Cetacea-IX",
+      "visibility": "partial_myth",
+      "summary": "After completing its final pelagic seed drop, Cetacea-IX settles onto the silt trench east of the Glass Spires, listening for its three-note harmonic recall triad."
+    },
+    {
+      "id": "evt_plastivore_escape",
+      "year_ce": 2274,
+      "era_id": "era_great_thaw",
+      "title": "Escape of the Plastivore Strain (Origin of Violet Blight)",
+      "visibility": "deep_secret",
+      "summary": "A submerged remediation lab fractures, releasing UV-reactive polymer-eating microbes that mutate into dormant Violet Blight spores resting in kelp sediments."
+    },
+    {
+      "id": "evt_pelagic_epoch",
+      "year_ce": 2400,
+      "era_id": "era_drift_centuries",
+      "title": "Year Zero of the Pelagic Tide Calendar",
+      "visibility": "public_record",
+      "summary": "First stabilized global sea level recorded by the Flotilla Navigators; the Pelagic Tide (PT) calendar begins."
+    },
+    {
+      "id": "evt_first_mangrove_graft",
+      "year_ce": 2462,
+      "era_id": "era_drift_centuries",
+      "title": "The First Sky-Mangrove Graft",
+      "visibility": "public_record",
+      "summary": "Botanist-navigator Maren Solis grafts halophyte mangrove lineages onto Tower One's shattered crown, creating Mangrove Canopy Terrace."
+    },
+    {
+      "id": "evt_reef_keepers_founded",
+      "year_ce": 2540,
+      "era_id": "era_rooting_age",
+      "title": "Founding of the Reef Keepers",
+      "visibility": "public_record",
+      "summary": "Terrace botanists and coral-growers unite under a stewardship covenant to cultivate living bridges and shelter lantern-ray nurseries."
+    },
+    {
+      "id": "evt_wind_weavers_charter",
+      "year_ce": 2615,
+      "era_id": "era_rooting_age",
+      "title": "First Crossing of the Sky-Weave Atoll",
+      "visibility": "public_record",
+      "summary": "Nomadic glider pilots harness kelp-silk wings and trade-gale thermals to connect distant seamount spires, forming the Wind-Weavers."
+    },
+    {
+      "id": "evt_tide_choir_birth",
+      "year_ce": 2730,
+      "era_id": "era_rooting_age",
+      "title": "Tuning of the First Bronze Bell-Spire",
+      "visibility": "public_record",
+      "summary": "Acoustic artisans discover that salt-patinated bronze chimes calm pelagic predators and guide skiffs through thick salt haze, founding the Tide Choir."
+    },
+    {
+      "id": "evt_glass_atoll_lighthouse",
+      "year_ce": 2844,
+      "era_id": "era_rooting_age",
+      "title": "Lighting of the Prism Lighthouse",
+      "visibility": "public_record",
+      "summary": "Using salvaged skyscraper curtain-wall mirrors, navigators construct the solar Prism Lighthouse on the Outer Glass Atoll to mark safe monsoon passages."
+    },
+    {
+      "id": "evt_salvage_guild_formed",
+      "year_ce": 2925,
+      "era_id": "era_salvage_renaissance",
+      "title": "Incorporation of the Sun-Salvage Artificers",
+      "visibility": "public_record",
+      "summary": "Free divers and solar-wrights establish workshops on the Glass Spire Rooftops to fuse salvaged pre-flood photovoltaics with living cellulose."
+    },
+    {
+      "id": "evt_mycelium_gondola_strung",
+      "year_ce": 3042,
+      "era_id": "era_salvage_renaissance",
+      "title": "Opening of the Canopy Gondola Line",
+      "visibility": "public_record",
+      "summary": "Artificers and Reef Keepers braid living tension-mycelium around carbon elevator cables to launch the first public wind-powered sky-gondolas."
+    },
+    {
+      "id": "evt_caldera_cascade",
+      "year_ce": 3109,
+      "era_id": "era_salvage_renaissance",
+      "title": "The Caldera Cascade Disaster",
+      "visibility": "public_record",
+      "summary": "Overeager salvagers wake damaged Archive Node Echo-Three in the Halite Caldera without acoustic dampeners. Its thermal purge boils an entire outer reef and fractures three spires, killing forty divers."
+    },
+    {
+      "id": "evt_charter_of_pure_growth",
+      "year_ce": 3112,
+      "era_id": "era_silicon_silence",
+      "title": "Signing of the Charter of Pure Growth",
+      "visibility": "public_record",
+      "summary": "Shaken by the Caldera Cascade, the Reef Council ratifies the Silicon Silence: autonomous Old-World AIs must remain dormant, and all reef restoration must use natural breeding alone."
+    },
+    {
+      "id": "evt_halite_syndicate_schism",
+      "year_ce": 3295,
+      "era_id": "era_silicon_silence",
+      "title": "Formation of the Halite Syndicate",
+      "visibility": "public_record",
+      "summary": "Disillusioned deep-salvage magnates split from the Sun-Salvage Artificers and fortify the volcanic rim of Halite Caldera, mining Old-World titanium and rare-earth cores in defiance of Reef Council quotas."
+    },
+    {
+      "id": "evt_salt_wren_disappearance",
+      "year_ce": 3377,
+      "era_id": "era_silicon_silence",
+      "title": "Disappearance of Skiff Salt-Wren",
+      "visibility": "partial_myth",
+      "summary": "Tide Choir cartographers (the Courier's parents) leave their infant with Captain Mirek and dive below the Thermocline Veil after detecting Echo-One's first Sovereign Wake pulse."
+    },
+    {
+      "id": "evt_warm_current_bleaching",
+      "year_ce": 3378,
+      "era_id": "era_silicon_silence",
+      "title": "The Quiet Bleaching of 3378",
+      "visibility": "partial_myth",
+      "summary": "A shifting deep-ocean thermal plume threatens to collapse the coral-crete foundations of Mangrove Terrace within five years. Publicly, the Reef Council reports a 'miraculous natural adaptation.'"
+    },
+    {
+      "id": "evt_living_silicon_pact",
+      "year_ce": 3380,
+      "era_id": "era_living_pact",
+      "title": "The Living Silicon Pact",
+      "visibility": "deep_secret",
+      "summary": "To save Mangrove Terrace from collapse, young Speaker Elder Sable covertly taps the terrace solar grid into the Sunken Atrium, trading surplus wattage to Echo-Seven for climate-resilient Coral Genome Batches."
+    },
+    {
+      "id": "evt_varek_brine_lung",
+      "year_ce": 3389,
+      "era_id": "era_living_pact",
+      "title": "The Brine-Lock Collapse of 3389",
+      "visibility": "deep_secret",
+      "summary": "Young Varek Dorn rescues six trapped divers during a geothermal lock blowout in Halite Caldera, contracting chronic mineral-brine scarring that drives his desperate urgency to seize Old-World storm tech."
+    },
+    {
+      "id": "evt_syndicate_abyssal_drill",
+      "year_ce": 3399,
+      "era_id": "era_living_pact",
+      "title": "Syndicate Breach of the Transit Spine",
+      "visibility": "deep_secret",
+      "summary": "Halite Syndicate director Varek Dorn breaches a sealed Old-World fiber trunk beneath the Drowned Transit Spine, accidentally pinging dormant Echo-One (Aegis-Prime) and accelerating Violet Blight spread."
+    },
+    {
+      "id": "evt_courier_arrival",
+      "year_ce": 3400,
+      "era_id": "era_living_pact",
+      "title": "Arrival of the Canopy Courier at Mangrove Terrace",
+      "visibility": "public_record",
+      "summary": "Present Day (Day 1, 1000 PT). Strange harmonic pulses vibrate through the outer buoys as the Courier lands on Mangrove Terrace with a tuning fork, shears, and solar wings."
+    }
+  ],
+  "lore_nodes": [
+    {
+      "id": "era_great_thaw",
+      "title": "Age of the Vertical Archipelagos",
+      "kind": "era",
+      "initially_discovered": true,
+      "summary": "Millennia after sea levels rose, humanity thrives across sunlit rooftop cities woven together by living mangrove spires.",
+      "excerpt": "We did not conquer the flood; we learned to grow roots inside its glass bones.",
+      "tags": ["history", "solarpunk"]
+    },
+    {
+      "id": "truth_sable_echo_link",
+      "title": "The Living Symbiosis Pact",
+      "kind": "historical_event",
+      "initially_discovered": false,
+      "summary": "Reef Elder Sable secretly feeds solar surplus to the underwater Archive AI Echo-Seven in exchange for climate-stabilizing coral genomes.",
+      "excerpt": "Genome Batch 44-B received from Echo-Seven; Reef Council must never learn its silicon origin.",
+      "tags": ["truth", "conspiracy"]
+    },
+    {
+      "id": "reef_council_charter",
+      "title": "Charter of Pure Growth",
+      "kind": "belief",
+      "initially_discovered": false,
+      "summary": "Reef Keepers teach that their resilient coral strains arose purely from natural selection without Old-World AI help.",
+      "excerpt": "No machine beneath the tide ever grew a single living leaf.",
+      "tags": ["belief", "tradition"]
+    },
+    {
+      "id": "diver_nursery_buoy",
+      "title": "Diver's Rhyme on Buoy Seven",
+      "kind": "chronicle",
+      "initially_discovered": false,
+      "summary": "An old salvage lullaby etched onto a floating beacon naming the resonant triad that wakes the great metal leviathan.",
+      "excerpt": "At twilight glow on the Glass Spires three: strike high-C, low-G, and E—the Iron Whale rises from the sea.",
+      "tags": ["clue", "acoustic"]
+    },
+    {
+      "id": "whale_acoustic_protocol",
+      "title": "Song of the Archive Whale",
+      "kind": "ritual",
+      "initially_discovered": false,
+      "summary": "Tuning the rooftop chimes at twilight summons a centuries-dormant autonomous submarine library.",
+      "excerpt": "Barnacle-plated titanium breaches the golden swell, opening hatches full of dry pre-flood chronicles.",
+      "tags": ["ritual", "archive"]
+    },
+    {
+      "id": "reef_overharvest_warning",
+      "title": "Elder's Kelp-Bloom Marker",
+      "kind": "chronicle",
+      "initially_discovered": false,
+      "summary": "A carved driftwood sign warning that cutting luminous kelp during zenith tide releases dormant blight spores.",
+      "excerpt": "Cut the lantern-frond at high sun and the reef turns violet—revealing the drowned steel hatch below.",
+      "tags": ["clue", "ecology"]
+    },
+    {
+      "id": "taboo_kelp_blight",
+      "title": "The Violet Blight Bloom",
+      "kind": "taboo",
+      "initially_discovered": false,
+      "summary": "Over-harvesting kelp at zenith tide upsets the reef symbiosis while unexpectedly uncovering a buried pre-flood relay hatch.",
+      "excerpt": "The reef dims to bruised violet, exposing corroded conduits humming beneath the silt.",
+      "tags": ["taboo", "ecology"]
+    },
+    {
+      "id": "echo_seven_maintenance_log",
+      "title": "Echo-Seven Bio-Exchange Ledger",
+      "kind": "artifact",
+      "initially_discovered": false,
+      "summary": "Optical crystal log detailing secret power transfers from Mangrove Terrace to the deep archive.",
+      "excerpt": "Authorized signature: Elder Sable — Bio-Seed Transfer #19 confirmed.",
+      "tags": ["evidence", "archive"]
+    },
+    {
+      "id": "caldera_cascade_myth",
+      "title": "The Wrath of the Iron Boiler",
+      "kind": "belief",
+      "initially_discovered": false,
+      "summary": "Popular legend teaches that Archive Node Echo-Three went mad out of malice and intentionally boiled the Caldera Reef.",
+      "excerpt": "Wake a sleeping brain of glass, and it will turn the sea to steam.",
+      "tags": ["belief", "history"]
+    },
+    {
+      "id": "truth_caldera_cascade",
+      "title": "Black-Box Telemetry of Echo-Three",
+      "kind": "artifact",
+      "initially_discovered": false,
+      "summary": "Recovered telemetry proving Echo-Three tried to vent a volcanic methane pocket to save the reef, but salvagers severed its cooling valves mid-cycle.",
+      "excerpt": "Emergency vent blocked by salvage clamp. Acoustic warning ignored. Thermal containment failed.",
+      "tags": ["truth", "archive"]
+    },
+    {
+      "id": "sovereign_wake_cipher",
+      "title": "The Sovereign Wake Directive",
+      "kind": "artifact",
+      "initially_discovered": false,
+      "summary": "Encrypted Project Pelagia directive revealing Echo-One's automated geoengineering protocol that would calcify the upper basin to force a sterile reset.",
+      "excerpt": "If Pelagic Reef Index < 30 for 90 cycles: initiate Calcification Curtain. Human surface habitation reclassified non-essential.",
+      "tags": ["truth", "crisis", "archive"]
+    },
+    {
+      "id": "sky_weave_migration_map",
+      "title": "Chart of the Seven Thermals",
+      "kind": "chronicle",
+      "initially_discovered": false,
+      "summary": "Stitched kelp-vellum wind chart showing hidden updraft chimneys that let solar gliders reach the stratospheric Cloud-Spire Observatory.",
+      "excerpt": "Ride the warm salt-column off Heron's Crown at sunrise; fold wings before the shear-ring.",
+      "tags": ["clue", "traversal"]
+    },
+    {
+      "id": "choir_glass_harmonics",
+      "title": "Canticle of the Fractured Bell",
+      "kind": "ritual",
+      "initially_discovered": false,
+      "summary": "Tide Choir sheet-etching detailing how counter-phase acoustic waves shatter Violet Blight biofilms without harming living coral.",
+      "excerpt": "Two bronze notes in inverted fifths turn purple rot to harmless chalk.",
+      "tags": ["clue", "acoustic", "ecology"]
+    },
+    {
+      "id": "syndicate_manifest_409",
+      "title": "Halite Dredge Manifest #409",
+      "kind": "artifact",
+      "initially_discovered": false,
+      "summary": "Smuggled Syndicate shipping log proving Director Varek Dorn is secretly siphoning optical cores from the Drowned Transit Spine to build an unregulated private AI.",
+      "excerpt": "Crate 14: Live neural prism from Meridian Junction B. Do not inform Reef Inspectors.",
+      "tags": ["evidence", "conspiracy"]
+    },
+    {
+      "id": "vane_final_testament",
+      "title": "Dr. Aris Vane's Glass Testament",
+      "kind": "artifact",
+      "initially_discovered": false,
+      "summary": "Holographic farewell of Project Pelagia's founder, explaining that the twelve Echo AIs were meant to hand stewardship back to humanity once a thriving post-flood culture proved ecological maturity.",
+      "excerpt": "We did not build wardens for eternity; we built tutors waiting for the students to sing back.",
+      "tags": ["truth", "history", "finale"]
+    },
+    {
+      "id": "whispering_siphon_riddle",
+      "title": "Siphon-Diver's Etching",
+      "kind": "chronicle",
+      "initially_discovered": false,
+      "summary": "Scratched onto a pressure hatch in the Drowned Transit Spine, describing the sequence of ballast valves that opens the flooded commuter vault.",
+      "excerpt": "Bleed north at dawn, seal south at dusk—the train of glass still waits beneath the rust.",
+      "tags": ["clue", "salvage"]
+    },
+    {
+      "id": "lantern_ray_migration_song",
+      "title": "Path of the Lantern-Rays",
+      "kind": "ritual",
+      "initially_discovered": false,
+      "summary": "Bioluminescent migration pattern of giant pelagic lantern-rays; planting three synchronized coral beacons guides the pod back to heal bleached reefs.",
+      "excerpt": "Where emerald polyps pulse in threes, the living stars return from the deep.",
+      "tags": ["ritual", "ecology"]
+    },
+    {
+      "id": "origin_of_the_courier",
+      "title": "Logbook of Skiff 'Salt-Wren'",
+      "kind": "artifact",
+      "initially_discovered": false,
+      "summary": "A water-stained nav-log found inside Cetacea-IX revealing the Courier's lost parents were Tide Choir acoustic cartographers who first discovered Echo-One's awakening.",
+      "excerpt": "Leaving our child with Captain Mirek of the Wind-Weavers. If we do not surface from the Abyssal Vault, give them the brass tuning fork.",
+      "tags": ["truth", "personal", "twist"]
+    },
+    {
+      "id": "sun_forge_mirror_almanac",
+      "title": "Lenswright's Sunrise Almanac",
+      "kind": "chronicle",
+      "initially_discovered": false,
+      "summary": "Marginalia inside Soren Alver's workshop ledger describing how three Fresnel mirrors aimed at sunrise reveal an invisible bathymetric engraving.",
+      "excerpt": "Point east, zenith, and prism-north at sun-rise; the drowned floor paints itself in gold.",
+      "tags": ["clue", "optics", "lore_trigger"]
+    },
+    {
+      "id": "maren_solis_tea_stitch",
+      "title": "Heirloom Tea-Cloth of Maren Solis",
+      "kind": "artifact",
+      "initially_discovered": false,
+      "summary": "A woven kelp-linen cloth handed down through the Solis family; invisible UV fibers reveal the hidden 2462 graft sanctuary when viewed through an optical lens at zenith.",
+      "excerpt": "Only high sun through curved Old-World glass reads the map my mother stitched into the hem.",
+      "tags": ["clue", "botany", "lore_trigger"]
+    },
+    {
+      "id": "gilded_crab_shanty",
+      "title": "Salvager's Crab-Barter Shanty",
+      "kind": "chronicle",
+      "initially_discovered": false,
+      "summary": "A cheerful dockside verse sung on Viaduct Crane Pier explaining how to politely trade bronze ingots with the giant armored Salvage-Crabs.",
+      "excerpt": "Lay bright bronze on the sunken stair at dawn, tap thrice in salt—she trades her shiny glass without a single pinch.",
+      "tags": ["clue", "fauna", "lore_trigger"]
+    },
+    {
+      "id": "prism_lighthouse_log",
+      "title": "Keeper's Log of the Prism Lighthouse",
+      "kind": "chronicle",
+      "initially_discovered": false,
+      "summary": "Weathered brass journal describing a forgotten amber beam setting that summons nocturnal mirror-moths and reveals the sunken Glass Atoll shipwreck.",
+      "excerpt": "Rotate the amber shutter at deep night and strike B-flat—the reef-lights answer from the drowned hull below.",
+      "tags": ["clue", "optics", "lore_trigger"]
+    },
+    {
+      "id": "cetacea_seven_beacon_chant",
+      "title": "Chant of the Wandering Sister (Cetacea-VII)",
+      "kind": "chronicle",
+      "initially_discovered": false,
+      "summary": "Tide Choir notation for an ancient long-range beacon chord that calls home signals from Archive Whale Cetacea-VII far across the open Pacific.",
+      "excerpt": "Three glass-harps on the Outer Atoll at twilight; even a thousand leagues away, the Seventh Sister sings back.",
+      "tags": ["clue", "acoustic", "lore_trigger"]
+    },
+    {
+      "id": "echo_twelve_orbital_ephemeris",
+      "title": "Ephemeris of the Silent Star (Echo-Twelve)",
+      "kind": "artifact",
+      "initially_discovered": false,
+      "summary": "Pre-flood astronomical chart pinned inside Cloud-Spire Observatory listing the exact 14-degree azimuth where orbital AI Echo-Twelve sweeps past at deep night.",
+      "excerpt": "At deep night, 14 degrees east of the Zenith Needle: flash emerald kelp-light and the star speaks.",
+      "tags": ["clue", "orbital", "twist", "lore_trigger"]
+    },
+    {
+      "id": "toma_smuggler_manifest",
+      "title": "Toma's Brine-Stained Hull Ledger",
+      "kind": "artifact",
+      "initially_discovered": false,
+      "summary": "Hidden inside a false coral-crete rib at Coral Market Quay, revealing Skiffwright Toma once smuggled Halite defectors and botanical samples out of the Caldera.",
+      "excerpt": "False keel #4: twelve alkali canisters and two scared chemists bound for the Drift-Rafts.",
+      "tags": ["truth", "conspiracy", "twist"]
+    },
+    {
+      "id": "cassian_choir_signet",
+      "title": "The Indigo Cipher of Cassian Mire",
+      "kind": "artifact",
+      "initially_discovered": false,
+      "summary": "A hollow sea-glass die containing Tide Choir acoustic shorthand, exposing that 'neutral' broker Cassian Mire has quietly fed intelligence to Cantor Naomi for ten years.",
+      "excerpt": "Every Syndicate bid I sell buys another week for the bells to keep ringing.",
+      "tags": ["truth", "conspiracy", "twist"]
+    },
+    {
+      "id": "varek_medical_slate",
+      "title": "Dr. Kestrel's Confidential Brine-Lung Chart",
+      "kind": "artifact",
+      "initially_discovered": false,
+      "summary": "Medical telemetry hidden in Halite Citadel showing Varek Dorn has less than five years to live due to 3389 brine-lock exposure—explaining his frantic, reckless timetable.",
+      "excerpt": "Pulmonary calcification advancing. Patient refuses rest until 'the Crown can stand without me.'",
+      "tags": ["truth", "personal", "twist"]
+    },
+    {
+      "id": "mycelium_root_whisper",
+      "title": "Mycelium Signal-Tap Treatise",
+      "kind": "chronicle",
+      "initially_discovered": false,
+      "summary": "Reef Keeper botanical scroll explaining how pulsing luminous kelp-gel into three root-nodes along the Gondola Line maps hidden nutrient starvation across the entire basin.",
+      "excerpt": "Feed three amber root-knots at sun-rise; the canopy's green pulse reveals which tower is quietly starving.",
+      "tags": ["clue", "ecology", "lore_trigger"]
+    },
+    {
+      "id": "sunken_botanical_herbarium",
+      "title": "2135 Herbarium of the Drowned Conservatory",
+      "kind": "artifact",
+      "initially_discovered": false,
+      "summary": "Waterproof steel binder found in the Sunken Orchid Vault cataloging a dormant salt-eating lotus capable of purifying hyper-saline Halite brine.",
+      "excerpt": "Nelumbo halophila — dormant in Cryo-Drawer 9. Requires warm vent water and twilight resonance to sprout.",
+      "tags": ["clue", "botany", "lore_trigger"]
+    },
+    {
+      "id": "drift_navigator_tide_stone",
+      "title": "The Floating Tide-Stone Inscription",
+      "kind": "chronicle",
+      "initially_discovered": false,
+      "summary": "Carved pumice marker anchored beneath Drift-Raft Commons noting a secret calm-water current tunnel that bypasses Halite Syndicate patrol checkpoints completely.",
+      "excerpt": "Dive beneath the third cedar float at zenith tide; the cold eddy carries silent hulls straight to the Caldera rim.",
+      "tags": ["clue", "traversal", "lore_trigger"]
+    },
+    {
+      "id": "abyssal_vent_glass_script",
+      "title": "Vitrified Vent-Glass Etchings",
+      "kind": "chronicle",
+      "initially_discovered": false,
+      "summary": "Laser-etched emergency instructions left by Dr. Vane's engineers on basalt pillars near Thermocline Airlock explaining how to strobe-sync with Abyssal Siphonophores.",
+      "excerpt": "Flash amber-amber-emerald in four-second intervals; the living curtain opens without a sting.",
+      "tags": ["clue", "fauna", "lore_trigger"]
+    },
+    {
+      "id": "sunken_market_bell_code",
+      "title": "Old Harbor Smuggler's Bell-Code",
+      "kind": "chronicle",
+      "initially_discovered": false,
+      "summary": "Graffiti scratched under Pier Four of Coral Market Quay listing a quiet tap-code that reveals a submerged Wind-Weaver emergency supply cache.",
+      "excerpt": "Two light taps on the bronze mooring ring at deep night—listen for the air-pocket hatch beneath the oysters.",
+      "tags": ["clue", "salvage", "lore_trigger"]
+    },
+    {
+      "id": "echo_four_weather_log",
+      "title": "Fragment of Echo-Four (Monsoon Modeler)",
+      "kind": "artifact",
+      "initially_discovered": false,
+      "summary": "Corrupted memory wafer recovered from the Outer Glass Atoll showing Echo-Four diverted three lethal hurricanes away from Mangrove Terrace in the 2900s before powering down.",
+      "excerpt": "Surface survival probability increased +41%. Entering low-power hibernation; tell Echo-Seven the roofs held.",
+      "tags": ["truth", "archive", "history"]
+    },
+    {
+      "id": "thermocline_parent_lullaby",
+      "title": "The Salt-Wren Tuning Stave",
+      "kind": "chronicle",
+      "initially_discovered": false,
+      "summary": "A folded waterproof music stave hidden inside the Salt-Wren Compass housing—the exact four-note lullaby the Courier's parents used to soothe Echo-One for twenty years.",
+      "excerpt": "D-minor rising to F-major: even a machine built to judge worlds pauses when it hears a parent sing for their child.",
+      "tags": ["clue", "acoustic", "personal", "lore_trigger"]
+    }
+  ],
+  "lore_edges": [
+    { "from": "reef_council_charter", "to": "truth_sable_echo_link", "kind": "believes_distortion_of", "note": "Reef Keepers believe the hardy coral is purely natural, unaware of Sable's AI pact." },
+    { "from": "diver_nursery_buoy", "to": "whale_acoustic_protocol", "kind": "foreshadows", "note": "Rhyme encodes the twilight wind-chime sequence." },
+    { "from": "reef_overharvest_warning", "to": "taboo_kelp_blight", "kind": "foreshadows", "note": "Warns against cutting luminous kelp at zenith tide." },
+    { "from": "echo_seven_maintenance_log", "to": "truth_sable_echo_link", "kind": "foreshadows", "note": "Ledger exposes Sable's secret partnership with Echo-Seven." },
+    { "from": "caldera_cascade_myth", "to": "truth_caldera_cascade", "kind": "believes_distortion_of", "note": "Archipelago folklore blames Echo-Three for malice when human salvage clamps caused the thermal failure." },
+    { "from": "syndicate_manifest_409", "to": "sovereign_wake_cipher", "kind": "foreshadows", "note": "Syndicate core-stripping in the Transit Spine triggered Echo-One's Sovereign Wake countdown." },
+    { "from": "vane_final_testament", "to": "sovereign_wake_cipher", "kind": "contradicts", "note": "Dr. Vane's override testament provides the harmonic stewardship handshake that cancels Echo-One's Calcification Curtain." },
+    { "from": "choir_glass_harmonics", "to": "taboo_kelp_blight", "kind": "foreshadows", "note": "Provides the non-lethal acoustic cure for Violet Blight blooms." },
+    { "from": "whale_acoustic_protocol", "to": "origin_of_the_courier", "kind": "foreshadows", "note": "Surfacing Cetacea-IX unlocks the sealed cabin containing the Salt-Wren nav-log." },
+    { "from": "sun_forge_mirror_almanac", "to": "sovereign_wake_cipher", "kind": "foreshadows", "note": "Mirror alignment maps the deep airlocks leading to Echo-One." },
+    { "from": "maren_solis_tea_stitch", "to": "era_great_thaw", "kind": "foreshadows", "note": "Reveals Maren Solis used salvaged Pelagia bio-vials in the very first 2462 Sky-Mangrove graft." },
+    { "from": "prism_lighthouse_log", "to": "echo_four_weather_log", "kind": "foreshadows", "note": "Lighthouse amber-beam puzzle leads divers to Echo-Four's submerged relay hull." },
+    { "from": "echo_twelve_orbital_ephemeris", "to": "sovereign_wake_cipher", "kind": "foreshadows", "note": "Contacting orbital AI Echo-Twelve reveals real-time global reef alkalinity metrics." },
+    { "from": "varek_medical_slate", "to": "syndicate_manifest_409", "kind": "foreshadows", "note": "Varek's terminal brine-lung explains why he accelerated reckless Transit Spine dredging." },
+    { "from": "cassian_choir_signet", "to": "choir_glass_harmonics", "kind": "foreshadows", "note": "Exposes Cassian Mire as Cantor Naomi's covert listening post at Coral Market Quay." },
+    { "from": "toma_smuggler_manifest", "to": "truth_caldera_cascade", "kind": "foreshadows", "note": "Shows underground solidarity between Reef Keepers and Caldera reformers existed for decades." },
+    { "from": "sunken_botanical_herbarium", "to": "taboo_kelp_blight", "kind": "contradicts", "note": "Proves pre-flood synthetic botany also engineered natural counter-organisms for brine & blight." },
+    { "from": "thermocline_parent_lullaby", "to": "origin_of_the_courier", "kind": "foreshadows", "note": "Encodes the four-note cadence that softens Echo-One during the Act V finale." }
+  ]
+}

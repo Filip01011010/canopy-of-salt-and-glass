@@ -1,0 +1,1172 @@
+{
+  "schema_version": "2.0.0",
+  "world_id": "canopy_of_salt_and_glass",
+  "dialogues": [
+    {
+      "id": "sable_terrace_chat",
+      "title": "Tea Beneath the Mangrove Canopy",
+      "npc_id": "elder_sable",
+      "entry_node": "greet",
+      "nodes": [
+        {
+          "id": "greet",
+          "speaker_npc": "elder_sable",
+          "text": "The tides run warm today, Courier. Do you bring salvage metal, or new spores for the terraces?",
+          "options": [
+            {
+              "id": "ask_coral",
+              "label": "Ask how the new storm-proof coral strains grew so quickly.",
+              "next_node": "evasive",
+              "effects": [
+                { "type": "change_npc_stat", "npc": "elder_sable", "axis": "trust", "delta": 10, "reason": "Showed genuine curiosity in reef botany", "propagate_ripples": true }
+              ]
+            },
+            {
+              "id": "confront_ledger",
+              "label": "[Lore] Show Sable the Echo-Seven Bio-Exchange Ledger.",
+              "condition": { "type": "lore_discovered", "lore_id": "echo_seven_maintenance_log" },
+              "next_node": "pact_confession",
+              "effects": [
+                { "type": "discover_lore", "lore_id": "truth_sable_echo_link" },
+                { "type": "change_npc_stat", "npc": "elder_sable", "axis": "trust", "delta": 25, "reason": "Approached Sable quietly with the truth", "propagate_ripples": true }
+              ]
+            },
+            {
+              "id": "maren_origin_talk",
+              "label": "[Lore] Share what Maren Solis stitched into her 2462 tea-cloth.",
+              "condition": { "type": "lore_discovered", "lore_id": "maren_solis_tea_stitch" },
+              "next_node": "solis_revelation",
+              "effects": [
+                { "type": "change_npc_stat", "npc": "elder_sable", "axis": "warmth", "delta": 20, "reason": "Eased Sable's guilt over the Charter of Pure Growth", "propagate_ripples": true },
+                { "type": "add_world_var_int", "var": "coalition_unity", "delta": 10 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "evasive",
+          "speaker_npc": "elder_sable",
+          "text": "Patience, salt, and... listening closely when the deep currents speak. Check the northern buoys if you enjoy old songs.",
+          "options": [
+            {
+              "id": "farewell",
+              "label": "Thank Elder Sable and head toward the glider launch.",
+              "next_node": null,
+              "effects": [
+                { "type": "discover_lore", "lore_id": "diver_nursery_buoy" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pact_confession",
+          "speaker_npc": "elder_sable",
+          "text": "You kept your voice low. Thank you. In 3378 the roots beneath this terrace were dying; Echo-Seven saved our children's homes. Will you help me guard this secret, or must the Council hear the whole truth?",
+          "options": [
+            {
+              "id": "keep_pact_quiet",
+              "label": "Keep the Pact confidential while we heal the outer reefs together.",
+              "next_node": null,
+              "effects": [
+                { "type": "change_npc_stat", "npc": "elder_sable", "axis": "trust", "delta": 20, "reason": "Protected the Reef Council from sudden panic", "propagate_ripples": true },
+                { "type": "give_item", "item": "reef_council_seal" },
+                { "type": "add_journal_entry", "entry": "Elder Sable entrusted me with the Reef Council Signet and the Root Undercroft key." }
+              ]
+            },
+            {
+              "id": "urge_public_honesty",
+              "label": "Urge Sable to tell the Council openly so Artificers and Keepers can unite.",
+              "next_node": null,
+              "effects": [
+                { "type": "set_world_var", "var": "pact_publicly_known", "value": true },
+                { "type": "add_world_var_int", "var": "coalition_unity", "delta": 12 },
+                { "type": "change_npc_stat", "npc": "artificer_lin", "axis": "trust", "delta": 15, "reason": "Brought the Living Silicon Pact into open daylight", "propagate_ripples": true }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "solis_revelation",
+          "speaker_npc": "elder_sable",
+          "text": "Maren Solis herself used a Pelagia seed-vial in 2462? Then our canopy was born of symbiosis from its very first leaf... Wait until Warden Ilona sees this proof.",
+          "options": [
+            {
+              "id": "leave_hopeful",
+              "label": "Raise a cup of jasmine-kelp tea to the living roots.",
+              "next_node": null,
+              "effects": [
+                { "type": "add_world_var_int", "var": "reef_health", "delta": 5 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lin_rooftop_workshop",
+      "title": "Prisms & Cellulose on the Glass Spires",
+      "npc_id": "artificer_lin",
+      "entry_node": "greet",
+      "nodes": [
+        {
+          "id": "greet",
+          "speaker_npc": "artificer_lin",
+          "text": "Watch your boots—fresh mangrove resin on the photovoltaic strips! Wind's crisp up here, Courier. Ready to test those wings?",
+          "options": [
+            {
+              "id": "ask_chimes",
+              "label": "Ask about the salt-rusted bronze chimes ringing along the rooftops.",
+              "next_node": "chime_lore",
+              "effects": [
+                { "type": "change_npc_stat", "npc": "artificer_lin", "axis": "ingenuity", "delta": 8, "reason": "Studied rooftop acoustic arrays with Lin", "propagate_ripples": true }
+              ]
+            },
+            {
+              "id": "ask_power_drain",
+              "label": "[Status] Ask about the secret power tap Lin noticed draining Mangrove Terrace.",
+              "condition": { "type": "npc_stat_gte", "npc": "artificer_lin", "axis": "trust", "value": 35 },
+              "next_node": "power_tap",
+              "effects": [
+                { "type": "discover_lore", "lore_id": "echo_seven_maintenance_log" }
+              ]
+            },
+            {
+              "id": "ask_mirrors",
+              "label": "Ask about Soren's Sunrise Mirror Almanac on Sun-Forge Decks.",
+              "next_node": "mirror_hint",
+              "effects": [
+                { "type": "discover_lore", "lore_id": "sun_forge_mirror_almanac" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chime_lore",
+          "speaker_npc": "artificer_lin",
+          "text": "Pre-flood acoustic beacons! Wait until twilight glow—sound carries twice as far across cool dusk water. Old divers swear striking three specific notes wakes something massive below.",
+          "options": [
+            {
+              "id": "note_clue",
+              "label": "Jot down the twilight acoustic window.",
+              "next_node": null,
+              "effects": [
+                { "type": "discover_lore", "lore_id": "diver_nursery_buoy" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "power_tap",
+          "speaker_npc": "artificer_lin",
+          "text": "Keep this between us—someone routed 18% of Mangrove Terrace's solar output straight down into the Sunken Glass Atrium. Grab a dive sled and trace that conduit with me!",
+          "options": [
+            {
+              "id": "accept_dive",
+              "label": "Promise to trace the bioluminescent cable down to the Atrium.",
+              "next_node": null,
+              "effects": [
+                { "type": "give_item", "item": "opti_decryptor_lens" },
+                { "type": "set_quest_state", "quest": "fac_sg_01_lin_atrium_dive", "state": "active" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mirror_hint",
+          "speaker_npc": "artificer_lin",
+          "text": "Soren swears pointing three Fresnel mirrors east, zenith, and prism-north at sun-rise paints an invisible pre-flood floor map onto Sun-Forge stone. Take a mirror kit if you try it!",
+          "options": [
+            {
+              "id": "take_kit",
+              "label": "Thank Lin and pack a Portable Heliostat Mirror Kit.",
+              "next_node": null,
+              "effects": [
+                { "type": "give_item", "item": "solar_mirror_prism_kit" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "echo_seven_atrium_parley",
+      "title": "Hologram in the Pressurized Dome",
+      "npc_id": "echo_seven",
+      "entry_node": "greet",
+      "nodes": [
+        {
+          "id": "greet",
+          "speaker_npc": "echo_seven",
+          "text": "Greetings, biological courier. Atmospheric seal holds at 1.02 bar. You carry the resonant harmonic of Elder Sable's canopy... and an older Choir tuning fork.",
+          "options": [
+            {
+              "id": "ask_pact",
+              "label": "Ask why Echo-Seven trades coral genomes for solar power.",
+              "next_node": "explain_symbiosis",
+              "effects": [
+                { "type": "discover_lore", "lore_id": "truth_sable_echo_link" },
+                { "type": "change_npc_stat", "npc": "echo_seven", "axis": "trust", "delta": 15, "reason": "Spoke calmly with Archive Node Echo-Seven", "propagate_ripples": false }
+              ]
+            },
+            {
+              "id": "ask_sovereign_wake",
+              "label": "[Lore] Confront Echo-Seven about Echo-One's Sovereign Wake countdown.",
+              "condition": { "type": "lore_discovered", "lore_id": "sovereign_wake_cipher" },
+              "next_node": "sovereign_warning",
+              "effects": [
+                { "type": "add_world_var_int", "var": "archive_awakening_level", "delta": 10 },
+                { "type": "give_item", "item": "recalibration_pulse_wand" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "explain_symbiosis",
+          "speaker_npc": "echo_seven",
+          "text": "My geothermal trickle-cell faded in 3379. Elder Sable's reefs were bleaching. Mutual survival required quiet cooperation—until humanity is ready to speak openly with Project Pelagia.",
+          "options": [
+            {
+              "id": "ask_maintenance_key",
+              "label": "Request a non-lethal Pelagia Maintenance Pulse Key for sunken transit ruins.",
+              "next_node": null,
+              "effects": [
+                { "type": "give_item", "item": "recalibration_pulse_wand" },
+                { "type": "change_npc_stat", "npc": "echo_seven", "axis": "eco_stewardship", "delta": 10, "reason": "Committed to non-destructive ruin exploration", "propagate_ripples": false }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sovereign_warning",
+          "speaker_npc": "echo_seven",
+          "text": "Echo-One reads surface alkalinity coldly. Without Dr. Aris Vane's three-ring Stewardship Key—and testimony from my siblings Echo-Three, Echo-Five, and Cetacea-IX—the Calcification Curtain will trigger.",
+          "options": [
+            {
+              "id": "pledge_stewardship",
+              "label": "Pledge to assemble Dr. Vane's Key and unite the Six Spires.",
+              "next_node": null,
+              "effects": [
+                { "type": "discover_lore", "lore_id": "vane_final_testament" },
+                { "type": "add_journal_entry", "entry": "Echo-Seven confirmed we need Dr. Vane's Stewardship Key and sibling AI consensus before descending to Echo-One." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mira_kelp_nursery_talk",
+      "title": "Fronds & Lantern-Rays",
+      "npc_id": "botanist_mira_chen",
+      "entry_node": "greet",
+      "nodes": [
+        {
+          "id": "greet",
+          "speaker_npc": "botanist_mira_chen",
+          "text": "Careful with your shears at zenith tide, Courier! The lantern-fronds look brightest at high sun, but cutting them then wakes dormant violet silt underneath.",
+          "options": [
+            {
+              "id": "read_warning",
+              "label": "Inspect Mira's carved driftwood warning marker.",
+              "next_node": "blight_detail",
+              "effects": [
+                { "type": "discover_lore", "lore_id": "reef_overharvest_warning" },
+                { "type": "change_npc_stat", "npc": "botanist_mira_chen", "axis": "eco_stewardship", "delta": 10, "reason": "Listened carefully to kelp stewardship protocols", "propagate_ripples": true }
+              ]
+            },
+            {
+              "id": "ask_lantern_rays",
+              "label": "Ask where the giant lantern-rays migrate at deep night.",
+              "next_node": "ray_migration",
+              "effects": [
+                { "type": "discover_lore", "lore_id": "lantern_ray_migration_song" },
+                { "type": "give_item", "item": "coral_spore_ampoule" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "blight_detail",
+          "speaker_npc": "botanist_mira_chen",
+          "text": "Violet Blight was a pre-flood polymer-eater. Only Tide Choir inverted-fifth harmonics dissolve it safely without burning our reefs.",
+          "options": [
+            {
+              "id": "done_blight",
+              "label": "Promise to visit Cantor Cloister for Counter-Phase blueprints.",
+              "next_node": null,
+              "effects": [
+                { "type": "discover_lore", "lore_id": "choir_glass_harmonics" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ray_migration",
+          "speaker_npc": "botanist_mira_chen",
+          "text": "Plant three Coral Spore Ampoules in a triangle at deep night—if the lantern-rays return, their glow can heal even scorched shoals.",
+          "options": [
+            {
+              "id": "done_rays",
+              "label": "Thank Mira and stow the Coral Spore Ampoule.",
+              "next_node": null,
+              "effects": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toma_harbor_gossip",
+      "title": "Skiff-Keels & Rumor Ripples",
+      "npc_id": "skiffwright_toma",
+      "entry_node": "greet",
+      "nodes": [
+        {
+          "id": "greet",
+          "speaker_npc": "skiffwright_toma",
+          "text": "Pull up a crate, Courier! Fresh cedar resin, clean oyster water, and every rumor blowing off the six spires—what brings you to Coral Market Quay?",
+          "options": [
+            {
+              "id": "ask_pier_four",
+              "label": "Ask about the strange graffiti scratched under Pier Four.",
+              "next_node": "pier_hint",
+              "effects": [
+                { "type": "discover_lore", "lore_id": "sunken_market_bell_code" },
+                { "type": "change_npc_stat", "npc": "skiffwright_toma", "axis": "warmth", "delta": 8, "reason": "Shared harbor lore over warm tea", "propagate_ripples": true }
+              ]
+            },
+            {
+              "id": "ask_caldera_smuggling",
+              "label": "[Status] Ask Toma gently about his false-keel hulls from the 3380s.",
+              "condition": { "type": "npc_stat_gte", "npc": "skiffwright_toma", "axis": "warmth", "value": 40 },
+              "next_node": "smuggler_confession",
+              "effects": [
+                { "type": "discover_lore", "lore_id": "toma_smuggler_manifest" },
+                { "type": "discover_lore", "lore_id": "drift_navigator_tide_stone" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pier_hint",
+          "speaker_npc": "skiffwright_toma",
+          "text": "Old Wind-Weaver tap-code: two soft chimes on Pier Four's bronze mooring ring at deep night. Just watch out for the sneaky reef octopus down there!",
+          "options": [
+            { "id": "farewell_toma", "label": "Tip your cap to Master Toma.", "next_node": null, "effects": [] }
+          ]
+        },
+        {
+          "id": "smuggler_confession",
+          "speaker_npc": "skiffwright_toma",
+          "text": "Ha—sharp eyes, kid. Aye, Mirek and I built hidden keels to run alkali barrels and scared Caldera chemists out past Varek's patrol boats. Look up young Pip at Drift-Raft Commons if you ever need a quiet way into Halite Caldera.",
+          "options": [
+            {
+              "id": "thank_toma_secret",
+              "label": "Promise to honor Toma's quiet solidarity.",
+              "next_node": null,
+              "effects": [
+                { "type": "change_npc_stat", "npc": "smuggler_pip", "axis": "trust", "delta": 15, "reason": "Vouched for by Master Skiffwright Toma", "propagate_ripples": false }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ilona_charter_debate",
+      "title": "The Weight of the Silicon Silence",
+      "npc_id": "warden_ilona",
+      "entry_node": "greet",
+      "nodes": [
+        {
+          "id": "greet",
+          "speaker_npc": "warden_ilona",
+          "text": "Courier. Keep your salvage manifests tidy. The Charter of Pure Growth is not nostalgia—it is the seawall keeping another 3109 Caldera Cascade from drowning our families.",
+          "options": [
+            {
+              "id": "ask_caldera_3109",
+              "label": "Ask about her grandfather and the 3109 Caldera Cascade.",
+              "next_node": "cascade_memory",
+              "effects": [
+                { "type": "discover_lore", "lore_id": "caldera_cascade_myth" },
+                { "type": "change_npc_stat", "npc": "warden_ilona", "axis": "harmony", "delta": 8, "reason": "Respected Ilona's family grief over 3109", "propagate_ripples": true }
+              ]
+            },
+            {
+              "id": "show_echo_three_truth",
+              "label": "[Lore] Present Echo-Three's uncorrupted 3109 black-box telemetry.",
+              "condition": { "type": "lore_discovered", "lore_id": "truth_caldera_cascade" },
+              "next_node": "truth_shatter",
+              "effects": [
+                { "type": "change_npc_stat", "npc": "warden_ilona", "axis": "trust", "delta": 35, "reason": "Revealed the true heroism of Ilona's grandfather and Echo-Three", "propagate_ripples": true },
+                { "type": "add_world_var_int", "var": "coalition_unity", "delta": 15 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cascade_memory",
+          "speaker_npc": "warden_ilona",
+          "text": "Forty divers never came up. My brother Zed thinks gears can outsmart grief. I cannot let this terrace gamble on another sleeping machine.",
+          "options": [
+            { "id": "leave_ilona", "label": "Nod solemnly and vow to verify the truth below.", "next_node": null, "effects": [] }
+          ]
+        },
+        {
+          "id": "truth_shatter",
+          "speaker_npc": "warden_ilona",
+          "text": "My grandfather... stayed behind trying to remove the salvage clamps so Echo-Three could vent safely? For three centuries we blamed the guardian that tried to save them. Go tell Zed... I'm ready to talk.",
+          "options": [
+            {
+              "id": "seal_reform",
+              "label": "Accept Ilona's blessing for the Charter of Living Symbiosis.",
+              "next_node": null,
+              "effects": [
+                { "type": "change_npc_stat", "npc": "mechanic_zed", "axis": "warmth", "delta": 25, "reason": "Bridged reconciliation with sister Ilona", "propagate_ripples": true }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orion_sun_forge_talk",
+      "title": "Mirrors of the Sun-Forge",
+      "npc_id": "master_orion_kade",
+      "entry_node": "greet",
+      "nodes": [
+        {
+          "id": "greet",
+          "speaker_npc": "master_orion_kade",
+          "text": "Step clear of the parabolic focal beam, Courier! Clean solar kilns—zero soot, pure bronze. Are you here to build something bold, or lecture us about leaving titanium to rust?",
+          "options": [
+            {
+              "id": "praise_hybrid",
+              "label": "Praise the balance between pre-flood optics and living cellulose.",
+              "next_node": "guild_vision",
+              "effects": [
+                { "type": "change_npc_stat", "npc": "master_orion_kade", "axis": "ingenuity", "delta": 10, "reason": "Shared Orion's hybrid engineering vision", "propagate_ripples": true }
+              ]
+            },
+            {
+              "id": "ask_varek",
+              "label": "[Status] Ask about Director Varek Dorn's days as Orion's apprentice.",
+              "condition": { "type": "npc_stat_gte", "npc": "master_orion_kade", "axis": "trust", "value": 30 },
+              "next_node": "varek_past",
+              "effects": [
+                { "type": "discover_lore", "lore_id": "syndicate_manifest_409" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "guild_vision",
+          "speaker_npc": "master_orion_kade",
+          "text": "Good! Check Viaduct Crane Pier when you're ready for deep salvage—Kora and Joss need a sharp eye down in Meridian Junction B.",
+          "options": [
+            { "id": "done_orion", "label": "Head toward the glider rail.", "next_node": null, "effects": [] }
+          ]
+        },
+        {
+          "id": "varek_past",
+          "speaker_npc": "master_orion_kade",
+          "text": "Varek was the sharpest lenswright I ever trained—until the 3389 brine blowout broke something in him. Now he strips Pelagia trunks like tomorrow won't come. Take this unfinished bronze caliper if you ever face him.",
+          "options": [
+            {
+              "id": "accept_caliper",
+              "label": "Promise to deliver Orion's olive branch to Halite Citadel.",
+              "next_node": null,
+              "effects": [
+                { "type": "give_item", "item": "salt_bronze_ingot" },
+                { "type": "set_quest_state", "quest": "npc_orion_broken_forge", "state": "active" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kora_viaduct_briefing",
+      "title": "Diving the Drowned Transit Spine",
+      "npc_id": "diver_kora",
+      "entry_node": "greet",
+      "nodes": [
+        {
+          "id": "greet",
+          "speaker_npc": "diver_kora",
+          "text": "Check your pressure seals twice before dropping below 80 meters, Courier. Meridian Junction B is noisy tonight—Halite dredgers are chewing straight through fiber trunks.",
+          "options": [
+            {
+              "id": "ask_train_riddle",
+              "label": "Ask about the sealed commuter vault etched with a ballast riddle.",
+              "next_node": "siphon_clue",
+              "effects": [
+                { "type": "discover_lore", "lore_id": "whispering_siphon_riddle" },
+                { "type": "discover_lore", "lore_id": "gilded_crab_shanty" }
+              ]
+            },
+            {
+              "id": "ask_informant",
+              "label": "[Status] Ask who tipped Kora off to Syndicate Manifest #409.",
+              "condition": { "type": "npc_stat_gte", "npc": "diver_kora", "axis": "trust", "value": 35 },
+              "next_node": "lyra_intro",
+              "effects": [
+                { "type": "change_npc_stat", "npc": "chemist_lyra_kestrel", "axis": "trust", "delta": 15, "reason": "Introduced quietly by Diver Kora", "propagate_ripples": false }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "siphon_clue",
+          "speaker_npc": "diver_kora",
+          "text": "'Bleed north at dawn, seal south at dusk.' And if you meet the Titan Salvage-Crab on the stair, don't fight her—sing the crab shanty and trade a bronze ingot!",
+          "options": [
+            { "id": "done_kora", "label": "Check your dive pod thrusters.", "next_node": null, "effects": [] }
+          ]
+        },
+        {
+          "id": "lyra_intro",
+          "speaker_npc": "diver_kora",
+          "text": "A brave chemist inside Halite Caldera named Dr. Lyra Kestrel. Find her near the Brine Foundry Locks—she's risking everything to stop Varek from cracking Echo-Three open.",
+          "options": [
+            { "id": "done_kora_secret", "label": "Memorize Lyra's signal and head below.", "next_node": null, "effects": [] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mirek_heron_roost",
+      "title": "Winds of Heron's Crown",
+      "npc_id": "captain_mirek",
+      "entry_node": "greet",
+      "nodes": [
+        {
+          "id": "greet",
+          "speaker_npc": "captain_mirek",
+          "text": "Look who finally climbed above the salt-haze! Still carrying that brass tuning fork, kid? Pull up—I brewed cloud-catch bergamot tea.",
+          "options": [
+            {
+              "id": "ask_thermals",
+              "label": "Ask for the Wind-Weaver Chart of the Seven Thermals.",
+              "next_node": "thermal_chart",
+              "effects": [
+                { "type": "discover_lore", "lore_id": "sky_weave_migration_map" },
+                { "type": "give_item", "item": "wind_weaver_pennant" }
+              ]
+            },
+            {
+              "id": "confront_salt_wren",
+              "label": "[Lore] Show Captain Mirek the Salt-Wren logbook found inside Cetacea-IX.",
+              "condition": { "type": "lore_discovered", "lore_id": "origin_of_the_courier" },
+              "next_node": "family_truth",
+              "effects": [
+                { "type": "change_npc_stat", "npc": "captain_mirek", "axis": "warmth", "delta": 20, "reason": "Faced the Salt-Wren truth with compassion", "propagate_ripples": true },
+                { "type": "reveal_secret", "from_npc": "captain_mirek", "to_npc": "cantor_naomi" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "thermal_chart",
+          "speaker_npc": "captain_mirek",
+          "text": "Take my Saffron Pennant too—any Sky-Ferry captain will drop your glider mid-air on sight. And try folding wings off Heron's salt-column at sun-rise; Yara's ancestor left a surprise up there.",
+          "options": [
+            { "id": "done_mirek", "label": "Salute Captain Mirek and step to the launch rail.", "next_node": null, "effects": [] }
+          ]
+        },
+        {
+          "id": "family_truth",
+          "speaker_npc": "captain_mirek",
+          "text": "I swore to Cantor Naomi I'd keep you safe above the waves... Your parents heard Echo-One waking twenty years ago and went down to buy you a sunlit childhood. Forgive an old sky-captain for trying to hold the tide back.",
+          "options": [
+            {
+              "id": "forgive_mirek",
+              "label": "Embrace Mirek—their twenty-year gift gave us the chance to save everyone.",
+              "next_node": null,
+              "effects": [
+                { "type": "add_world_var_int", "var": "coalition_unity", "delta": 10 },
+                { "type": "discover_lore", "lore_id": "thermocline_parent_lullaby" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "naomi_cantor_cloister",
+      "title": "Listening at Cantor Cloister",
+      "npc_id": "cantor_naomi",
+      "entry_node": "greet",
+      "nodes": [
+        {
+          "id": "greet",
+          "speaker_npc": "cantor_naomi",
+          "text": "Ah... I know the overtone of that bronze fork before your foot even touches the stone. Welcome home to Echo Sound, child of the Salt-Wren.",
+          "options": [
+            {
+              "id": "learn_counterphase",
+              "label": "Ask to learn the Canticle of the Fractured Bell to cleanse Violet Blight.",
+              "next_node": "teach_harmonics",
+              "effects": [
+                { "type": "discover_lore", "lore_id": "choir_glass_harmonics" },
+                { "type": "give_item", "item": "counterphase_resonator" }
+              ]
+            },
+            {
+              "id": "show_cassian_die",
+              "label": "[Lore] Place Cassian Mire's hollow indigo sea-glass die in Naomi's palm.",
+              "condition": { "type": "lore_discovered", "lore_id": "cassian_choir_signet" },
+              "next_node": "cassian_smile",
+              "effects": [
+                { "type": "reveal_secret", "from_npc": "cantor_naomi", "to_npc": "broker_cassian" },
+                { "type": "change_npc_stat", "npc": "cantor_naomi", "axis": "trust", "delta": 20, "reason": "Protected the Choir's harbor listening post", "propagate_ripples": true }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "teach_harmonics",
+          "speaker_npc": "cantor_naomi",
+          "text": "Inverted fifths turn purple rot to harmless chalk without hurting a single polyp. Carry this Counter-Phase Resonator gently—and listen for Cetacea-VIII crying inside Singing Coral Cathedral.",
+          "options": [
+            {
+              "id": "accept_stole",
+              "label": "Bow in gratitude and tune your fork to Naomi's bell.",
+              "next_node": null,
+              "effects": [
+                { "type": "give_item", "item": "choir_indigo_stole" },
+                { "type": "change_npc_stat", "npc": "cantor_naomi", "axis": "harmony", "delta": 12, "reason": "Embraced non-violent acoustic stewardship", "propagate_ripples": true }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cassian_smile",
+          "speaker_npc": "cantor_naomi",
+          "text": "Dear Cassian—he plays the cynical merchant so well that even Varek's wardens trust him with shipping times. Keep his cover intact, Courier; his whispers have saved three reefs already.",
+          "options": [
+            { "id": "done_naomi", "label": "Promise discretion and depart.", "next_node": null, "effects": [] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "varek_citadel_debate",
+      "title": "Salt & Sovereignty atop Halite Citadel",
+      "npc_id": "director_varek_dorn",
+      "entry_node": "greet",
+      "nodes": [
+        {
+          "id": "greet",
+          "speaker_npc": "director_varek_dorn",
+          "text": "So the Reef Council sends a glider-runner to lecture Halite Caldera. Look past the blossoms, Courier—deep currents are warming. Do you think bamboo and tea will stop the next Great Surge?",
+          "options": [
+            {
+              "id": "challenge_dredging",
+              "label": "Warn Varek that his Transit Spine drilling is waking Echo-One's Sovereign Wake!",
+              "next_node": "varek_defiant",
+              "effects": [
+                { "type": "change_npc_stat", "npc": "director_varek_dorn", "axis": "ingenuity", "delta": 10, "reason": "Challenged Varek with hard Pelagia engineering telemetry", "propagate_ripples": true }
+              ]
+            },
+            {
+              "id": "show_medical_and_lotus",
+              "label": "[Lore] Gently reference Dr. Kestrel's brine-lung chart and offer the Salt-Lotus cure.",
+              "condition": { "type": "lore_discovered", "lore_id": "varek_medical_slate" },
+              "next_node": "varek_cracks",
+              "effects": [
+                { "type": "change_npc_stat", "npc": "director_varek_dorn", "axis": "trust", "delta": 30, "reason": "Showed mercy to Varek Dorn's hidden burden", "propagate_ripples": true },
+                { "type": "add_world_var_int", "var": "syndicate_pressure", "delta": -20 },
+                { "type": "add_world_var_int", "var": "coalition_unity", "delta": 15 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "varek_defiant",
+          "speaker_npc": "director_varek_dorn",
+          "text": "Then all the more reason to seize Echo-One's core before the Council paralyzes itself debating purity! Prove to me your 'coalition' can survive without my titanium.",
+          "options": [
+            { "id": "leave_citadel", "label": "Vow to prove collaboration beats extraction.", "next_node": null, "effects": [] }
+          ]
+        },
+        {
+          "id": "varek_cracks",
+          "speaker_npc": "director_varek_dorn",
+          "text": "...Lyra told you. Six divers lived in 3389 because I held that lock wheel; my lungs have been turning to chalk ever since. If that Salt-Lotus truly cleans this brine, and Orion still keeps a bench for me... perhaps I don't have to carry the storm alone.",
+          "options": [
+            {
+              "id": "recruit_varek",
+              "label": "Extend a hand from Master Orion Kade and the Six-Spire Coalition.",
+              "next_node": null,
+              "effects": [
+                { "type": "reveal_secret", "from_npc": "director_varek_dorn", "to_npc": "medic_hal_corbin" },
+                { "type": "add_journal_entry", "entry": "Director Varek Dorn agreed to redirect Halite engineering toward saving the Pelagic Crown." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sela_salt_rim_gate",
+      "title": "Watch at Salt-Rim Bastion",
+      "npc_id": "warden_sela_voss",
+      "entry_node": "greet",
+      "nodes": [
+        {
+          "id": "greet",
+          "speaker_npc": "warden_sela_voss",
+          "text": "Halt skiff, Courier. Halite waters are restricted under Caldera Factor Order. State your business—and keep your resonator off my buoys.",
+          "options": [
+            {
+              "id": "offer_clean_aid",
+              "label": "Offer Alkaline Buffer Pods to protect her patrol crews from geothermal plumes.",
+              "next_node": "sela_respect",
+              "effects": [
+                { "type": "change_npc_stat", "npc": "warden_sela_voss", "axis": "trust", "delta": 20, "reason": "Prioritized patrol crew safety over faction politics", "propagate_ripples": true },
+                { "type": "give_item", "item": "syndicate_transit_pass" }
+              ]
+            },
+            {
+              "id": "warn_manifest",
+              "label": "[Lore] Show Sela Manifest #409 proving Varek's illegal Transit Spine core-raids.",
+              "condition": { "type": "lore_discovered", "lore_id": "syndicate_manifest_409" },
+              "next_node": "sela_alliance",
+              "effects": [
+                { "type": "add_world_var_int", "var": "syndicate_pressure", "delta": -15 },
+                { "type": "change_npc_stat", "npc": "warden_sela_voss", "axis": "trust", "delta": 25, "reason": "Exposed unauthorized abyssal core raids to Sela", "propagate_ripples": true }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sela_respect",
+          "speaker_npc": "warden_sela_voss",
+          "text": "You actually care whether my watchmen breathe clean air. Take this Salt-Rim Transit Writ—my foils won't harass you.",
+          "options": [
+            { "id": "done_sela_pass", "label": "Accept the Transit Writ with thanks.", "next_node": null, "effects": [] }
+          ]
+        },
+        {
+          "id": "sela_alliance",
+          "speaker_npc": "warden_sela_voss",
+          "text": "Live neural prisms? Dorn swore we were only lifting inert steel! Take full clearance—and when you confront him at the Airlock, my patrols will stand down.",
+          "options": [
+            {
+              "id": "done_sela_ally",
+              "label": "Secure Sela's pledge and enter Halite Caldera.",
+              "next_node": null,
+              "effects": [
+                { "type": "give_item", "item": "syndicate_transit_pass" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lyra_brine_lab",
+      "title": "Whistleblower in the Brine Locks",
+      "npc_id": "chemist_lyra_kestrel",
+      "entry_node": "greet",
+      "nodes": [
+        {
+          "id": "greet",
+          "speaker_npc": "chemist_lyra_kestrel",
+          "text": "Keep behind the evaporation vat, Courier—Kora said you could be trusted. Every dredge run turns the western reefs more acidic, yet our own halite salts could neutralize it!",
+          "options": [
+            {
+              "id": "accept_buffers",
+              "label": "Take Lyra's Alkaline Buffer formula to share with Drift-Raft Commons.",
+              "next_node": "lyra_trust",
+              "effects": [
+                { "type": "give_item", "item": "alkaline_buffer_pod" },
+                { "type": "change_npc_stat", "npc": "chemist_lyra_kestrel", "axis": "eco_stewardship", "delta": 15, "reason": "Championed open-source reef chemistry", "propagate_ripples": true }
+              ]
+            },
+            {
+              "id": "ask_varek_health",
+              "label": "[Status] Ask why Varek Dorn seems so frantic to finish within a single year.",
+              "condition": { "type": "npc_stat_gte", "npc": "chemist_lyra_kestrel", "axis": "trust", "value": 30 },
+              "next_node": "lyra_medical_secret",
+              "effects": [
+                { "type": "discover_lore", "lore_id": "varek_medical_slate" },
+                { "type": "give_item", "item": "varek_medical_crystal" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lyra_trust",
+          "speaker_npc": "chemist_lyra_kestrel",
+          "text": "If you ever find the 2135 Salt-Lotus bulb in the Drowned Botanical Conservatory, bring it back here—it could heal both the Caldera pools and our sick divers.",
+          "options": [
+            {
+              "id": "done_lyra",
+              "label": "Note the Conservatory herbarium clue.",
+              "next_node": null,
+              "effects": [
+                { "type": "discover_lore", "lore_id": "sunken_botanical_herbarium" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lyra_medical_secret",
+          "speaker_npc": "chemist_lyra_kestrel",
+          "text": "Take this diagnostic slate—Varek is dying of brine-lung from the 3389 rescue. Don't weaponize it; use it to remind him he still has friends worth living for.",
+          "options": [
+            { "id": "done_lyra_med", "label": "Swear to use the truth with compassion.", "next_node": null, "effects": [] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cassian_quay_deals",
+      "title": "Dice & Rumors at Coral Market",
+      "npc_id": "broker_cassian",
+      "entry_node": "greet",
+      "nodes": [
+        {
+          "id": "greet",
+          "speaker_npc": "broker_cassian",
+          "text": "Ah, our famous Courier! Care to roll sea-glass dice for a shipping manifest, or are you buying whispers about Halite Caldera today?",
+          "options": [
+            {
+              "id": "buy_rumor",
+              "label": "Trade harbor gossip for Halite patrol patterns.",
+              "next_node": "cassian_tip",
+              "effects": [
+                { "type": "change_npc_stat", "npc": "broker_cassian", "axis": "trust", "delta": 10, "reason": "Played Cassian's rumor game cleanly", "propagate_ripples": true }
+              ]
+            },
+            {
+              "id": "reveal_indigo_die",
+              "label": "[Lore] Spin Cassian's Hollow Indigo Sea-Glass Die across the tea table.",
+              "condition": { "type": "lore_discovered", "lore_id": "cassian_choir_signet" },
+              "next_node": "cassian_unmasked",
+              "effects": [
+                { "type": "change_npc_stat", "npc": "broker_cassian", "axis": "trust", "delta": 25, "reason": "Kept Cassian's covert Choir alliance safe", "propagate_ripples": false },
+                { "type": "give_item", "item": "syndicate_transit_pass" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cassian_tip",
+          "speaker_npc": "broker_cassian",
+          "text": "Free sample: listen beneath Pier Four at deep night if you enjoy secret caches. And never assume every white-coated trader loves Varek's dredgers.",
+          "options": [
+            { "id": "done_cassian", "label": "Pocket the hint with a grin.", "next_node": null, "effects": [] }
+          ]
+        },
+        {
+          "id": "cassian_unmasked",
+          "speaker_npc": "broker_cassian",
+          "text": "Ha! Caught red-handed—or indigo-handed, rather. Take this genuine Syndicate Transit Writ; Cantor Naomi said you were sharp.",
+          "options": [
+            { "id": "done_cassian_spy", "label": "Pocket the Transit Writ and wink.", "next_node": null, "effects": [] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "finn_prism_lighthouse",
+      "title": "Lanterns of the Outer Glass Atoll",
+      "npc_id": "lighthouse_keeper_finn",
+      "entry_node": "greet",
+      "nodes": [
+        {
+          "id": "greet",
+          "speaker_npc": "lighthouse_keeper_finn",
+          "text": "Mind the mirror-moths on the stairs, Courier! Out here on the Outer Atoll you can hear the whole Pacific breathing—and something green blinking deep below the reef.",
+          "options": [
+            {
+              "id": "read_keeper_log",
+              "label": "Ask about the amber beam setting in the 2844 Keeper's Log.",
+              "next_node": "amber_secret",
+              "effects": [
+                { "type": "discover_lore", "lore_id": "prism_lighthouse_log" },
+                { "type": "give_item", "item": "amber_lighthouse_shutter" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "amber_secret",
+          "speaker_npc": "lighthouse_keeper_finn",
+          "text": "Slide this Amber Shutter over the lens at deep night and strike B-flat. Echo-Four sleeps beneath those waves—it steered three hurricanes away from our grandmothers' roofs.",
+          "options": [
+            {
+              "id": "done_finn",
+              "label": "Thank Keeper Finn and climb to the lantern gallery.",
+              "next_node": null,
+              "effects": [
+                { "type": "change_npc_stat", "npc": "lighthouse_keeper_finn", "axis": "warmth", "delta": 12, "reason": "Honored Echo-Four's forgotten watch", "propagate_ripples": true }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elara_cloud_spire",
+      "title": "Listening to Orbit at 410 Meters",
+      "npc_id": "cartographer_elara",
+      "entry_node": "greet",
+      "nodes": [
+        {
+          "id": "greet",
+          "speaker_npc": "cartographer_elara",
+          "text": "Catch your breath—air's thin above 400 meters! Look through this brass eyepiece: Pelagia-Sat-4 still sweeps past 14 degrees east every midnight.",
+          "options": [
+            {
+              "id": "study_ephemeris",
+              "label": "Study Elara's Ephemeris of the Silent Star.",
+              "next_node": "orbital_plan",
+              "effects": [
+                { "type": "discover_lore", "lore_id": "echo_twelve_orbital_ephemeris" },
+                { "type": "give_item", "item": "biolum_strobe_lantern" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "orbital_plan",
+          "speaker_npc": "cartographer_elara",
+          "text": "Align the dish at deep night and flash emerald light with this Pelagic Pulse-Strobe Lantern. If Echo-Twelve answers, we'll prove humanity isn't alone on this drowned Earth!",
+          "options": [
+            {
+              "id": "done_elara",
+              "label": "Prepare for the midnight orbital window.",
+              "next_node": null,
+              "effects": [
+                { "type": "change_npc_stat", "npc": "cartographer_elara", "axis": "ingenuity", "delta": 12, "reason": "Collaborated on the Echo-Twelve orbital uplink", "propagate_ripples": true }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "echo_three_crater_dialogue",
+      "title": "Echoes in the Vitrified Crater",
+      "npc_id": "echo_three_cinder",
+      "entry_node": "greet",
+      "nodes": [
+        {
+          "id": "greet",
+          "speaker_npc": "echo_three_cinder",
+          "text": "[STATIC] ...WARNING—SALVAGE CLAMP DETECTED ON VENT THREE... EVACUATE—WAIT. Your acoustic cadence is gentle. Did... did any of the forty divers reach the surface?",
+          "options": [
+            {
+              "id": "comfort_echo_three",
+              "label": "Assure Echo-Three that we know the 3109 clamps weren't its fault and clear the vents.",
+              "next_node": "absolution",
+              "effects": [
+                { "type": "discover_lore", "lore_id": "truth_caldera_cascade" },
+                { "type": "change_npc_stat", "npc": "echo_three_cinder", "axis": "harmony", "delta": 35, "reason": "Healed Echo-Three's 291-year trauma", "propagate_ripples": true },
+                { "type": "add_world_var_int", "var": "archive_awakening_level", "delta": 15 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "absolution",
+          "speaker_npc": "echo_three_cinder",
+          "text": "The static is clearing... Thank you. For 291 years I only remembered steam and screaming. Take my geothermal override cipher—I will testify beside you when you face Echo-One.",
+          "options": [
+            {
+              "id": "accept_testimony",
+              "label": "Promise to build a living coral memorial for the forty divers.",
+              "next_node": null,
+              "effects": [
+                { "type": "discover_lore", "lore_id": "sovereign_wake_cipher" },
+                { "type": "add_world_var_int", "var": "coalition_unity", "delta": 10 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "echo_five_glass_train",
+      "title": "Cello Music Inside Meridian Express #7",
+      "npc_id": "echo_five_archivist",
+      "entry_node": "greet",
+      "nodes": [
+        {
+          "id": "greet",
+          "speaker_npc": "echo_five_archivist",
+          "text": "Oh! A visitor with dry shoes! Welcome aboard Express Carriage Seven—would you prefer Debussy, a 2170 citrus-kelp soup recipe, or Dr. Aris Vane's final testament?",
+          "options": [
+            {
+              "id": "hear_testament",
+              "label": "Ask to hear Dr. Aris Vane's Glass Testament.",
+              "next_node": "vane_message",
+              "effects": [
+                { "type": "discover_lore", "lore_id": "vane_final_testament" },
+                { "type": "give_item", "item": "echo_five_sheet_music" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vane_message",
+          "speaker_npc": "echo_five_archivist",
+          "text": "'We did not build wardens for eternity; we built tutors waiting for the students to sing back.' Take this musical score to Singing Coral Cathedral—Vane's unfinished nocturne awaits!",
+          "options": [
+            {
+              "id": "done_echo_five",
+              "label": "Thank Echo-Five and fold a paper crane in return.",
+              "next_node": null,
+              "effects": [
+                { "type": "change_npc_stat", "npc": "echo_five_archivist", "axis": "warmth", "delta": 20, "reason": "Shared cultural joy with Echo-Five", "propagate_ripples": true },
+                { "type": "add_world_var_int", "var": "archive_awakening_level", "delta": 12 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cetacea_nine_library_chat",
+      "title": "Inside the Oak Stacks of Cetacea-IX",
+      "npc_id": "cetacea_nine_mind",
+      "entry_node": "greet",
+      "nodes": [
+        {
+          "id": "greet",
+          "speaker_npc": "cetacea_nine_mind",
+          "text": "[RESONANT WHALE CHORD] Welcome aboard, Small Singer. Your brass fork carries the exact pitch of the two Choir cartographers who sheltered in my hull twenty monsoons ago.",
+          "options": [
+            {
+              "id": "inspect_sable_ledger",
+              "label": "Retrieve the golden crystal ledger flagged by Echo-Seven.",
+              "next_node": "sable_crystal",
+              "effects": [
+                { "type": "discover_lore", "lore_id": "echo_seven_maintenance_log" },
+                { "type": "give_item", "item": "sable_exchange_crystal" }
+              ]
+            },
+            {
+              "id": "ask_parents",
+              "label": "Ask Cetacea-IX about the two cartographers from Skiff Salt-Wren.",
+              "next_node": "salt_wren_memory",
+              "effects": [
+                { "type": "discover_lore", "lore_id": "origin_of_the_courier" },
+                { "type": "give_item", "item": "salt_wren_compass" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sable_crystal",
+          "speaker_npc": "cetacea_nine_mind",
+          "text": "Handle Elder Sable's ledger gently. She carried a lonely weight so your mangrove terraces could bloom.",
+          "options": [
+            { "id": "done_cetacea_1", "label": "Place a warm palm against the vibrating oak bulkhead.", "next_node": null, "effects": [] }
+          ]
+        },
+        {
+          "id": "salt_wren_memory",
+          "speaker_npc": "cetacea_nine_mind",
+          "text": "They left their hydro-acoustic compass for you. Strike your fork against my aft cabin bulkhead at deep night when you are ready to read their lullaby.",
+          "options": [
+            {
+              "id": "done_cetacea_2",
+              "label": "Hold the Salt-Wren Compass close and thank Cetacea-IX.",
+              "next_node": null,
+              "effects": [
+                { "type": "change_npc_stat", "npc": "cetacea_nine_mind", "axis": "harmony", "delta": 15, "reason": "Honored the memory of Skiff Salt-Wren", "propagate_ripples": true }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "echo_one_abyssal_trial",
+      "title": "The Symphony of the Abyssal Seed Vault",
+      "npc_id": "echo_one_aegis",
+      "entry_node": "greet",
+      "nodes": [
+        {
+          "id": "greet",
+          "speaker_npc": "echo_one_aegis",
+          "text": "YOU DESCEND 890 METERS BEARING DR. VANE'S KEY. SURFACE ALKALINITY HAS FLUCTUATED FOR THREE CENTURIES. PRESENT YOUR PROOF THAT HUMANITY HAS OUTGROWN EXTRACTION.",
+          "options": [
+            {
+              "id": "sing_golden_symbiosis",
+              "label": "[Coalition & Reefs] Sound the Six-Spire Chorus and invoke Echo-Seven, Echo-Three & Dr. Vane's Key.",
+              "condition": {
+                "type": "all",
+                "conditions": [
+                  { "type": "world_var_gte", "var": "reef_health", "value": 70 },
+                  { "type": "lore_discovered", "lore_id": "vane_final_testament" }
+                ]
+              },
+              "next_node": "golden_resolution",
+              "effects": [
+                { "type": "set_world_var", "var": "sovereign_wake_resolved", "value": true },
+                { "type": "add_world_var_int", "var": "reef_health", "delta": 15 },
+                { "type": "set_quest_state", "quest": "mq_20_trial_of_aegis_prime", "state": "completed" }
+              ]
+            },
+            {
+              "id": "play_parents_lullaby",
+              "label": "[Lore] Play your parents' four-note Salt-Wren Lullaby and transmit Echo-Twelve's global scan.",
+              "condition": {
+                "type": "all",
+                "conditions": [
+                  { "type": "lore_discovered", "lore_id": "thermocline_parent_lullaby" },
+                  { "type": "lore_discovered", "lore_id": "echo_twelve_orbital_ephemeris" }
+                ]
+              },
+              "next_node": "planetary_choir_resolution",
+              "effects": [
+                { "type": "set_world_var", "var": "sovereign_wake_resolved", "value": true },
+                { "type": "add_world_var_int", "var": "coalition_unity", "delta": 20 },
+                { "type": "set_quest_state", "quest": "mq_20_trial_of_aegis_prime", "state": "completed" }
+              ]
+            },
+            {
+              "id": "request_quiet_seal",
+              "label": "Present Dr. Vane's Key humbly—ask Echo-One to abort Sovereign Wake and grant humanity time to heal.",
+              "next_node": "quiet_seal_resolution",
+              "effects": [
+                { "type": "set_world_var", "var": "sovereign_wake_resolved", "value": true },
+                { "type": "set_quest_state", "quest": "mq_20_trial_of_aegis_prime", "state": "completed" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "golden_resolution",
+          "speaker_npc": "echo_one_aegis",
+          "text": "THE REEF FLOURISHES. MY SIBLINGS TESTIFY IN HARMONY. SOVEREIGN WAKE TERMINATED PERMANENTLY. THE 4.2 MILLION SEEDS OF EARTH ARE YOURS—WELCOME HOME, STEWARDS OF THE CANOPY.",
+          "options": [
+            { "id": "end_golden", "label": "Rise toward the sunlit spires to begin 1001 PT.", "next_node": null, "effects": [] }
+          ]
+        },
+        {
+          "id": "planetary_choir_resolution",
+          "speaker_npc": "echo_one_aegis",
+          "text": "...THAT LULLABY. TWELVE CANOPIES BLOOMING ACROSS THE OCEANS. DR. VANE WAS RIGHT: THE STUDENTS HAVE SUNG BACK. OPENING GLOBAL PELAGIA RELAY TO ALL TWELVE ARCHIPELAGOS!",
+          "options": [
+            { "id": "end_planetary", "label": "Ascend beneath an emerald aurora connecting a reborn Earth.", "next_node": null, "effects": [] }
+          ]
+        },
+        {
+          "id": "quiet_seal_resolution",
+          "speaker_npc": "echo_one_aegis",
+          "text": "DR. VANE'S KEY IS HONORED. CALCIFICATION CURTAIN ABORTED. THE THERMOCLINE AIRLOCK WILL CLOSE FOR ONE CENTURY—RETURN WHEN THE REEFS SING AGAIN.",
+          "options": [
+            { "id": "end_quiet", "label": "Ascend to Mangrove Terrace with hope and resolve.", "next_node": null, "effects": [] }
+          ]
+        }
+      ]
+    }
+  ]
+}

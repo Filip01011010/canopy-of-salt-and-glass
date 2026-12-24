@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0.0",
+  "world_id": "canopy_of_salt_and_glass",
+  "factions": [
+    {
+      "id": "reef_keepers",
+      "name": "Reef Keepers",
+      "founded_year_ce": 2540,
+      "headquarters_location_id": "mangrove_terrace",
+      "leader_npc_id": "elder_sable",
+      "ethos": "Grow with the ocean; never wake Old-World silicon unchecked.",
+      "core_truth": "Living ecosystems are resilient, self-healing, and deserve patient humility rather than industrial domination.",
+      "blind_spot": "Dogmatic adherence to the Charter of Pure Growth hides the truth that modern reefs already rely on pre-flood genetic curation to survive warming benthic currents.",
+      "visual_motifs": ["Woven sea-moss cloaks", "Coral-crete emblems", "Bioluminescent spore lanterns", "Carved driftwood staffs"],
+      "primary_social_axes": ["harmony", "eco_stewardship"],
+      "diplomacy": {
+        "salvage_guild": "cautious_allies",
+        "deep_archive": "officially_forbidden_secretly_linked",
+        "wind_weavers": "warm_allies",
+        "tide_choir": "revered_partners",
+        "halite_syndicate": "bitter_rivals"
+      },
+      "rank_titles": ["Seedling", "Frond-Tender", "Coral Steward", "Canopy Voice"]
+    },
+    {
+      "id": "salvage_guild",
+      "name": "Sun-Salvage Artificers",
+      "founded_year_ce": 2925,
+      "headquarters_location_id": "sun_forge_decks",
+      "leader_npc_id": "master_orion_kade",
+      "ethos": "Blend pre-flood physics with living biotech to expand the canopy.",
+      "core_truth": "Old-World optics, alloys, and engineering can elevate human flourishing when thoughtfully hybridized with living biology.",
+      "blind_spot": "Tinkering curiosity sometimes underestimates cascading ecological costs or wakes subterranean systems before safety protocols are understood.",
+      "visual_motifs": ["Salt-bronze goggles", "Solar-weave aprons", "Refracted prism pendants", "Patchwork neoprene dive wraps"],
+      "primary_social_axes": ["ingenuity", "trust"],
+      "diplomacy": {
+        "reef_keepers": "cautious_allies",
+        "deep_archive": "fascinated_researchers",
+        "wind_weavers": "trade_partners",
+        "tide_choir": "respectful_collaborators",
+        "halite_syndicate": "estranged_splinter"
+      },
+      "rank_titles": ["Tinker", "Lens-Diver", "Solar Wright", "Grand Artificer"]
+    },
+    {
+      "id": "deep_archive",
+      "name": "Deep-Archive Custodians",
+      "founded_year_ce": 2114,
+      "headquarters_location_id": "sunken_atrium",
+      "leader_npc_id": "echo_seven",
+      "ethos": "Preserve humanity's drowned memories beneath the thermocline.",
+      "core_truth": "Centuries of oceanographic telemetry, seed genomes, and cultural archives are irreplaceable bulwarks against extinction.",
+      "blind_spot": "Pre-flood stewardship AIs operate on centuries-old directives that can turn ruthlessly utilitarian (like Echo-One's Sovereign Wake) when cut off from human empathy.",
+      "visual_motifs": ["Fused-quartz hologram nodes", "Barnacle-plated titanium", "Amber diagnostic light", "Hydrophone sonar ripples"],
+      "primary_social_axes": ["ingenuity", "eco_stewardship"],
+      "diplomacy": {
+        "reef_keepers": "officially_forbidden_secretly_linked",
+        "salvage_guild": "selective_contact",
+        "wind_weavers": "unaware_observers",
+        "tide_choir": "acoustic_kin",
+        "halite_syndicate": "hostile_intrusion_alert"
+      },
+      "rank_titles": ["Signal Echo", "Index Carrier", "Vault Symbiote", "Pelagia Heir"]
+    },
+    {
+      "id": "wind_weavers",
+      "name": "Wind-Weaver Sky-Nomads",
+      "founded_year_ce": 2615,
+      "headquarters_location_id": "heron_crown_roost",
+      "leader_npc_id": "captain_mirek",
+      "ethos": "No wall holds the gale; carry seeds, letters, and truth across every horizon.",
+      "core_truth": "Freedom of movement, open communication, and mutual aid keep scattered vertical communities from growing paranoid and stagnant.",
+      "blind_spot": "Fierce aversion to rooted authority makes them slow to coordinate systemic defense against slow-moving planetary crises.",
+      "visual_motifs": ["Saffron kelp-silk flight scarves", "Hollow bamboo spars", "Brass anemometer charms", "Weather-painted glider wings"],
+      "primary_social_axes": ["warmth", "trust"],
+      "diplomacy": {
+        "reef_keepers": "warm_allies",
+        "salvage_guild": "trade_partners",
+        "deep_archive": "curious_cartographers",
+        "tide_choir": "shared_sky_and_song",
+        "halite_syndicate": "wary_smuggling_tension"
+      },
+      "rank_titles": ["Breeze-Fledgling", "Thermal Runner", "Gale Navigator", "Sky-Captain"]
+    },
+    {
+      "id": "tide_choir",
+      "name": "The Tide Choir",
+      "founded_year_ce": 2730,
+      "headquarters_location_id": "cantor_cloister_spire",
+      "leader_npc_id": "cantor_naomi",
+      "ethos": "Every tide, whale, and glass bone answers to a true frequency; listen before you act.",
+      "core_truth": "Acoustic resonance is the forgotten universal language uniting living ocean megafauna and pre-flood Project Pelagia machinery.",
+      "blind_spot": "Contemplative secrecy and cryptic oral riddles delay urgent warnings when plain speech is needed most.",
+      "visual_motifs": ["Indigo salt-dyed stoles", "Tuned bronze fork necklaces", "Glass-harp resonance chimes", "Shell-inlaid ear trumpets"],
+      "primary_social_axes": ["harmony", "warmth"],
+      "diplomacy": {
+        "reef_keepers": "revered_partners",
+        "salvage_guild": "respectful_collaborators",
+        "deep_archive": "acoustic_kin",
+        "wind_weavers": "shared_sky_and_song",
+        "halite_syndicate": "ideological_opponents"
+      },
+      "rank_titles": ["Listener", "Chime-Bearer", "Harmonic Cantor", "First Resonance"]
+    },
+    {
+      "id": "halite_syndicate",
+      "name": "The Halite Syndicate",
+      "founded_year_ce": 3295,
+      "headquarters_location_id": "halite_citadel_terrace",
+      "leader_npc_id": "director_varek_dorn",
+      "ethos": "The Old World drowned because it hesitated; claim the deep vaults and forge an archipelago that never kneels to the tide.",
+      "core_truth": "The Pelagic Crown's cozy stasis cannot weather major geophysical shifts without bold engineering, heavy metallurgy, and decisive infrastructure.",
+      "blind_spot": "Hubris, secrecy, and extractive dredging destabilize the very reefs and dormant AIs they believe they can command—nearly triggering Sovereign Wake.",
+      "visual_motifs": ["Crystalline white salt-coats", "Polished obsidian visors", "Amber arc-lanterns", "Heavy titanium dredge insignia"],
+      "primary_social_axes": ["ingenuity", "trust"],
+      "diplomacy": {
+        "reef_keepers": "bitter_rivals",
+        "salvage_guild": "estranged_splinter",
+        "deep_archive": "attempted_exploitation",
+        "wind_weavers": "wary_smuggling_tension",
+        "tide_choir": "ideological_opponents"
+      },
+      "rank_titles": ["Salt-Runner", "Dredge Contractor", "Caldera Factor", "Crystalline Arbiter"]
+    }
+  ]
+}

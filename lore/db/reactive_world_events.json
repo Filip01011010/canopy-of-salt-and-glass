@@ -1,0 +1,478 @@
+{
+  "schema_version": "2.0.0",
+  "world_id": "canopy_of_salt_and_glass",
+  "surprise_events": [
+    {
+      "id": "surp_01_lantern_ray_thermal_lift",
+      "title": "Bioluminescent Lantern-Ray Thermal Surge",
+      "act_min": 1,
+      "locations": ["luminous_kelp_reef", "mangrove_terrace", "lantern_sanctuary_atoll"],
+      "active_time_slots": ["twilight_glow", "deep_night"],
+      "world_condition": "reef_health >= 65",
+      "involved_npcs": ["botanist_mira_chen", "caretaker_maren_junior"],
+      "trigger_description": "While gliding low over the glowing waves at dusk, dozens of giant lantern-rays leap simultaneously in a warm emerald updraft beneath your wings!",
+      "choices": [
+        { "id": "ride_updraft_high", "label": "Catch the emerald thermal and soar onto Glass Spire Rooftops for free", "world_var_effects": ["reef_health +2"], "social_effects": ["botanist_mira_chen harmony +8"] },
+        { "id": "chime_alongside_pod", "label": "Strike your tuning fork in rhythm with the leaping rays", "world_var_effects": ["reef_health +5"], "social_effects": ["caretaker_maren_junior warmth +10", "botanist_mira_chen eco_stewardship +8"] }
+      ]
+    },
+    {
+      "id": "surp_02_salt_lance_interception",
+      "title": "Unannounced Salt-Lance Checkpoint Sweep",
+      "act_min": 2,
+      "locations": ["viaduct_crane_pier", "coral_market_quay", "prism_lighthouse_isle"],
+      "active_time_slots": ["sun_rise", "zenith_tide"],
+      "world_condition": "syndicate_pressure >= 50",
+      "involved_npcs": ["warden_sela_voss", "broker_cassian"],
+      "trigger_description": "Two sleek white Halite Salt-Lance hydrofoils slice across your bow, demanding to inspect your cargo hold for 'unregistered Pelagia optical prisms.'",
+      "choices": [
+        { "id": "flash_transit_writ", "label": "Present your Halite Transit Writ or invoke Warden Sela's name", "world_var_effects": ["syndicate_pressure -3"], "social_effects": ["warden_sela_voss trust +8"] },
+        { "id": "glide_over_shallow_reef", "label": "Deploy glider wings and vault cleanly over coral heads their foils cannot cross", "world_var_effects": ["salvage_power +2"], "social_effects": ["glider_ace_ren ingenuity +10"] },
+        { "id": "drop_acoustic_decoy", "label": "Drop an Echo-Decoy Pod to lure their sonar buoys off-bearing", "world_var_effects": ["syndicate_pressure -5"], "social_effects": ["smuggler_pip trust +8"] }
+      ]
+    },
+    {
+      "id": "surp_03_drifting_2168_bottle",
+      "title": "The Floating Quartz Message-Buoy",
+      "act_min": 1,
+      "locations": ["coral_market_quay", "drift_raft_commons", "prism_lighthouse_isle"],
+      "active_time_slots": ["sun_rise", "twilight_glow"],
+      "world_condition": "always",
+      "involved_npcs": ["scribe_corin", "lensmaker_soren"],
+      "trigger_description": "A barnacle-crusted titanium cylinder washes gently against your skiff hull—still blinking a faint 2168 CE rescue beacon inside its quartz cap.",
+      "choices": [
+        { "id": "deliver_to_corin", "label": "Bring the capsule unopened to Scribe Corin for the Millennium Chronicle", "world_var_effects": ["coalition_unity +4"], "social_effects": ["scribe_corin trust +12"] },
+        { "id": "decrypt_with_soren", "label": "Decode the optical wafer immediately with Lensmaker Soren", "world_var_effects": ["archive_awakening_level +4"], "social_effects": ["lensmaker_soren ingenuity +10"] }
+      ]
+    },
+    {
+      "id": "surp_04_gondola_gale_sway",
+      "title": "Sudden Trade-Gale on the Gondola Line",
+      "act_min": 1,
+      "locations": ["mangrove_terrace", "glass_spire_rooftops", "heron_crown_roost"],
+      "active_time_slots": ["zenith_tide", "twilight_glow"],
+      "world_condition": "salvage_power <= 60",
+      "involved_npcs": ["gondolier_bina", "weaver_tali"],
+      "trigger_description": "Midway between Mangrove Terrace and Heron's Crown, a sharp cross-gust jams the Canopy Gondola pulley 110 meters above the turquoise waves!",
+      "choices": [
+        { "id": "grapple_pulley_fix", "label": "Climb out with your Mycelium Grapple and apply amber resin to free the wheel", "world_var_effects": ["salvage_power +5"], "social_effects": ["gondolier_bina trust +12", "weaver_tali ingenuity +8"] },
+        { "id": "calm_passengers_chime", "label": "Play a steady calming chord on your Tuning Fork while Bina cranks the manual brake", "world_var_effects": ["coalition_unity +4"], "social_effects": ["gondolier_bina warmth +10"] }
+      ]
+    },
+    {
+      "id": "surp_05_cetacea_spontaneous_breach",
+      "title": "Cetacea-IX's Twilight Greeting",
+      "act_min": 2,
+      "locations": ["cetacea_surfacing_berth", "bell_shoals_arch", "prism_lighthouse_isle"],
+      "active_time_slots": ["twilight_glow"],
+      "world_condition": "archive_whale_surfaced == true",
+      "involved_npcs": ["cetacea_nine_mind", "listener_sara"],
+      "trigger_description": "Without being summoned, the 65-meter coral-plated Archive Whale rises gently beside your skiff, misting rainbow spray and humming an unfamiliar 22nd-century folk tune.",
+      "choices": [
+        { "id": "harmonize_with_whale", "label": "Match Cetacea-IX's harmonic interval with your Tuning Fork or Glass-Harp Bow", "world_var_effects": ["archive_awakening_level +5", "reef_health +3"], "social_effects": ["cetacea_nine_mind harmony +12", "listener_sara warmth +8"] },
+        { "id": "board_for_secret_shelf", "label": "Climb aboard to inspect the newly unlocked golden drawer Cetacea-IX opened for you", "world_var_effects": ["archive_awakening_level +4"], "social_effects": ["cetacea_nine_mind trust +10"] }
+      ]
+    },
+    {
+      "id": "surp_06_mirror_moth_escort",
+      "title": "Swarm of the Silver Mirror-Moths",
+      "act_min": 2,
+      "locations": ["prism_lighthouse_isle", "shattered_hull_lagoon", "cloud_catch_gardens"],
+      "active_time_slots": ["deep_night"],
+      "world_condition": "reef_health >= 55",
+      "involved_npcs": ["lighthouse_keeper_finn", "wrecker_maris"],
+      "trigger_description": "Hundreds of nocturnal silver-winged mirror-moths swirl playfully around your lantern, forming a luminous ribbon pointing toward an unmarked sea-cave or reef pocket.",
+      "choices": [
+        { "id": "follow_moth_ribbon", "label": "Follow the glowing moths silently to discover a hidden cache of sea-glass lenses", "world_var_effects": ["reef_health +3"], "social_effects": ["lighthouse_keeper_finn warmth +10"] },
+        { "id": "sketch_migration_path", "label": "Record their pollination vector for Yara Solis and Tessa Maris", "world_var_effects": ["coalition_unity +3"], "social_effects": ["wrecker_maris ingenuity +8", "orchardist_yara eco_stewardship +8"] }
+      ]
+    },
+    {
+      "id": "surp_07_echo_five_subsea_jazz",
+      "title": "Midnight Broadcast from the Glass Train",
+      "act_min": 2,
+      "locations": ["meridian_junction_b", "sunken_concourse_vault", "sunken_atrium"],
+      "active_time_slots": ["deep_night"],
+      "world_condition": "archive_awakening_level >= 25",
+      "involved_npcs": ["echo_five_archivist", "diver_kora"],
+      "trigger_description": "Warm 2150s cello and muted trumpet music suddenly floats out of submerged transit speakers—Echo-Five is testing its long-silent intercoms to soothe nervous divers!",
+      "choices": [
+        { "id": "dance_in_dive_pod", "label": "Flash your pod headlamps in time and send Echo-Five a modern Reef Keeper shanty", "world_var_effects": ["archive_awakening_level +5"], "social_effects": ["echo_five_archivist warmth +15"] },
+        { "id": "trace_speaker_relay", "label": "Follow the active speaker wire to locate an untouched pre-flood music locker", "world_var_effects": ["salvage_power +3"], "social_effects": ["diver_kora ingenuity +8"] }
+      ]
+    },
+    {
+      "id": "surp_08_defector_market_note",
+      "title": "A Salt-Stained Slip at Coral Market Quay",
+      "act_min": 2,
+      "locations": ["coral_market_quay"],
+      "active_time_slots": ["twilight_glow", "deep_night"],
+      "world_condition": "syndicate_pressure >= 45",
+      "involved_npcs": ["chemist_lyra_kestrel", "broker_cassian", "skiffwright_toma"],
+      "trigger_description": "A hooded Halite dockhand brushes past your tea table, slipping a folded alkali-paper note under your cup warning of an unscheduled midnight dredge sweep.",
+      "choices": [
+        { "id": "warn_meridian_divers", "label": "Glide immediately to Viaduct Crane Pier to warn Kora Bellamy and Joss", "world_var_effects": ["syndicate_pressure -6", "coalition_unity +4"], "social_effects": ["diver_kora trust +12"] },
+        { "id": "share_with_cassian", "label": "Cross-check the handwriting with Broker Cassian to trace the whistleblower", "world_var_effects": ["syndicate_pressure -4"], "social_effects": ["broker_cassian trust +10", "chemist_lyra_kestrel trust +8"] }
+      ]
+    },
+    {
+      "id": "surp_09_blight_spore_gust",
+      "title": "Violet Spore Front Crossing the Inner Canopy",
+      "act_min": 2,
+      "locations": ["luminous_kelp_reef", "drift_raft_commons", "blight_front_shoal"],
+      "active_time_slots": ["zenith_tide"],
+      "world_condition": "kelp_blight_active == true",
+      "involved_npcs": ["steward_kael_drift", "botanist_mira_chen"],
+      "trigger_description": "A sudden warm current lifts a shimmering purple cloud of Violet Blight spores straight toward an unprotected nursery raft!",
+      "choices": [
+        { "id": "counterphase_emergency_pulse", "label": "Fire your Counter-Phase Glass Resonator immediately to chalk the plume mid-water", "world_var_effects": ["reef_health +8"], "social_effects": ["steward_kael_drift trust +12", "botanist_mira_chen eco_stewardship +10"] },
+        { "id": "tow_nursery_clear", "label": "Hook your skiff line and tow the fragile mangrove seedlings upwind to safety", "world_var_effects": ["reef_health +5"], "social_effects": ["steward_kael_drift warmth +10"] }
+      ]
+    },
+    {
+      "id": "surp_10_moon_chime_flash_chorus",
+      "title": "Spontaneous Moon-Chime Vigil",
+      "act_min": 2,
+      "locations": ["bell_shoals_arch", "cantor_cloister_spire", "mangrove_terrace"],
+      "active_time_slots": ["deep_night"],
+      "world_condition": "coalition_unity >= 35",
+      "involved_npcs": ["cantor_naomi", "bellfounder_theo", "elder_sable"],
+      "trigger_description": "Under a rare calm mirror-sea, Tide Choir cantors and Reef Keepers spontaneously strike distant tower bells in rolling call-and-response across the entire basin.",
+      "choices": [
+        { "id": "lead_third_octave", "label": "Add your parents' Salt-Wren harmonic interval from the highest terrace", "world_var_effects": ["coalition_unity +6", "reef_health +4"], "social_effects": ["cantor_naomi harmony +12", "elder_sable warmth +8"] },
+        { "id": "listen_in_silence", "label": "Sit quietly beside Naomi and memorize a hidden acoustic bearing down toward the Abyss", "world_var_effects": ["archive_awakening_level +4"], "social_effects": ["cantor_naomi trust +10"] }
+      ]
+    },
+    {
+      "id": "surp_11_albatross_updraft_gift",
+      "title": "Crown-Albatross Escort Wing",
+      "act_min": 2,
+      "locations": ["heron_crown_roost", "thermal_loom_bridge", "cloud_catch_gardens"],
+      "active_time_slots": ["sun_rise"],
+      "world_condition": "reef_health >= 60",
+      "involved_npcs": ["glider_ace_ren", "captain_mirek"],
+      "trigger_description": "Three giant Crown-Albatrosses fall into tight V-formation off your glider wingtips, breaking the headwind and guiding you toward a sunlit high-altitude updraft.",
+      "choices": [
+        { "id": "toss_kelp_treats", "label": "Share dried kelp-seed strips and ride their slipstream straight to Cloud-Catch", "world_var_effects": ["reef_health +2"], "social_effects": ["glider_ace_ren warmth +8", "orchardist_yara harmony +8"] },
+        { "id": "map_secret_draft", "label": "Chart their effortless wind-shear bypass for Wind-Weaver couriers", "world_var_effects": ["coalition_unity +4"], "social_effects": ["captain_mirek ingenuity +10"] }
+      ]
+    },
+    {
+      "id": "surp_12_rogue_weather_kite_cloudburst",
+      "title": "Stray Weather-Kite Sun-Shower",
+      "act_min": 2,
+      "locations": ["sun_forge_decks", "aeolian_wind_organ", "stratosphere_observatory"],
+      "active_time_slots": ["zenith_tide"],
+      "world_condition": "always",
+      "involved_npcs": ["artificer_lin", "cartographer_elara"],
+      "trigger_description": "A confused pre-flood Pelagia Barometer-Kite circles Sun-Forge Decks, seeding a miniature localized rainbow raincloud right over the solar kilns!",
+      "choices": [
+        { "id": "recalibrate_kite_midair", "label": "Launch on your solar glider and pulse the kite into polite dry-weather orbit", "world_var_effects": ["salvage_power +6"], "social_effects": ["artificer_lin ingenuity +12", "master_orion_kade trust +8"] },
+        { "id": "guide_cloud_to_terraces", "label": "Herd the raincloud gently over thirsty mangrove seedlings on Mangrove Terrace", "world_var_effects": ["reef_health +6"], "social_effects": ["elder_sable eco_stewardship +10", "cartographer_elara harmony +8"] }
+      ]
+    },
+    {
+      "id": "surp_13_crab_parade_viaduct",
+      "title": "Migration of the Gilded Salvage-Crabs",
+      "act_min": 2,
+      "locations": ["viaduct_crane_pier", "shattered_hull_lagoon"],
+      "active_time_slots": ["sun_rise"],
+      "world_condition": "always",
+      "involved_npcs": ["rigger_joss", "wrecker_maris"],
+      "trigger_description": "Dozens of brass-armored salvage crabs clatter peacefully up the crane ramp during their annual shell-swap ritual—blocking winch operations while looking for shiny upgrades!",
+      "choices": [
+        { "id": "set_out_bronze_shells", "label": "Arrange spare ceramic plates and bronze offcuts so the crabs upgrade smoothly", "world_var_effects": ["salvage_power +4", "reef_health +3"], "social_effects": ["rigger_joss warmth +10", "wrecker_maris harmony +8"] },
+        { "id": "trade_prism_with_elder_crab", "label": "Offer a polished Salt-Bronze Ingot to the largest crab for a lost Pelagia shard", "world_var_effects": ["archive_awakening_level +3"], "social_effects": ["lensmaker_soren ingenuity +8"] }
+      ]
+    },
+    {
+      "id": "surp_14_ilona_surprise_audit",
+      "title": "Orthodoxy Warden's Unannounced Dock Audit",
+      "act_min": 2,
+      "locations": ["mangrove_terrace", "sun_forge_decks", "coral_market_quay"],
+      "active_time_slots": ["zenith_tide"],
+      "world_condition": "pact_publicly_known == true",
+      "involved_npcs": ["warden_ilona", "elder_sable", "artificer_lin"],
+      "trigger_description": "Triggered by the public revelation of Sable's Pact: Warden Ilona arrives unannounced with Council inspectors to verify that Artificer workshops aren't running rogue AI cores.",
+      "choices": [
+        { "id": "transparent_walkthrough", "label": "Invite Ilona to inspect the hybrid living-algae cells openly alongside Lin", "world_var_effects": ["coalition_unity +6"], "social_effects": ["warden_ilona trust +12", "artificer_lin trust +8"] },
+        { "id": "present_echo_seven_safety_log", "label": "Show Ilona how Echo-Seven's coral genomes saved Mangrove Terrace in 3378", "world_var_effects": ["coalition_unity +4", "archive_awakening_level +4"], "social_effects": ["warden_ilona harmony +10", "elder_sable trust +8"] }
+      ]
+    },
+    {
+      "id": "surp_15_brine_lock_pressure_alarm",
+      "title": "Emergency Brine-Valve Blowout in Halite Caldera",
+      "act_min": 3,
+      "locations": ["brine_foundry_locks", "salt_rim_checkpoint"],
+      "active_time_slots": ["zenith_tide", "twilight_glow"],
+      "world_condition": "syndicate_pressure >= 35",
+      "involved_npcs": ["foreman_bren_kors", "medic_hal_corbin", "warden_sela_voss"],
+      "trigger_description": "Klaxons echo off the white salt walls—an over-pressurized geothermal turbine gasket bursts, threatening to scald three junior Halite divers!",
+      "choices": [
+        { "id": "dive_with_sealant_and_buffers", "label": "Dive straight into the cloud with Bio-Sealant Foam and Alkaline Buffers to save the crew", "world_var_effects": ["syndicate_pressure -10", "coalition_unity +8"], "social_effects": ["foreman_bren_kors trust +18", "medic_hal_corbin warmth +12", "warden_sela_voss trust +12"] },
+        { "id": "vent_into_evaporation_pan", "label": "Redirect the pressure manifold safely into the empty salt evaporation locks", "world_var_effects": ["salvage_power +5", "syndicate_pressure -6"], "social_effects": ["director_varek_dorn ingenuity +12"] }
+      ]
+    },
+    {
+      "id": "surp_16_echo_three_crying_sonar",
+      "title": "The Sobbing Chord Beneath Halite Rim",
+      "act_min": 3,
+      "locations": ["brine_foundry_locks", "echo_three_scar", "meridian_junction_b"],
+      "active_time_slots": ["deep_night"],
+      "world_condition": "archive_awakening_level <= 60",
+      "involved_npcs": ["echo_three_cinder", "foreman_bren_kors"],
+      "trigger_description": "A haunting, sorrowful three-note sonar wail shudders through every submerged hull—causing hardened Syndicate dredge crews to cut their engines in uneasy silence.",
+      "choices": [
+        { "id": "answer_with_calm_interval", "label": "Tap a gentle major-third answer onto the hull so Echo-Three knows someone hears", "world_var_effects": ["archive_awakening_level +6"], "social_effects": ["echo_three_cinder trust +15", "foreman_bren_kors harmony +8"] },
+        { "id": "record_for_warden_ilona", "label": "Capture the clean sonar waveform on an opti-crystal to show Warden Ilona", "world_var_effects": ["coalition_unity +5"], "social_effects": ["warden_ilona trust +10"] }
+      ]
+    },
+    {
+      "id": "surp_17_varek_private_parley",
+      "title": "Director Dorn's Unescorted Tea Invitation",
+      "act_min": 3,
+      "locations": ["halite_citadel_terrace", "coral_market_quay"],
+      "active_time_slots": ["twilight_glow"],
+      "world_condition": "syndicate_pressure <= 65",
+      "involved_npcs": ["director_varek_dorn", "master_orion_kade"],
+      "trigger_description": "Impressed or rattled by your growing reputation across the Crown, Director Varek Dorn dismisses his guards and invites you for a quiet twilight conversation overlooking the steaming caldera.",
+      "choices": [
+        { "id": "appeal_to_shared_survival", "label": "Acknowledge the real climate threat he fears while proving collaboration beats conquest", "world_var_effects": ["syndicate_pressure -8", "coalition_unity +8"], "social_effects": ["director_varek_dorn trust +15", "director_varek_dorn harmony +10"] },
+        { "id": "ask_about_orion_kade", "label": "Bring up Master Orion Kade's unfinished caliper and the 3295 schism", "world_var_effects": ["coalition_unity +6"], "social_effects": ["director_varek_dorn warmth +12", "master_orion_kade trust +8"] }
+      ]
+    },
+    {
+      "id": "surp_18_sky_ferry_festival_drop",
+      "title": "Wind-Weaver Blossom Drop Over the Inner Canopy",
+      "act_min": 3,
+      "locations": ["mangrove_terrace", "coral_market_quay", "drift_raft_commons"],
+      "active_time_slots": ["sun_rise"],
+      "world_condition": "coalition_unity >= 55",
+      "involved_npcs": ["captain_mirek", "orchardist_yara", "caretaker_maren_junior"],
+      "trigger_description": "Celebrating growing unity across the Six Spires, Wind-Weaver Sky-Catamarans drift overhead showering floating bergamot petals, tea packets, and free repair resin onto the terraces!",
+      "choices": [
+        { "id": "join_aerial_banner_run", "label": "Launch your glider to trail saffron ribbons beside Mirek's flagship", "world_var_effects": ["coalition_unity +6"], "social_effects": ["captain_mirek warmth +12", "glider_ace_ren warmth +10"] },
+        { "id": "distribute_to_drift_rafts", "label": "Divert surplus honey and spore ampoules straight to Drift-Raft Commons", "world_var_effects": ["reef_health +6"], "social_effects": ["steward_kael_drift warmth +12"] }
+      ]
+    },
+    {
+      "id": "surp_19_calcifier_manta_scout",
+      "title": "Early Calcifier-Manta Breach at the Thermocline",
+      "act_min": 4,
+      "locations": ["sunken_atrium", "thermocline_airlock", "singing_coral_cathedral"],
+      "active_time_slots": ["twilight_glow", "deep_night"],
+      "world_condition": "sovereign_wake_resolved == false",
+      "involved_npcs": ["echo_seven", "mechanic_zed"],
+      "trigger_description": "A sleek white-and-gold Calcifier-Manta slips prematurely above the Thermocline Veil, testing local water alkalinity with shimmering mineral scan-beams!",
+      "choices": [
+        { "id": "feed_healthy_reef_sample", "label": "Transmit live healthy coral telemetry via Optical Decryptor to delay Echo-One's timer", "world_var_effects": ["archive_awakening_level +6", "reef_health +4"], "social_effects": ["echo_seven trust +10", "echo_one_aegis harmony +8"] },
+        { "id": "counterphase_herding", "label": "Gently herd the drone back below the Thermocline using your Counter-Phase Resonator", "world_var_effects": ["salvage_power +4"], "social_effects": ["mechanic_zed ingenuity +10"] }
+      ]
+    },
+    {
+      "id": "surp_20_echo_twelve_aurora_flash",
+      "title": "Emerald Starlight Aurora Over the Pelagic Crown",
+      "act_min": 4,
+      "locations": ["stratosphere_observatory", "glass_spire_rooftops", "prism_lighthouse_isle"],
+      "active_time_slots": ["deep_night"],
+      "world_condition": "archive_awakening_level >= 55",
+      "involved_npcs": ["echo_twelve_orbital", "cartographer_elara", "scribe_corin"],
+      "trigger_description": "A breathtaking silent ribbon of emerald optical light sweeps across the midnight clouds—Echo-Twelve is relaying a greeting pulse from a sister archipelago 4,000 kilometers away!",
+      "choices": [
+        { "id": "answer_with_prism_lighthouse", "label": "Coordinate Finn and Elara to flash back the Pelagic Crown's signature triad", "world_var_effects": ["coalition_unity +10", "archive_awakening_level +8"], "social_effects": ["echo_twelve_orbital trust +15", "cartographer_elara warmth +12"] },
+        { "id": "record_global_charts", "label": "Capture the incoming oceanic coordinates for Captain Mirek's open-horizon charts", "world_var_effects": ["coalition_unity +6"], "social_effects": ["captain_mirek trust +12"] }
+      ]
+    }
+  ],
+  "world_mutation_rules": [
+    {
+      "id": "wmut_reef_flourishing",
+      "condition": "reef_health >= 75",
+      "affected_locations": ["mangrove_terrace", "luminous_kelp_reef", "lantern_sanctuary_atoll"],
+      "environment_changes": "Bioluminescent kelp glows bright turquoise-emerald even at twilight; giant lantern-ray pods visibly glide beneath walkways and illuminate cloud undersides at night.",
+      "gameplay_effects": "Bonus dew/spore harvest yields (+25%); Reef Keeper & Tide Choir base warmth +10; unlocks Golden Symbiosis ending threshold."
+    },
+    {
+      "id": "wmut_reef_bleaching_crisis",
+      "condition": "reef_health <= 45",
+      "affected_locations": ["luminous_kelp_reef", "blight_front_shoal", "drift_raft_commons"],
+      "environment_changes": "Emerald fronds pale toward chalky grey-violet; lantern-fish migrate away; ambient reef music shifts to sparse melancholy cello.",
+      "gameplay_effects": "Triggers `reef_decline_ripple` (-10 salvage_power, -20 reef_keepers harmony), suspends `tr_current_drift_buoys` if <= 35, and activates emergency quest `side_11_ripple_crisis_reef_bleach`."
+    },
+    {
+      "id": "wmut_violet_blight_active",
+      "condition": "kelp_blight_active == true",
+      "affected_locations": ["luminous_kelp_reef", "blight_front_shoal", "bell_shoals_arch"],
+      "environment_changes": "Pulsing violet biofilm tendrils drift across sunlit kelp; Elder Sable & Mira Chen shift schedules into emergency containment zones.",
+      "gameplay_effects": "Disrupts `tr_choir_bell_ferry`; spawns `enm_violet_blight_bloom` in inner reefs until Counter-Phase cleansed."
+    },
+    {
+      "id": "wmut_archive_whale_present",
+      "condition": "archive_whale_surfaced == true",
+      "affected_locations": ["cetacea_surfacing_berth", "glass_spire_rooftops", "coral_market_quay"],
+      "environment_changes": "The colossal coral-plated silhouette of Cetacea-IX floats visibly off the eastern spires; harbor NPCs swap thrilled rumor ripples about the awakened leviathan.",
+      "gameplay_effects": "Unlocks Cetacea-IX library stacks, Salt-Wren hidden cabin, Listener Sara's duet quest, and spontaneous Whale Greeting surprise events."
+    },
+    {
+      "id": "wmut_pact_publicly_exposed",
+      "condition": "pact_publicly_known == true",
+      "affected_locations": ["mangrove_terrace", "sunken_atrium", "sun_forge_decks"],
+      "environment_changes": "Public debate erupts across Mangrove Terrace tea stalls; Warden Ilona institutes dock audits while Sun-Salvage Artificers rally enthusiastically to support hybrid biotech.",
+      "gameplay_effects": "Unlocks `npc_status_council_schism_trial` and surprise event `surp_14_ilona_surprise_audit`; temporarily alters Ilona's schedule and boosts Artificer trust."
+    },
+    {
+      "id": "wmut_solar_grid_brownout",
+      "condition": "salvage_power <= 25",
+      "affected_locations": ["sun_forge_decks", "mangrove_terrace", "glass_spire_rooftops"],
+      "environment_changes": "Parabolic mirrors dim; evening canopy lanterns flicker amber; Lin Maris relocates to Sun-Forge Decks to manually rebalance capacitors.",
+      "gameplay_effects": "Suspends `tr_canopy_gondola_line` until grid wattage is restored above 30."
+    },
+    {
+      "id": "wmut_syndicate_lockdown",
+      "condition": "syndicate_pressure >= 75",
+      "affected_locations": ["viaduct_crane_pier", "salt_rim_checkpoint", "meridian_junction_b"],
+      "environment_changes": "Extra Halite Salt-Lance foils patrol outer approaches; harsh acoustic siren-buoys hum louder; Broker Cassian retreats to Pier-Four Undercove at night.",
+      "gameplay_effects": "Suspends `tr_transit_spine_lift` (>=80) and `tr_caldera_supply_shuttle` (>=85); forces stealth passage via Pip's Cold Eddy Tunnel or glider vaults."
+    },
+    {
+      "id": "wmut_syndicate_reformed",
+      "condition": "syndicate_pressure <= 30",
+      "affected_locations": ["halite_citadel_terrace", "brine_foundry_locks", "salt_rim_checkpoint"],
+      "environment_changes": "Amber sodium-arc beacons soften to warm solar gold; white Salt-Lotus blossoms sprout in Caldera evaporation pans; patrol foils offer friendly escorts.",
+      "gameplay_effects": "Raises global `reef_health` +10, opens Halite titanium trade discounts, and removes hostile dredge encounters from Meridian Junction B."
+    },
+    {
+      "id": "wmut_six_spire_coalition",
+      "condition": "coalition_unity >= 70",
+      "affected_locations": ["mangrove_terrace", "coral_market_quay", "heron_crown_roost", "cantor_cloister_spire"],
+      "environment_changes": "All six factions fly woven joint-pennants on every dock; inter-faction tea suppers and Blossom Drops occur across the basin.",
+      "gameplay_effects": "Zero transit fares on all public lines; unlocks full multi-faction harmonic chorus during Act V Echo-One symphony."
+    },
+    {
+      "id": "wmut_pelagia_awakened",
+      "condition": "archive_awakening_level >= 50",
+      "affected_locations": ["sunken_atrium", "thermocline_airlock", "pelagia_spine_corridor"],
+      "environment_changes": "Submerged fiber-optic conduits pulse serene golden-emerald light across sunken ruins; Pelagia Maintenance Sentinels switch from alert-amber to welcoming blue escort mode.",
+      "gameplay_effects": "Activates `tr_thermocline_tube` rapid abyssal lift and unlocks Echo-Three, Echo-Four, Echo-Five, and Echo-Twelve testimonies before Echo-One."
+    }
+  ],
+  "npc_posture_tiers": [
+    {
+      "id": "posture_estranged",
+      "stat_range": "<= -15",
+      "dialogue_behavior": "Curt, guarded, or visibly hurt; references the specific past player action or rumor ripple that broke trust.",
+      "world_interaction": "Locks personal workshop/vault perks and exclusive status quests; NEVER breaks main quest progression (automatically activates Continuity Contract fallback NPC or discovery path).",
+      "recovery_path": "Complete a faction restoration task, present a cherished social gift (e.g., Jasmine Kelp Tea, Cloud Citrus Preserve), or resolve a crisis affecting their community."
+    },
+    {
+      "id": "posture_wary",
+      "stat_range": "-14..-1",
+      "dialogue_behavior": "Polite distance; deflects sensitive topics and sticks to official faction orthodoxy.",
+      "world_interaction": "Standard market rates (+15% caution deposit on rare gear); watches player actions closely.",
+      "recovery_path": "Demonstrate consistent non-violent stewardship or fulfill one local errand."
+    },
+    {
+      "id": "posture_cordial",
+      "stat_range": "0..34",
+      "dialogue_behavior": "Warm archipelago hospitality; shares public lore, local gossip ripples, and regional advice.",
+      "world_interaction": "Standard access to workshops, skiff docks, and faction introductory quests.",
+      "recovery_path": "Baseline healthy relationship."
+    },
+    {
+      "id": "posture_trusted_ally",
+      "stat_range": "35..64",
+      "dialogue_behavior": "Open, candid, shares personal worries and subtle hints about hidden truths or lore-driven puzzles.",
+      "world_interaction": "Unlocks NPC Status-Driven Quests, -20% crafting/trade costs, faction passes, and proactive crisis alerts.",
+      "recovery_path": "Maintained by respecting their core social axes."
+    },
+    {
+      "id": "posture_confidant",
+      "stat_range": ">= 65",
+      "dialogue_behavior": "Deep personal trust; reveals hidden secrets voluntarily, confides plot-twist backstories, and stands beside you in Act IV & V councils.",
+      "world_interaction": "Unlocks signature blueprints/relics, free vehicle refits, companion dive/glide escorts, and unique Act V finale dialogue.",
+      "recovery_path": "Peak relationship tier."
+    }
+  ],
+  "continuity_contracts": [
+    {
+      "id": "cont_01_atrium_entry",
+      "milestone_quest_id": "mq_04_atrium_beneath_roots",
+      "primary_npc_id": "elder_sable",
+      "fallback_npc_ids": ["artificer_lin", "herbalist_linnea"],
+      "alternate_lore_or_discovery_route": "silent_kelp_blight_trigger or disc_01_root_undercroft_shrine",
+      "guarantee": "Even if Elder Sable is completely alienated, players can reach Sunken Atrium via Lin's conduit trace, Herbalist Linnea's Root Undercroft backdoor, or the Luminous Kelp Reef hatch."
+    },
+    {
+      "id": "cont_02_glider_and_optics",
+      "milestone_quest_id": "mq_05_gales_of_heron_crown",
+      "primary_npc_id": "artificer_lin",
+      "fallback_npc_ids": ["tinker_nessa", "glider_ace_ren"],
+      "alternate_lore_or_discovery_route": "side_12_gondola_cable_tuning",
+      "guarantee": "Even if Lin Maris is alienated over the Tidal Capacitor choice, Tinker Nessa provides Tier-2 glider upgrades and Bina's Canopy Gondola lifts players directly to Heron's Crown."
+    },
+    {
+      "id": "cont_03_blight_resonator",
+      "milestone_quest_id": "mq_06_chimes_of_echo_sound",
+      "primary_npc_id": "cantor_naomi",
+      "fallback_npc_ids": ["bellfounder_theo", "listener_sara"],
+      "alternate_lore_or_discovery_route": "disc_14_choir_drowned_bell",
+      "guarantee": "If Cantor Naomi refuses audience due to low Harmony, Bellfounder Theo crafts the Counter-Phase Glass Resonator independently at Sun-Forge Decks."
+    },
+    {
+      "id": "cont_04_transit_spine_dive",
+      "milestone_quest_id": "mq_07_descent_into_transit_spine",
+      "primary_npc_id": "diver_kora",
+      "fallback_npc_ids": ["rigger_joss", "master_orion_kade"],
+      "alternate_lore_or_discovery_route": "silent_siphon_valve_sequence",
+      "guarantee": "If Diver Kora is estranged, Rigger Joss operates the Viaduct Diving-Bell Lift and hands over Meridian Junction dive maps."
+    },
+    {
+      "id": "cont_05_halite_caldera_access",
+      "milestone_quest_id": "mq_09_gates_of_salt_rim",
+      "primary_npc_id": "warden_sela_voss",
+      "fallback_npc_ids": ["broker_cassian", "smuggler_pip"],
+      "alternate_lore_or_discovery_route": "silent_cold_eddy_passage",
+      "guarantee": "Players can enter Halite Caldera peacefully via Sela's Transit Writ, socially via Cassian's harbor wager, covertly via Pip's Cold Eddy Tunnel, or by stealth-retuning checkpoint buoys."
+    },
+    {
+      "id": "cont_06_caldera_whistleblower",
+      "milestone_quest_id": "mq_10_foundry_of_brine",
+      "primary_npc_id": "chemist_lyra_kestrel",
+      "fallback_npc_ids": ["medic_hal_corbin", "foreman_bren_kors"],
+      "alternate_lore_or_discovery_route": "disc_12_caldera_brine_clinic_note",
+      "guarantee": "If Dr. Lyra Kestrel is distrustful, Medic Hal Corbin and Foreman Bren Kors provide Brine Lock access and Echo-Three crater coordinates."
+    },
+    {
+      "id": "cont_07_bathysphere_refit",
+      "milestone_quest_id": "mq_11_scar_of_echo_three",
+      "primary_npc_id": "master_orion_kade",
+      "fallback_npc_ids": ["mechanic_zed", "tinker_nessa"],
+      "alternate_lore_or_discovery_route": "fac_sg_03_aegis_refit",
+      "guarantee": "Even if Master Orion Kade bars the player from Sun-Forge master kilns, Mechanic Zed refits the Aegis-Class Abyssal Bathysphere directly at Thermocline Airlock."
+    },
+    {
+      "id": "cont_08_observatory_downlink",
+      "milestone_quest_id": "mq_14_eyes_above_salt_haze",
+      "primary_npc_id": "cartographer_elara",
+      "fallback_npc_ids": ["lensmaker_soren", "glider_ace_ren"],
+      "alternate_lore_or_discovery_route": "silent_orbital_zenith_ping",
+      "guarantee": "If Cartographer Elara locks her observatory logs, Lensmaker Soren decodes the satellite burst and players can align the dish directly via the Ephemeris."
+    },
+    {
+      "id": "cont_09_six_spire_summit",
+      "milestone_quest_id": "mq_16_council_of_six_spires",
+      "primary_npc_id": "elder_sable",
+      "fallback_npc_ids": ["scribe_corin", "warden_ilona", "captain_mirek"],
+      "alternate_lore_or_discovery_route": "npc_status_council_schism_trial",
+      "guarantee": "Whether Sable kept her secret, confessed voluntarily, or faced a public Council Hearing, Scribe Corin and Captain Mirek can convene the Act IV Six-Spire Summit cleanly."
+    },
+    {
+      "id": "cont_10_abyssal_descent",
+      "milestone_quest_id": "mq_20_trial_of_aegis_prime",
+      "primary_npc_id": "echo_seven",
+      "fallback_npc_ids": ["echo_five_archivist", "cetacea_nine_mind", "echo_three_cinder"],
+      "alternate_lore_or_discovery_route": "silent_cathedral_ghost_symphony",
+      "guarantee": "Even if Echo-Seven is alienated by low Eco-Stewardship, Echo-Five and Cetacea-IX relay the Pelagia Spine airlock codes so every player reaches one of the 6 canonical endings."
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "schema_version": "2.0.0",
+  "world_id": "canopy_of_salt_and_glass",
+  "engine": {
+    "name": "Chronicle Engine",
+    "version": "v0.1.0",
+    "architecture": "Zero-Dep Rust 5-Layer World-Graph Core + Godot 4.7.2-stable GL Compatibility (Android-first)",
+    "android_package": "com.chronicleengine.saltglass"
+  },
+  "social_axes": [
+    {
+      "id": "harmony",
+      "label": "Ecological Harmony",
+      "min": -100,
+      "max": 100,
+      "default": 15,
+      "narrative_role": "Measures acoustic balance, non-violent conflict resolution, and respect for living cycles. Primary sensitivity of Reef Keepers and Tide Choir."
+    },
+    {
+      "id": "trust",
+      "label": "Trust",
+      "min": -100,
+      "max": 100,
+      "default": 10,
+      "narrative_role": "Measures kept promises, discretion with sensitive secrets (such as Sable's Pact), and cross-faction reliability."
+    },
+    {
+      "id": "ingenuity",
+      "label": "Ingenuity",
+      "min": -100,
+      "max": 100,
+      "default": 10,
+      "narrative_role": "Measures creative bio-silicon engineering, acoustic puzzle mastery, and salvage problem-solving. Primary sensitivity of Sun-Salvage Artificers, Deep Archive, and Halite Syndicate."
+    },
+    {
+      "id": "eco_stewardship",
+      "label": "Eco-Stewardship",
+      "min": -100,
+      "max": 100,
+      "default": 20,
+      "narrative_role": "Measures active reef restoration, alkaline buffering, ethical harvesting, and biosphere care."
+    },
+    {
+      "id": "warmth",
+      "label": "Warmth",
+      "min": -100,
+      "max": 100,
+      "default": 15,
+      "narrative_role": "Measures personal empathy, hospitality, memory-keeping, and healing estranged relationships. Primary sensitivity of Wind-Weavers and Tide Choir."
+    }
+  ],
+  "world_vars": [
+    { "id": "reef_health", "label": "Archipelago Reef Vitality", "type": "int", "initial": 65, "min": 0, "max": 100, "description": "Master ecological vitality index; drives lantern-ray visibility, ripple crises (<45), and Echo-One's Sovereign Wake evaluation." },
+    { "id": "archive_whale_surfaced", "label": "Autonomous Archive Whale Surfaced", "type": "bool", "initial": false, "description": "True once Cetacea-IX is awakened via the Glass Spire twilight chimes." },
+    { "id": "kelp_blight_active", "label": "Bioluminescent Kelp Blight", "type": "bool", "initial": false, "description": "True while Violet Blight spores actively bloom in the inner or western reefs." },
+    { "id": "salvage_power", "label": "Spire Solar Grid Output", "type": "int", "initial": 50, "min": 0, "max": 100, "description": "Clean solar wattage available across Mangrove Terrace, Sun-Forge Decks, and Sunken Atrium." },
+    { "id": "pact_publicly_known", "label": "Living Silicon Pact Publicly Revealed", "type": "bool", "initial": false, "description": "Tracks whether Elder Sable's 20-year collaboration with Echo-Seven was disclosed openly to the Reef Council." },
+    { "id": "coalition_unity", "label": "Six-Spire Coalition Unity", "type": "int", "initial": 25, "min": 0, "max": 100, "description": "Measures diplomatic cohesion across Reef Keepers, Artificers, Wind-Weavers, Tide Choir, and reformed Caldera factions." },
+    { "id": "syndicate_pressure", "label": "Halite Syndicate Dredging Pressure", "type": "int", "initial": 60, "min": 0, "max": 100, "description": "Tracks aggressive Halite Syndicate deep extraction; lowering it slows Sovereign Wake and unlocks peaceful Halite reform." },
+    { "id": "archive_awakening_level", "label": "Pelagia Network Consensus Level", "type": "int", "initial": 15, "min": 0, "max": 100, "description": "Measures how many Archive AIs (Echo-Seven, Echo-Five, Echo-Three, Echo-Four, Echo-Twelve, Cetacea-VIII/IX) testify in humanity's favor." },
+    { "id": "sovereign_wake_resolved", "label": "Sovereign Wake Protocol Resolved", "type": "bool", "initial": false, "description": "True once the Act V climax in the Abyssal Seed Vault concludes." }
+  ],
+  "action_verbs": [
+    "ENTER_LOCATION",
+    "TUNE_CHIME",
+    "HARVEST_KELP",
+    "PLANT_CORAL",
+    "DIVE_SALVAGE",
+    "DEPLOY_BUOY",
+    "SEAL_VENT",
+    "BUFFER_BRINE",
+    "GLIDE_THERMAL",
+    "DECRYPT_PRISM",
+    "RECALIBRATE_DRONE",
+    "ALIGN_MIRROR",
+    "PULSE_STROBE",
+    "INJECT_SPORE",
+    "PLAY_GLASS_HARP"
+  ],
+  "quest_trigger_paradigms": [
+    {
+      "id": "paradigm_lore_driven",
+      "category": "lore_driven_quest",
+      "description": "Zero dialogue prompts or waypoints: players read diegetic rhymes, almanacs, etchings, or herbariums and perform the exact in-world verb/item/time_slot sequence to awaken hidden events (with distinct Intentional vs. Accidental narration)."
+    },
+    {
+      "id": "paradigm_npc_status_driven",
+      "category": "npc_status_quest",
+      "description": "Triggered dynamically by combinations of NPC social-axis thresholds, past player decisions, and active world_vars. Protected by Continuity Contracts so alienating any NPC activates a fallback NPC or discovery path without breaking the main storyline."
+    },
+    {
+      "id": "paradigm_discovery_driven",
+      "category": "discovery_quest",
+      "description": "Zero upfront quest giver: activates organically only when the player physically enters a hidden coordinate, inspects an unmarked anomaly, or observes a time-locked wildlife phenomenon."
+    },
+    {
+      "id": "paradigm_surprise_events",
+      "category": "surprise_events",
+      "description": "Dynamic mid-voyage, transit, weather, and harbor encounters reacting to reef_health, syndicate_pressure, coalition_unity, and time_slot with multi-choice social and ecological consequences."
+    },
+    {
+      "id": "paradigm_plot_twists",
+      "category": "plot_twists",
+      "description": "12 dormant narrative reversals wired to hidden social edges (`hidden: true`) and distortion lore edges (`believes_distortion_of`), firing automatically when truth converges."
+    }
+  ],
+  "modules": [
+    {
+      "id": "Mod_Skiff_And_Glider",
+      "name": "Solar-Wing Gliding, Skiffs, Transit & Acoustic Chimes",
+      "verbs": ["TUNE_CHIME", "GLIDE_THERMAL", "ALIGN_MIRROR", "PLAY_GLASS_HARP"],
+      "gameplay_loop": "Catch sunlit thermal chimneys between vertical skyscraper crowns, sail coral-crete outriggers across turquoise swells, ride 7 public transit lines, and strike salt-bronze wind-chimes or glass-harps during twilight acoustic windows.",
+      "vehicle_classes": ["solar_glider", "surface_skiff", "bio_dirigible", "public_transit"]
+    },
+    {
+      "id": "Mod_Diving_Salvage",
+      "name": "Deep Diving, Bathyspheres & Pre-Flood Salvage",
+      "verbs": ["DIVE_SALVAGE", "DEPLOY_BUOY", "DECRYPT_PRISM", "RECALIBRATE_DRONE", "PULSE_STROBE"],
+      "gameplay_loop": "Free-dive kelp canyons or pilot panoramic dive pods, stealth current-gliders, and the Aegis Bathysphere down to 920m, pacifying Pelagia Sentinels with inductive Maintenance Keys, flashing strobe rhythms, and decrypting 5D opti-crystals.",
+      "vehicle_classes": ["submersible", "autonomous_leviathan", "heavy_industrial", "public_transit"]
+    },
+    {
+      "id": "Mod_Bio_Crafting",
+      "name": "Living Bio-Silicon Crafting & Vessel Refits",
+      "verbs": ["SEAL_VENT"],
+      "gameplay_loop": "Combine ethically harvested kelp-silk, mangrove resin, sea-glass, coral-crete, and salvaged pre-flood photovoltaics to upgrade gliders, brew social tea gifts, craft alkaline buffers, and cast piezoelectric acoustic resonators.",
+      "vehicle_classes": ["living_vessel"]
+    },
+    {
+      "id": "Mod_Ecology_Web",
+      "name": "Archipelago Reef Ecology Web & Harmonic Cleansing",
+      "verbs": ["HARVEST_KELP", "PLANT_CORAL", "BUFFER_BRINE", "INJECT_SPORE"],
+      "gameplay_loop": "Maintain living equilibrium across reefs: harvest kelp responsibly outside zenith tide, graft resilient coral polyps, inject nutrient mycelium pulses, dissolve Violet Blight with counter-phase harmonics, and guide lantern-ray migrations.",
+      "vehicle_classes": ["living_vessel"]
+    }
+  ],
+  "dual_rhythm_loops": {
+    "five_minute_daily_checkin": [
+      "Advance 1-2 time slots (sun_rise -> twilight_glow) to meet scheduled NPCs at Mangrove Terrace or Coral Market Quay.",
+      "Check new Rumor Ripples propagated across the 2-hop social graph (max_rumor_hops=2, decay=0.65) and gift tea/preserves to shift NPC postures.",
+      "Tend 1 coral nursery graft, respond to a quick harbor Surprise Event, or ride a public transit line.",
+      "Complete 1 dialogue conversation or quick gliding/chime errand with instant quick-save anywhere."
+    ],
+    "thirty_minute_deep_dive": [
+      "Undertake a multi-zone Act story quest, Faction arc, or NPC Status-Driven quest across Sky-Weave Atoll, Outer Glass Atoll, Transit Spine, or Halite Caldera.",
+      "Investigate multi-clue Lore-Driven puzzles by cross-referencing chronicle excerpts, time slots, and acoustic notes, or explore off-route hidden Discovery zones.",
+      "Execute a multi-phase non-lethal boss encounter (Echo-Three, Echo-Four, Cetacea-VIII, Violet Nexus, Glass-Nautilus, Halite Sovereign, or Echo-One)."
+    ]
+  },
+  "ripple_rules": [
+    {
+      "id": "reef_decline_ripple",
+      "description": "Reef vitality drops below 45 -> lantern-fish migrate away 1 day later, alarming Reef Keepers and lowering solar bio-grid output.",
+      "trigger_var": "reef_health",
+      "threshold": "<= 45",
+      "delay_days": 1,
+      "consequences": ["salvage_power -10", "reef_keepers harmony -20", "unlocks side_11_ripple_crisis_reef_bleach"]
+    },
+    {
+      "id": "blight_spread_ripple",
+      "description": "If kelp_blight_active remains true for 3 days without Counter-Phase cleansing -> blight spreads from inner reef toward Drift-Raft Commons and suspends Choir Bell Ferry.",
+      "trigger_var": "kelp_blight_active",
+      "threshold": "== true (3 days)",
+      "delay_days": 3,
+      "consequences": ["reef_health -10", "tr_choir_bell_ferry disrupted", "drift_raft_commons urgent dialogue unlocked"]
+    },
+    {
+      "id": "pact_disclosure_ripple",
+      "description": "Revealing Elder Sable's Living Silicon Pact publicly ripples across the Council in 1 day—triggering Warden Ilona's surprise audit and the Reef Council Hearing while boosting Artificer trust.",
+      "trigger_var": "pact_publicly_known",
+      "threshold": "== true",
+      "delay_days": 1,
+      "consequences": ["warden_ilona trust -15 (temporary until Act III)", "salvage_guild trust +20", "unlocks npc_status_council_schism_trial", "unlocks surp_14_ilona_surprise_audit"]
+    },
+    {
+      "id": "syndicate_retreat_ripple",
+      "description": "Lowering syndicate_pressure below 30 calms Meridian Junction B patrols, reopens Viaduct Dive Lift, and boosts reef_health across adjacent zones.",
+      "trigger_var": "syndicate_pressure",
+      "threshold": "<= 30",
+      "delay_days": 2,
+      "consequences": ["reef_health +10", "coalition_unity +15", "tr_transit_spine_lift restored"]
+    },
+    {
+      "id": "solar_brownout_ripple",
+      "description": "If salvage_power drops to 25 or below -> Canopy Mycelium Gondola suspends service until Fresnel mirrors are rebalanced.",
+      "trigger_var": "salvage_power",
+      "threshold": "<= 25",
+      "delay_days": 1,
+      "consequences": ["tr_canopy_gondola_line disrupted", "artificer_lin relocates to sun_forge_decks"]
+    }
+  ],
+  "ethical_monetization_boundaries": {
+    "no_pay_to_win": true,
+    "no_energy_walls": true,
+    "no_forced_interstitials": true,
+    "optional_rewarded_ads_daily_cap": 2,
+    "remove_ads_forever_iap_usd": "$1.99-$2.99",
+    "expansion_model": "Future full Region Expansion Chapters (e.g., Sister Archipelago Expeditions unlocked by Echo-Twelve & Cetacea-VII) without locking any of the 85+ hour base story."
+  }
+}

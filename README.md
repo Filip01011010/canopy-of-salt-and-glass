@@ -17,4 +17,4 @@ godot --headless --path . --export-debug "Android" build/canopy-of-salt-and-glas
 ./scripts/update_chronicle_engine.sh v0.2.0
 ```
 
-See [`GAME_DESIGN.md`](GAME_DESIGN.md) for the full design spec and [`HANDOFF.md`](HANDOFF.md) for active milestones.
+See [`GAME_DESIGN.md`](GAME_DESIGN.md) for the full design spec, [`HANDOFF.md`](HANDOFF.md) for active milestones, and [`lore/LORE_BIBLE.md`](lore/LORE_BIBLE.md) (backed by [`lore/db/`](lore/db/) and `python3 lore/verify_lore.py`) for the canonical 87+ hour Reactive Lore & Consistency Database.

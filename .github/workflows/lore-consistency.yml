@@ -1,0 +1,28 @@
+name: Lore Consistency & Cartridge Sync
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-lore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run 50-suite Canonical Lore Consistency Verifier
+        run: python3 lore/verify_lore.py --summary
+
+      - name: Verify compiled world/world.json and LORE_BIBLE.md have zero drift
+        run: |
+          python3 lore/compile_world.py
+          python3 lore/generate_bible.py
+          git diff --exit-code world/world.json lore/LORE_BIBLE.md
