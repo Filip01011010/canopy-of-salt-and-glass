@@ -1,4 +1,4 @@
-name: Lore Consistency & Cartridge Sync
+name: Lore Consistency & Godot GDExtension Tests
 
 on:
   push:
@@ -26,3 +26,21 @@ jobs:
           python3 lore/compile_world.py
           python3 lore/generate_bible.py
           git diff --exit-code world/world.json lore/LORE_BIBLE.md
+
+  godot-gdextension-tests:
+    runs-on: ubuntu-latest
+    needs: verify-lore
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download Godot 4.7.2-stable Linux x86_64
+        run: |
+          curl -fsSL -o /tmp/godot.zip "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          chmod +x /tmp/godot/Godot_v4.7.2-stable_linux.x86_64
+
+      - name: Import Godot project classes & run live Rust GDExtension tests
+        run: |
+          /tmp/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --import --quit || true
+          /tmp/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --path . -s res://tests/run_game_tests.gd
