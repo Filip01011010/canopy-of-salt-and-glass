@@ -249,10 +249,64 @@ func _run() -> void:
 		if synth != null and synth.active_soundscape != "abyssal_hydrophone":
 			failures.append("Expected abyssal_hydrophone ambient soundscape at abyssal_seed_vault, got %s" % synth.active_soundscape)
 
+		# 15. Verify SaveSlotManager (3-Slot Save/Load + Metadata) & TitleAndSettingsOverlay
+		var save_mgr := inst.get_node_or_null("SaveSlotManager")
+		var title_ov := inst.get_node_or_null("HUD/TitleAndSettingsOverlay")
+		if save_mgr == null or title_ov == null:
+			failures.append("SaveSlotManager or TitleAndSettingsOverlay missing from GameMain")
+		else:
+			var ok_save: bool = save_mgr.save_to_slot(1, "Abyssal Seed Vault", inst.live_world_vars, inst.live_discovered_lore.size())
+			var meta1: Dictionary = save_mgr.get_slot_summary(1)
+			if not ok_save or str(meta1.get("location_name", "")) != "Abyssal Seed Vault":
+				failures.append("SaveSlotManager slot 1 save/meta check failed: %s" % str(meta1))
+			var load_res: Dictionary = save_mgr.load_from_slot(1)
+			if not bool(load_res.get("ok", false)):
+				failures.append("SaveSlotManager slot 1 load failed: %s" % str(load_res))
+
+		# 16. Verify Interactive 2D ArchipelagoMapView (all 38 zones plotted) & ChronicleJournalDrawer (Lore Board + 42-NPC Roster)
+		inst.call(&"_on_hud_map_requested")
+		if hud_ctrl.last_map_view == null or hud_ctrl.last_map_view.get_plotted_zone_count() < 38:
+			failures.append("Expected ArchipelagoMapView to plot all 38 zones")
+		inst.call(&"_on_hud_journal_requested", "lore")
+		inst.call(&"_on_hud_journal_requested", "roster")
+		hud_ctrl.close_drawer()
+
+		# 17. Verify Playable Vehicle Modes (Reef Skiff + Aegis Dive-Pod) & WorldVFXManager (Lantern-Ray Flock & Blight Spore Cloud)
+		inst.call(&"_travel_to_location", "mangrove_terrace", {})
+		player.toggle_reef_skiff()
+		if player.vehicle_mode != "reef_skiff":
+			failures.append("Expected toggle_reef_skiff() to enter reef_skiff mode, got %s" % player.vehicle_mode)
+		player.set_submerged_zone(true)
+		if player.vehicle_mode != "dive_pod":
+			failures.append("Expected submerged zone to engage Aegis dive_pod mode, got %s" % player.vehicle_mode)
+		player.set_submerged_zone(false)
+
+		var vfx := inst.get_node_or_null("WorldVFXManager")
+		if vfx == null:
+			failures.append("WorldVFXManager missing from GameMain")
+		else:
+			vfx.sync_ecology_vfx(70, false)
+			if not vfx.is_lantern_flock_visible() or vfx.is_blight_cloud_visible():
+				failures.append("Expected Lantern-Ray flock visible at reef_health=70")
+			vfx.sync_ecology_vfx(35, true)
+			if vfx.is_lantern_flock_visible() or not vfx.is_blight_cloud_visible():
+				failures.append("Expected Violet Blight spore cloud visible and Lantern-Rays dispersed under blight")
+
+		# 18. Verify Authored glTF 2.0 (.glb) 3D Assets Loaded + Adaptive Ecological Music Stems
+		if canopy_world != null and canopy_world.loaded_glb_count < 5:
+			failures.append("Expected 5+ authored .glb 3D assets loaded in InnerCanopyWorld, got %d" % canopy_world.loaded_glb_count)
+		if synth != null:
+			synth.set_ecological_music_mood(75, false)
+			if synth.active_music_mood != "lydian_bright":
+				failures.append("Expected lydian_bright music mood at high reef vitality")
+			synth.set_ecological_music_mood(35, true)
+			if synth.active_music_mood != "blight_tension":
+				failures.append("Expected blight_tension music mood under kelp blight")
+
 		inst.queue_free()
 
 	if failures.is_empty():
-		print("[Canopy of Salt & Glass | Godot 4.7.2 + LIVE RUST] ALL MULTI-ACT, 42-NPC & 3D POLISH TESTS PASSED!")
+		print("[Canopy of Salt & Glass | Godot 4.7.2 + LIVE RUST] ALL 18 RELEASE-GRADE TESTS PASSED!")
 		quit(0)
 	else:
 		for f in failures:

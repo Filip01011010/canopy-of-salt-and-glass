@@ -29,8 +29,12 @@ var _generator: AudioStreamGenerator
 var _active_voices: Array[Dictionary] = []
 var last_played_frequency: float = 0.0
 
-# Procedural Ambient Region Soundscape State
+# Procedural Ambient Region Soundscape & Adaptive Music Stems State
 var active_soundscape: String = "coastal_canopy"
+var active_music_mood: String = "lydian_bright"
+var chime_volume_linear: float = 0.85
+var ambient_volume_linear: float = 0.70
+
 var _ambient_root_hz: float = 130.81  # C3 coastal warmth
 var _ambient_fifth_hz: float = 196.00 # G3
 var _ambient_phase_a: float = 0.0
@@ -38,6 +42,12 @@ var _ambient_phase_b: float = 0.0
 var _ambient_lfo_phase: float = 0.0
 var _ambient_gain: float = 0.045
 var _noise_seed: int = 1337
+
+# Adaptive Pentatonic Marimba/Harp Stem
+var _arp_notes: Array[float] = [261.63, 293.66, 369.99, 392.00, 493.88]  # Radiant Lydian
+var _arp_timer: float = 0.0
+var _arp_index: int = 0
+var _arp_interval: float = 1.35
 
 
 func _ready() -> void:
@@ -51,6 +61,26 @@ func _ready() -> void:
 	add_child(_player)
 	if DisplayServer.get_name() != "headless":
 		_player.play()
+
+
+func set_volumes(chime_linear: float, ambient_linear: float) -> void:
+	chime_volume_linear = clampf(chime_linear, 0.0, 1.5)
+	ambient_volume_linear = clampf(ambient_linear, 0.0, 1.5)
+
+
+func set_ecological_music_mood(reef_health: int, kelp_blight_active: bool) -> void:
+	if kelp_blight_active:
+		active_music_mood = "blight_tension"
+		_arp_notes = [130.81, 138.59, 185.00, 196.00]
+		_arp_interval = 1.65
+	elif reef_health >= 65:
+		active_music_mood = "lydian_bright"
+		_arp_notes = [261.63, 293.66, 369.99, 392.00, 493.88, 523.25]
+		_arp_interval = 1.25
+	else:
+		active_music_mood = "dorian_sea"
+		_arp_notes = [220.00, 261.63, 293.66, 329.63, 392.00]
+		_arp_interval = 1.45
 
 
 func set_region_soundscape(region_id: String, elevation_m: int, time_slot: String) -> void:
@@ -85,7 +115,7 @@ func play_chime_note(note_or_target: String, duration_sec: float = 1.6) -> float
 		"overtone_phase": 0.0,
 		"age": 0.0,
 		"duration": duration_sec,
-		"gain": 0.32,
+		"gain": 0.32 * chime_volume_linear,
 		"kind": "chime",
 	})
 	return freq
@@ -100,7 +130,7 @@ func play_social_chime(positive: bool) -> void:
 			"overtone_phase": 0.0,
 			"age": 0.0,
 			"duration": 0.9,
-			"gain": 0.14,
+			"gain": 0.14 * chime_volume_linear,
 			"kind": "chime",
 		})
 	last_played_frequency = chord[0]
@@ -113,13 +143,12 @@ func play_wing_whoosh() -> void:
 		"overtone_phase": 0.0,
 		"age": 0.0,
 		"duration": 0.45,
-		"gain": 0.12,
+		"gain": 0.12 * chime_volume_linear,
 		"kind": "whoosh",
 	})
 
 
 func play_whale_song() -> void:
-	# Deep resonant C2 + G2 + E3 Archive Whale harmonic breach chord
 	for f in [65.41, 98.00, 164.81]:
 		_active_voices.append({
 			"freq": f,
@@ -127,7 +156,7 @@ func play_whale_song() -> void:
 			"overtone_phase": 0.0,
 			"age": 0.0,
 			"duration": 3.4,
-			"gain": 0.22,
+			"gain": 0.22 * chime_volume_linear,
 			"kind": "whale",
 		})
 	last_played_frequency = 65.41
@@ -141,16 +170,34 @@ func play_lore_awakened() -> void:
 			"overtone_phase": 0.0,
 			"age": 0.0,
 			"duration": 1.4,
-			"gain": 0.16,
+			"gain": 0.16 * chime_volume_linear,
 			"kind": "chime",
 		})
 	last_played_frequency = 783.99
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if _player == null or not _player.playing:
 		_active_voices.clear()
 		return
+
+	# Layered Adaptive Pentatonic Marimba/Harp Stem scheduler
+	if ambient_volume_linear > 0.01 and not _arp_notes.is_empty():
+		_arp_timer += delta
+		if _arp_timer >= _arp_interval:
+			_arp_timer = 0.0
+			var note_f := _arp_notes[_arp_index % _arp_notes.size()]
+			_arp_index = (_arp_index + 1) % _arp_notes.size()
+			_active_voices.append({
+				"freq": note_f,
+				"phase": 0.0,
+				"overtone_phase": 0.0,
+				"age": 0.0,
+				"duration": 1.1,
+				"gain": 0.042 * ambient_volume_linear,
+				"kind": "marimba",
+			})
+
 	var pb := _player.get_stream_playback() as AudioStreamGeneratorPlayback
 	if pb == null:
 		return
@@ -161,9 +208,8 @@ func _process(_delta: float) -> void:
 
 	var inv_sr := 1.0 / SAMPLE_RATE
 	for _i in range(frames):
-		# Gentle breathing procedural ambient soundscape bed
 		var lfo := 0.55 + 0.45 * sin(_ambient_lfo_phase * TAU)
-		var pad := (sin(_ambient_phase_a * TAU) * 0.65 + sin(_ambient_phase_b * TAU) * 0.35) * lfo * _ambient_gain
+		var pad := (sin(_ambient_phase_a * TAU) * 0.65 + sin(_ambient_phase_b * TAU) * 0.35) * lfo * _ambient_gain * ambient_volume_linear
 		_ambient_phase_a = fmod(_ambient_phase_a + _ambient_root_hz * inv_sr, 1.0)
 		_ambient_phase_b = fmod(_ambient_phase_b + _ambient_fifth_hz * inv_sr, 1.0)
 		_ambient_lfo_phase = fmod(_ambient_lfo_phase + 0.14 * inv_sr, 1.0)
@@ -196,6 +242,9 @@ func _process(_delta: float) -> void:
 				var white := (float(_noise_seed) / 1073741824.0) - 1.0
 				env = sin(clampf(age / dur, 0.0, 1.0) * PI)
 				sample += (white * 0.35 + sin(phase * TAU) * 0.25) * env * float(v["gain"])
+			elif kind == "marimba":
+				env = exp(-age * 4.2)
+				sample += (sin(phase * TAU) * 0.85 + sin(ophase * TAU) * 0.15) * env * float(v["gain"])
 			else:
 				env = exp(-age * 2.6)
 				var bell := sin(phase * TAU) * 0.72 + sin(ophase * TAU) * 0.28

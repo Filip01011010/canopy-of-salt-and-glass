@@ -1,11 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <rect width="128" height="128" rx="24" fill="#16213e"/>
-  <circle cx="64" cy="64" r="40" fill="none" stroke="#e9c46a" stroke-width="5"/>
-  <circle cx="64" cy="24" r="7" fill="#2a9d8f"/>
-  <circle cx="99" cy="84" r="7" fill="#e76f51"/>
-  <circle cx="29" cy="84" r="7" fill="#f4a261"/>
-  <line x1="64" y1="24" x2="99" y2="84" stroke="#e9c46a" stroke-width="3" opacity="0.8"/>
-  <line x1="99" y1="84" x2="29" y2="84" stroke="#e9c46a" stroke-width="3" opacity="0.8"/>
-  <line x1="29" y1="84" x2="64" y2="24" stroke="#e9c46a" stroke-width="3" opacity="0.8"/>
-  <circle cx="64" cy="64" r="10" fill="#e9c46a"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1ca7b8"/>
+      <stop offset="55%" stop-color="#6ce5d8"/>
+      <stop offset="100%" stop-color="#0b4658"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="34%" r="36%">
+      <stop offset="0%" stop-color="#fff4b8"/>
+      <stop offset="55%" stop-color="#f7b940"/>
+      <stop offset="100%" stop-color="#f7b940" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c8f7ff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#2b7e96" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="canopy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#48d483"/>
+      <stop offset="100%" stop-color="#186e4c"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#sky)"/>
+  <circle cx="256" cy="176" r="140" fill="url(#sun)"/>
+  <!-- Glass Spire Silhouettes -->
+  <polygon points="154,340 184,128 214,128 232,340" fill="url(#glass)"/>
+  <polygon points="282,340 302,102 332,102 356,340" fill="url(#glass)"/>
+  <!-- Solar Glider Wings Silhouette -->
+  <path d="M188,162 Q256,126 324,162 Q256,154 188,162 Z" fill="#ffd166" stroke="#fff6cc" stroke-width="4"/>
+  <!-- Sky-Mangrove Trunk & Arched Roots -->
+  <path d="M238,348 Q244,274 248,218 L266,218 Q272,274 278,348 Z" fill="#5e3e28"/>
+  <path d="M242,320 Q196,336 168,386 M274,320 Q320,336 346,386 M252,330 Q232,364 218,392 M262,330 Q284,364 298,392" stroke="#5e3e28" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <!-- Lush Solarpunk Canopy Crown -->
+  <ellipse cx="256" cy="214" rx="112" ry="54" fill="url(#canopy)"/>
+  <ellipse cx="188" cy="228" rx="56" ry="34" fill="#2aa868"/>
+  <ellipse cx="324" cy="228" rx="58" ry="34" fill="#2aa868"/>
+  <!-- Bioluminescent Turquoise Ocean & Whale Arc -->
+  <path d="M0,362 Q128,334 256,362 T512,362 L512,512 L0,512 Z" fill="#0d5b6e"/>
+  <path d="M40,404 Q152,380 256,404 T472,404" stroke="#66ffd9" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.85"/>
+  <path d="M96,446 Q256,418 416,446" stroke="#a6fff2" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.65"/>
 </svg>

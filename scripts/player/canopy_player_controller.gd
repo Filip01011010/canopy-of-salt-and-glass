@@ -9,27 +9,38 @@ extends "res://addons/chronicle_engine/scripts/player/hybrid_touch_controller.gd
 
 signal glide_state_changed(is_gliding: bool)
 signal thermal_entered(thermal_id: String)
+signal vehicle_mode_changed(mode: String)
+
+const GLB_SKIFF := "res://assets/models/coral_skiff.glb"
+const GLB_DIVE_POD := "res://assets/models/aegis_dive_pod.glb"
 
 @export var jump_velocity: float = 8.4
 @export var glide_speed: float = 11.5
 @export var glide_sink_speed: float = 2.2
-@export var swim_speed: float = 7.0
+@export var skiff_speed: float = 14.0
+@export var swim_speed: float = 7.5
 
 var is_gliding: bool = false
 var is_submerged_zone: bool = false
+var vehicle_mode: String = "on_foot_glider"  # on_foot_glider | reef_skiff | dive_pod
 var vertical_swim_input: float = 0.0
 var camera_yaw_offset: float = 0.0
 
 var _thermal_columns: Array[Dictionary] = []
 var _wings_root: Node3D
+var _skiff_vessel: Node3D
+var _dive_pod_vessel: Node3D
 var _wing_unfold: float = 0.0
 var _player_rig: StylizedCharacterBuilder
 var _active_thermal_id: String = ""
+var _orbit_touch_idx: int = -1
+var _bob_time: float = 0.0
 
 
 func _ready() -> void:
 	_build_player_character_rig()
 	_build_solar_glider_wings()
+	_build_playable_vehicles()
 
 
 func _build_player_character_rig() -> void:
@@ -41,6 +52,68 @@ func _build_player_character_rig() -> void:
 	_player_rig.position = Vector3(0.0, -0.8, 0.0)
 	add_child(_player_rig)
 	_player_rig.build_character("wind_weavers", true, 0.0)
+
+
+func _build_playable_vehicles() -> void:
+	_skiff_vessel = Node3D.new()
+	_skiff_vessel.name = "PlayableReefSkiff"
+	_skiff_vessel.position = Vector3(0.0, -0.75, 0.0)
+	_skiff_vessel.visible = false
+	add_child(_skiff_vessel)
+	if ResourceLoader.exists(GLB_SKIFF):
+		var sk_scene: Variant = load(GLB_SKIFF)
+		if sk_scene is PackedScene:
+			var sk_inst: Node = sk_scene.instantiate()
+			_skiff_vessel.add_child(sk_inst)
+	if _skiff_vessel.get_child_count() == 0:
+		var fallback := MeshInstance3D.new()
+		var cap := CapsuleMesh.new()
+		cap.radius = 0.85
+		cap.height = 4.2
+		fallback.mesh = cap
+		fallback.rotation_degrees = Vector3(90.0, 0.0, 0.0)
+		_skiff_vessel.add_child(fallback)
+
+	_dive_pod_vessel = Node3D.new()
+	_dive_pod_vessel.name = "PlayableAegisDivePod"
+	_dive_pod_vessel.position = Vector3(0.0, 0.0, 0.0)
+	_dive_pod_vessel.visible = false
+	add_child(_dive_pod_vessel)
+	if ResourceLoader.exists(GLB_DIVE_POD):
+		var dp_scene: Variant = load(GLB_DIVE_POD)
+		if dp_scene is PackedScene:
+			var dp_inst: Node = dp_scene.instantiate()
+			_dive_pod_vessel.add_child(dp_inst)
+	if _dive_pod_vessel.get_child_count() == 0:
+		var fallback_pod := MeshInstance3D.new()
+		var sph := SphereMesh.new()
+		sph.radius = 1.2
+		sph.height = 2.4
+		fallback_pod.mesh = sph
+		_dive_pod_vessel.add_child(fallback_pod)
+
+
+func set_vehicle_mode(mode: String) -> void:
+	var clean_mode := mode if mode in ["on_foot_glider", "reef_skiff", "dive_pod"] else "on_foot_glider"
+	if vehicle_mode == clean_mode:
+		return
+	vehicle_mode = clean_mode
+	if vehicle_mode != "on_foot_glider" and is_gliding:
+		_set_gliding(false)
+	if _skiff_vessel != null:
+		_skiff_vessel.visible = (vehicle_mode == "reef_skiff")
+	if _dive_pod_vessel != null:
+		_dive_pod_vessel.visible = (vehicle_mode == "dive_pod")
+	if _player_rig != null:
+		_player_rig.visible = (vehicle_mode != "dive_pod")
+	vehicle_mode_changed.emit(vehicle_mode)
+
+
+func toggle_reef_skiff() -> void:
+	if is_submerged_zone:
+		set_vehicle_mode("dive_pod")
+		return
+	set_vehicle_mode("on_foot_glider" if vehicle_mode == "reef_skiff" else "reef_skiff")
 
 
 func _build_solar_glider_wings() -> void:
@@ -62,7 +135,6 @@ func _build_solar_glider_wings() -> void:
 	spar_mat.albedo_color = Color(0.42, 0.30, 0.20, 1.0)
 
 	for side in [-1.0, 1.0]:
-		# Main swept kelp-silk photovoltaic wing panel
 		var wing := MeshInstance3D.new()
 		var box := BoxMesh.new()
 		box.size = Vector3(2.15, 0.06, 0.92)
@@ -72,7 +144,6 @@ func _build_solar_glider_wings() -> void:
 		wing.rotation_degrees = Vector3(0.0, -side * 14.0, side * 7.0)
 		_wings_root.add_child(wing)
 
-		# Leading-edge Sky-Mangrove spar
 		var spar := MeshInstance3D.new()
 		var cyl := CylinderMesh.new()
 		cyl.top_radius = 0.04
@@ -84,7 +155,6 @@ func _build_solar_glider_wings() -> void:
 		spar.rotation_degrees = Vector3(0.0, -side * 14.0, 90.0 + side * 7.0)
 		_wings_root.add_child(spar)
 
-		# Wingtip stabilizer feather
 		var tip := MeshInstance3D.new()
 		var tip_box := BoxMesh.new()
 		tip_box.size = Vector3(0.65, 0.05, 0.45)
@@ -112,8 +182,12 @@ func clear_thermal_columns() -> void:
 
 func set_submerged_zone(enabled: bool) -> void:
 	is_submerged_zone = enabled
-	if enabled and is_gliding:
-		_set_gliding(false)
+	if enabled:
+		if is_gliding:
+			_set_gliding(false)
+		set_vehicle_mode("dive_pod")
+	elif vehicle_mode == "dive_pod":
+		set_vehicle_mode("on_foot_glider")
 
 
 func set_vertical_swim_input(val: float) -> void:
@@ -131,6 +205,10 @@ func rotate_camera_yaw(delta_rad: float) -> void:
 func trigger_jump_or_glide() -> void:
 	if is_submerged_zone:
 		velocity.y = swim_speed * 0.65
+		return
+	if vehicle_mode == "reef_skiff":
+		set_vehicle_mode("on_foot_glider")
+		velocity.y = jump_velocity * 0.9
 		return
 	if is_on_floor():
 		velocity.y = jump_velocity
@@ -152,16 +230,37 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept"):
 		trigger_jump_or_glide()
 		return
+	# Right-half touch-drag camera orbit (does not conflict with left-thumb virtual joystick!)
+	var vp_w := get_viewport().get_visible_rect().size.x if get_viewport() != null else 1280.0
+	if event is InputEventScreenTouch:
+		if event.pressed and event.position.x > vp_w * 0.45 and _orbit_touch_idx == -1:
+			_orbit_touch_idx = event.index
+		elif not event.pressed and event.index == _orbit_touch_idx:
+			_orbit_touch_idx = -1
+	elif event is InputEventScreenDrag and event.index == _orbit_touch_idx:
+		rotate_camera_yaw(-event.relative.x * 0.0065)
+		return
+	elif event is InputEventMouseMotion and (event.button_mask & MOUSE_BUTTON_MASK_RIGHT) != 0:
+		rotate_camera_yaw(-event.relative.x * 0.006)
+		return
 	super._unhandled_input(event)
 
 
 func _physics_process(delta: float) -> void:
+	_bob_time += delta
 	var input_dir := _joystick_input
 	if input_dir.length_squared() < 0.01:
 		input_dir = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 
 	# Rotate movement vector relative to camera yaw offset
-	var active_speed := glide_speed if is_gliding else (swim_speed if is_submerged_zone else move_speed)
+	var active_speed := move_speed
+	if vehicle_mode == "reef_skiff":
+		active_speed = skiff_speed
+	elif is_gliding:
+		active_speed = glide_speed
+	elif is_submerged_zone:
+		active_speed = swim_speed
+
 	var move_vec := Vector3.ZERO
 	if input_dir.length_squared() > 0.01:
 		var flat := Vector3(input_dir.x, 0.0, input_dir.y).normalized()
@@ -185,7 +284,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y = maxf(velocity.y, 0.0)
 	else:
 		var in_thermal := _sample_thermal_lift()
-		if in_thermal > 0.0:
+		if in_thermal > 0.0 and vehicle_mode == "on_foot_glider":
 			if not is_gliding:
 				_set_gliding(true)
 			velocity.y = lerpf(velocity.y, in_thermal, clampf(delta * 4.5, 0.0, 1.0))
@@ -203,6 +302,13 @@ func _physics_process(delta: float) -> void:
 		bank = clampf(yaw_diff * 0.45, -0.35, 0.35)
 		rotation.y = lerp_angle(rotation.y, target_yaw, turn_speed * delta)
 
+	# Animate Reef Skiff wave bobbing & Dive-Pod gentle buoyancy
+	if _skiff_vessel != null and _skiff_vessel.visible:
+		_skiff_vessel.position.y = -0.75 + sin(_bob_time * 2.2) * 0.08
+		_skiff_vessel.rotation.z = lerpf(_skiff_vessel.rotation.z, bank * 0.6 + sin(_bob_time * 1.5) * 0.04, clampf(delta * 5.0, 0.0, 1.0))
+	if _dive_pod_vessel != null and _dive_pod_vessel.visible:
+		_dive_pod_vessel.position.y = sin(_bob_time * 1.8) * 0.12
+
 	# Smoothly unfold/fold Solar-Glider Wings and animate Courier character rig
 	var target_unfold := 1.0 if is_gliding else 0.0
 	_wing_unfold = lerpf(_wing_unfold, target_unfold, clampf(delta * 8.5, 0.0, 1.0))
@@ -212,9 +318,10 @@ func _physics_process(delta: float) -> void:
 		_wings_root.scale = Vector3(s, 0.6 + 0.4 * s, s)
 		_wings_root.rotation.z = lerpf(_wings_root.rotation.z, bank, clampf(delta * 6.0, 0.0, 1.0))
 
-	if _player_rig != null:
+	if _player_rig != null and _player_rig.visible:
 		var flat_speed := Vector2(velocity.x, velocity.z).length()
-		_player_rig.set_motion_state(flat_speed / maxf(move_speed, 1.0), is_gliding, bank)
+		var walk_r := 0.0 if vehicle_mode == "reef_skiff" else (flat_speed / maxf(move_speed, 1.0))
+		_player_rig.set_motion_state(walk_r, is_gliding, bank)
 
 
 func _sample_thermal_lift() -> float:

@@ -17,17 +17,26 @@ signal gift_offered(npc_id: String, item_id: String)
 signal storylet_choice_selected(storylet_id: String, choice_id: String)
 signal crafting_requested(item_id: String)
 signal encounter_resolve_requested(enemy_id: String)
+signal map_requested()
+signal journal_requested(tab_id: String)
+signal skiff_toggle_requested()
+signal pause_menu_requested()
 signal jump_or_glide_pressed()
 signal joystick_moved(vec: Vector2)
 
 var _action_bar: HBoxContainer
 var _events_button: Button
 var _glide_button: Button
+var _skiff_button: Button
 var _drawer_panel: PanelContainer
 var _drawer_title: Label
 var _drawer_body: VBoxContainer
 var _close_button: Button
 var _joystick: TouchJoystickPad
+var _toast_panel: PanelContainer
+var _toast_label: Label
+var _toast_timer: float = 0.0
+var last_map_view: ArchipelagoMapView = null
 
 
 func _ready() -> void:
@@ -36,6 +45,47 @@ func _ready() -> void:
 	_build_quick_action_bar()
 	_build_touch_controls()
 	_build_drawer_panel()
+	_build_toast_banner()
+	_apply_mobile_safe_area()
+
+
+func _process(delta: float) -> void:
+	if _toast_timer > 0.0:
+		_toast_timer -= delta
+		if _toast_timer <= 0.0 and _toast_panel != null:
+			_toast_panel.visible = false
+
+
+func _apply_mobile_safe_area() -> void:
+	var safe := DisplayServer.get_display_safe_area()
+	if safe.position.x > 0 and _action_bar != null:
+		_action_bar.offset_left = maxf(16.0, float(safe.position.x) + 8.0)
+
+
+func _build_toast_banner() -> void:
+	_toast_panel = PanelContainer.new()
+	_toast_panel.name = "ReactiveToastBanner"
+	_toast_panel.anchor_left = 0.25
+	_toast_panel.anchor_right = 0.75
+	_toast_panel.anchor_top = 0.0
+	_toast_panel.anchor_bottom = 0.0
+	_toast_panel.offset_top = 56.0
+	_toast_panel.offset_bottom = 96.0
+	_toast_panel.visible = false
+	add_child(_toast_panel)
+
+	_toast_label = Label.new()
+	_toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_toast_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_toast_panel.add_child(_toast_label)
+
+
+func show_toast(message: String, duration_sec: float = 3.5) -> void:
+	if _toast_panel == null or _toast_label == null:
+		return
+	_toast_label.text = message
+	_toast_panel.visible = true
+	_toast_timer = duration_sec
 
 
 func _build_quick_action_bar() -> void:
@@ -49,33 +99,65 @@ func _build_quick_action_bar() -> void:
 	_action_bar.offset_top = -112.0
 	_action_bar.offset_right = -16.0
 	_action_bar.offset_bottom = -68.0
-	_action_bar.add_theme_constant_override(&"separation", 10)
+	_action_bar.add_theme_constant_override(&"separation", 8)
 	add_child(_action_bar)
 
+	var btn_menu := Button.new()
+	btn_menu.text = "Menu"
+	btn_menu.pressed.connect(func(): pause_menu_requested.emit())
+	_action_bar.add_child(btn_menu)
+
+	var btn_map := Button.new()
+	btn_map.text = "Map (38)"
+	btn_map.pressed.connect(func(): map_requested.emit())
+	_action_bar.add_child(btn_map)
+
 	var btn_travel := Button.new()
-	btn_travel.text = "Travel & Transit"
+	btn_travel.text = "Transit"
 	btn_travel.pressed.connect(func(): location_travel_requested.emit("__OPEN_DRAWER__", {}))
 	_action_bar.add_child(btn_travel)
 
 	_events_button = Button.new()
-	_events_button.text = "Stories & Events"
+	_events_button.text = "Stories"
 	_events_button.pressed.connect(func(): storylet_choice_selected.emit("__OPEN_DRAWER__", ""))
 	_action_bar.add_child(_events_button)
 
+	var btn_journal := Button.new()
+	btn_journal.text = "Journal & Lore"
+	btn_journal.pressed.connect(func(): journal_requested.emit("quests"))
+	_action_bar.add_child(btn_journal)
+
 	var btn_codex := Button.new()
-	btn_codex.text = "World & NPCs"
+	btn_codex.text = "Local NPCs"
 	btn_codex.pressed.connect(func(): dialogue_requested.emit("__OPEN_CODEX__", ""))
 	_action_bar.add_child(btn_codex)
 
 	var btn_craft := Button.new()
-	btn_craft.text = "Craft & Fleet"
+	btn_craft.text = "Craft"
 	btn_craft.pressed.connect(func(): crafting_requested.emit("__OPEN_DRAWER__"))
 	_action_bar.add_child(btn_craft)
 
+	_skiff_button = Button.new()
+	_skiff_button.text = "Board Skiff"
+	_skiff_button.pressed.connect(func(): skiff_toggle_requested.emit())
+	_action_bar.add_child(_skiff_button)
+
 	_glide_button = Button.new()
-	_glide_button.text = "Jump / Solar Glide"
+	_glide_button.text = "Jump / Glide"
 	_glide_button.pressed.connect(func(): jump_or_glide_pressed.emit())
 	_action_bar.add_child(_glide_button)
+
+
+func update_vehicle_badge(mode: String) -> void:
+	if _skiff_button == null:
+		return
+	match mode:
+		"reef_skiff":
+			_skiff_button.text = "Dock Skiff"
+		"dive_pod":
+			_skiff_button.text = "Aegis Pod Active"
+		_:
+			_skiff_button.text = "Board Skiff"
 
 
 func _build_touch_controls() -> void:
@@ -103,7 +185,7 @@ func _build_drawer_panel() -> void:
 	_drawer_panel.anchor_bottom = 1.0
 	_drawer_panel.offset_left = 16.0
 	_drawer_panel.offset_top = 64.0
-	_drawer_panel.offset_right = 490.0
+	_drawer_panel.offset_right = 510.0
 	_drawer_panel.offset_bottom = -124.0
 	add_child(_drawer_panel)
 
@@ -493,6 +575,54 @@ func show_world_codex_drawer(
 				fl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				fl.text = "    [Continuity Fallback] %s" % str(fbs[0].get("guarantee", ""))
 				_drawer_body.add_child(fl)
+
+
+func show_archipelago_map_drawer(
+	locations_by_id: Dictionary,
+	transit_routes: Array,
+	current_loc_id: String,
+	world_vars: Dictionary,
+	active_mutations: Array,
+	director: ReactiveWorldDirector
+) -> void:
+	_open_drawer("Pelagic Crown Map (8 Regions • 38 Zones)")
+	var map_view := ArchipelagoMapView.new()
+	map_view.name = "ArchipelagoMapView"
+	_drawer_body.add_child(map_view)
+	map_view.configure_map(locations_by_id, transit_routes, current_loc_id, world_vars, active_mutations, director)
+	map_view.zone_travel_selected.connect(func(lid: String):
+		close_drawer()
+		location_travel_requested.emit(lid, {})
+	)
+	last_map_view = map_view
+
+	var legend := Label.new()
+	legend.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	legend.text = "Gold Ring = You | Violet Ring = Active Mutation | Teal Line = Open Transit | Red Line = Disrupted Transit"
+	_drawer_body.add_child(legend)
+
+
+func show_journal_drawer(
+	active_tab: String,
+	quests_state: Dictionary,
+	discovered_lore: Array,
+	live_npc_stats: Dictionary,
+	live_world_vars: Dictionary,
+	director: ReactiveWorldDirector,
+	cartridge: Dictionary
+) -> void:
+	_open_drawer("Pelagic Chronicle — Quests, Lore Board & Cast")
+	ChronicleJournalDrawer.populate_journal_tabs(
+		_drawer_body,
+		active_tab,
+		func(next_tab: String): journal_requested.emit(next_tab),
+		quests_state,
+		discovered_lore,
+		live_npc_stats,
+		live_world_vars,
+		director,
+		cartridge
+	)
 
 
 func _open_drawer(title: String) -> void:

@@ -162,6 +162,31 @@ func _add_interactable(
 	return node
 
 
+const GLB_MANGROVE := "res://assets/models/sky_mangrove_tree.glb"
+const GLB_SKIFF := "res://assets/models/coral_skiff.glb"
+const GLB_WHALE := "res://assets/models/archive_whale.glb"
+const GLB_SPIRE := "res://assets/models/glass_spire_crown.glb"
+
+var loaded_glb_count: int = 0
+
+
+func _try_add_glb(parent: Node3D, glb_path: String, pos: Vector3, rot_deg: Vector3 = Vector3.ZERO, scl: Vector3 = Vector3.ONE) -> bool:
+	if not ResourceLoader.exists(glb_path):
+		return false
+	var res: Variant = load(glb_path)
+	if res is PackedScene:
+		var inst: Node = (res as PackedScene).instantiate()
+		if inst is Node3D:
+			var n3d := inst as Node3D
+			n3d.position = pos
+			n3d.rotation_degrees = rot_deg
+			n3d.scale = scl
+			parent.add_child(n3d)
+			loaded_glb_count += 1
+			return true
+	return false
+
+
 # ==============================================================================
 # 1. MANGROVE CANOPY TERRACE (Starter Hub — 0, 0, 0)
 # ==============================================================================
@@ -176,19 +201,20 @@ func _build_mangrove_terrace() -> void:
 	var npc_sable_mat := _make_toon_mat(Color(0.24, 0.56, 0.44, 1.0), Color(0.90, 1.0, 0.85, 1.0), 0.6)
 	var portal_mat := _make_toon_mat(Color(0.95, 0.76, 0.28, 1.0), Color(1.0, 0.96, 0.72, 1.0), 0.7)
 
-	# Towering Sky-Mangrove Trunks & Canopies framing the terrace
-	var tree_positions := [Vector3(-7.5, 4.0, -5.5), Vector3(7.5, 4.5, -5.0), Vector3(-6.0, 3.8, 6.2)]
-	for tp in tree_positions:
-		var trunk := CylinderMesh.new()
-		trunk.top_radius = 0.7
-		trunk.bottom_radius = 1.4
-		trunk.height = 9.0
-		_add_static_mesh(root, tp, trunk, bark_mat, true)
-
-		var crown := SphereMesh.new()
-		crown.radius = 4.2
-		crown.height = 3.2
-		_add_static_mesh(root, tp + Vector3(0.0, 4.6, 0.0), crown, canopy_mat, false)
+	# Towering Sky-Mangrove Trunks & Canopies (authored .glb sculpted trees with arched prop-roots!)
+	var tree_positions := [Vector3(-7.5, 0.0, -5.5), Vector3(7.5, 0.0, -5.0), Vector3(-6.0, 0.0, 6.2)]
+	for i in range(tree_positions.size()):
+		var tp: Vector3 = tree_positions[i]
+		if not _try_add_glb(root, GLB_MANGROVE, tp, Vector3(0.0, float(i) * 55.0, 0.0)):
+			var trunk := CylinderMesh.new()
+			trunk.top_radius = 0.7
+			trunk.bottom_radius = 1.4
+			trunk.height = 9.0
+			_add_static_mesh(root, tp + Vector3(0.0, 4.0, 0.0), trunk, bark_mat, true)
+			var crown := SphereMesh.new()
+			crown.radius = 4.2
+			crown.height = 3.2
+			_add_static_mesh(root, tp + Vector3(0.0, 8.6, 0.0), crown, canopy_mat, false)
 
 	# Elder Sable NPC Interactable (Reef Keepers articulated rig)
 	var npc_mesh := CapsuleMesh.new()
@@ -432,22 +458,18 @@ func _build_archive_whale() -> void:
 	var hatch_mat := _make_toon_mat(Color(0.98, 0.80, 0.26, 1.0), Color(1.0, 0.98, 0.80, 1.0), 1.1)
 	var coral_ridge_mat := _make_toon_mat(Color(0.92, 0.48, 0.42, 1.0), Color(1.0, 0.84, 0.72, 1.0), 0.5)
 
-	# Whale titanium hull body
-	var body_mesh := CapsuleMesh.new()
-	body_mesh.radius = 4.2
-	body_mesh.height = 22.0
-	_add_static_mesh(_whale_root, Vector3.ZERO, body_mesh, hull_mat, true, Vector3(90.0, 30.0, 0.0))
-
-	# Swept pectoral hydro-fins & tail fluke
-	var fin := BoxMesh.new()
-	fin.size = Vector3(5.8, 0.45, 2.2)
-	_add_static_mesh(_whale_root, Vector3(-5.2, -0.6, 1.8), fin, hull_mat, false, Vector3(8.0, 42.0, -14.0))
-	_add_static_mesh(_whale_root, Vector3(5.2, -0.6, -1.8), fin, hull_mat, false, Vector3(-8.0, 18.0, 14.0))
-
-	# Coral-encrusted dorsal spine ridge
-	var ridge := BoxMesh.new()
-	ridge.size = Vector3(1.6, 1.4, 12.0)
-	_add_static_mesh(_whale_root, Vector3(0.0, 3.8, 0.0), ridge, coral_ridge_mat, false, Vector3(0.0, 30.0, 0.0))
+	if not _try_add_glb(_whale_root, GLB_WHALE, Vector3.ZERO, Vector3(0.0, 30.0, 0.0)):
+		var body_mesh := CapsuleMesh.new()
+		body_mesh.radius = 4.2
+		body_mesh.height = 22.0
+		_add_static_mesh(_whale_root, Vector3.ZERO, body_mesh, hull_mat, true, Vector3(90.0, 30.0, 0.0))
+		var fin := BoxMesh.new()
+		fin.size = Vector3(5.8, 0.45, 2.2)
+		_add_static_mesh(_whale_root, Vector3(-5.2, -0.6, 1.8), fin, hull_mat, false, Vector3(8.0, 42.0, -14.0))
+		_add_static_mesh(_whale_root, Vector3(5.2, -0.6, -1.8), fin, hull_mat, false, Vector3(-8.0, 18.0, 14.0))
+		var ridge := BoxMesh.new()
+		ridge.size = Vector3(1.6, 1.4, 12.0)
+		_add_static_mesh(_whale_root, Vector3(0.0, 3.8, 0.0), ridge, coral_ridge_mat, false, Vector3(0.0, 30.0, 0.0))
 
 	# Golden Dorsal Library Hatch (Interactive Cetacea-IX Dialogue!)
 	var hatch := CylinderMesh.new()
@@ -477,6 +499,9 @@ func _build_moored_reef_skiff() -> void:
 	_skiff_root.name = "MooredReefSkiff"
 	_skiff_root.position = Vector3(-13.8, -0.15, -1.0)
 	add_child(_skiff_root)
+
+	if _try_add_glb(_skiff_root, GLB_SKIFF, Vector3.ZERO, Vector3(0.0, 15.0, 0.0)):
+		return
 
 	var hull_mat := _make_toon_mat(Color(0.84, 0.76, 0.62, 1.0), Color(0.98, 0.96, 0.86, 1.0), 0.45)
 	var sail_mat := StandardMaterial3D.new()

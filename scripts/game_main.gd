@@ -26,7 +26,10 @@ const INNER_CANOPY_3D_ZONES := [
 var reactive_director: ReactiveWorldDirector
 var inner_canopy: InnerCanopyWorld
 var outer_regions: ArchipelagoRegionBuilder
+var world_vfx: WorldVFXManager
 var acoustic_synth: AcousticChimeSynth
+var save_slots: SaveSlotManager
+var title_overlay: TitleAndSettingsOverlay
 var canopy_hud: CanopyHUDController
 var mod_skiff_glider: ModSkiffAndGlider
 var mod_diving_salvage: ModDivingSalvage
@@ -44,12 +47,18 @@ var live_journal: Array = []
 var dialogue_by_npc: Dictionary = {}
 var player_inventory: Array[String] = []
 var _last_outer_mutation_sig: String = ""
+var _talked_sable: bool = false
+var _visited_spires: bool = false
 
 
 func _ready() -> void:
 	reactive_director = ReactiveWorldDirector.new()
 	reactive_director.name = "ReactiveWorldDirector"
 	add_child(reactive_director)
+
+	save_slots = SaveSlotManager.new()
+	save_slots.name = "SaveSlotManager"
+	add_child(save_slots)
 
 	acoustic_synth = AcousticChimeSynth.new()
 	acoustic_synth.name = "AcousticChimeSynth"
@@ -65,6 +74,10 @@ func _ready() -> void:
 	outer_regions.interactable_activated.connect(_on_3d_interactable_activated)
 	add_child(outer_regions)
 
+	world_vfx = WorldVFXManager.new()
+	world_vfx.name = "WorldVFXManager"
+	add_child(world_vfx)
+
 	canopy_hud = CanopyHUDController.new()
 	canopy_hud.name = "CanopyHUDController"
 	canopy_hud.location_travel_requested.connect(_on_hud_travel_requested)
@@ -74,9 +87,26 @@ func _ready() -> void:
 	canopy_hud.storylet_choice_selected.connect(_on_hud_storylet_selected)
 	canopy_hud.crafting_requested.connect(_on_hud_crafting_requested)
 	canopy_hud.encounter_resolve_requested.connect(_on_hud_encounter_resolve)
+	canopy_hud.map_requested.connect(_on_hud_map_requested)
+	canopy_hud.journal_requested.connect(_on_hud_journal_requested)
+	canopy_hud.skiff_toggle_requested.connect(_on_hud_skiff_toggle)
+	canopy_hud.pause_menu_requested.connect(func(): title_overlay.show_title_menu(save_slots, true))
 	canopy_hud.jump_or_glide_pressed.connect(_on_hud_jump_or_glide)
 	canopy_hud.joystick_moved.connect(_on_hud_joystick_moved)
 	$HUD.add_child(canopy_hud)
+
+	title_overlay = TitleAndSettingsOverlay.new()
+	title_overlay.name = "TitleAndSettingsOverlay"
+	title_overlay.new_voyage_requested.connect(_on_new_voyage_requested)
+	title_overlay.continue_voyage_requested.connect(_on_continue_voyage_requested)
+	title_overlay.save_slot_requested.connect(_on_save_slot_requested)
+	title_overlay.load_slot_requested.connect(_on_load_slot_requested)
+	title_overlay.audio_volumes_changed.connect(func(c: float, a: float):
+		if acoustic_synth != null:
+			acoustic_synth.set_volumes(c, a)
+	)
+	title_overlay.quality_tier_changed.connect(_on_quality_tier_changed)
+	$HUD.add_child(title_overlay)
 
 	if player_body != null:
 		player_body.glide_state_changed.connect(func(g: bool):
@@ -84,6 +114,10 @@ func _ready() -> void:
 				acoustic_synth.play_wing_whoosh()
 			if canopy_hud != null:
 				canopy_hud.update_glide_badge(g, player_body.is_submerged_zone)
+		)
+		player_body.vehicle_mode_changed.connect(func(mode: String):
+			if canopy_hud != null:
+				canopy_hud.update_vehicle_badge(mode)
 		)
 		player_body.thermal_entered.connect(func(tid: String):
 			if acoustic_synth != null:
@@ -113,6 +147,8 @@ func _ready() -> void:
 
 	_update_patron_button(EthicalMonetization.is_patron)
 	ChronicleRuntime.load_world_file(WORLD_PATH)
+	if DisplayServer.get_name() != "headless":
+		title_overlay.show_title_menu(save_slots, false)
 
 
 func _on_world_loaded(world_id: String, manifest: Dictionary) -> void:
@@ -199,6 +235,8 @@ func _sync_live_state_from_rust(log_deltas: bool = true) -> void:
 				var tier_note := ""
 				if old_tier != new_tier:
 					tier_note = " -> Posture: %s" % new_tier.replace("posture_", "").replace("_", " ").capitalize()
+					if canopy_hud != null:
+						canopy_hud.show_toast("Social Shift: %s is now %s" % [nname, new_tier.replace("posture_", "").replace("_", " ").capitalize()])
 				log_box.append_text("[color=#ffd6a5][Social Shift] %s (%s)%s[/color]\n" % [nname, ", ".join(diffs), tier_note])
 		live_npc_stats[str(npc_id)] = clean_axes
 
@@ -215,8 +253,9 @@ func _sync_live_state_from_rust(log_deltas: bool = true) -> void:
 		if not (iid in player_inventory):
 			player_inventory.append(iid)
 
-	# 4. Apply Live Visual Mutations to 3D World, Water Shader & NPC Nameplates
+	# 4. Apply Live Visual Mutations to 3D World, Water Shader, VFX, Adaptive Music & Onboarding
 	_apply_live_world_visuals()
+	_refresh_onboarding()
 
 
 func _apply_live_world_visuals() -> void:
@@ -227,6 +266,11 @@ func _apply_live_world_visuals() -> void:
 		var wmat := water_plane.material_override as ShaderMaterial
 		wmat.set_shader_parameter(&"reef_vitality", clampf(float(reef_hp) / 100.0, 0.0, 1.0))
 		wmat.set_shader_parameter(&"blight_intensity", 1.0 if blight else 0.0)
+
+	if world_vfx != null:
+		world_vfx.sync_ecology_vfx(reef_hp, blight)
+	if acoustic_synth != null:
+		acoustic_synth.set_ecological_music_mood(reef_hp, blight)
 
 	if inner_canopy != null:
 		if bool(live_world_vars.get("archive_whale_surfaced", false)) and not inner_canopy.is_whale_surfaced():
@@ -255,6 +299,14 @@ func _apply_live_world_visuals() -> void:
 		if not (current_location_id in INNER_CANOPY_3D_ZONES) and outer_regions != null and outer_regions.active_location_id == current_location_id:
 			_rebuild_outer_stage(current_location_id)
 			outer_regions.update_npc_posture_colors(npc_colors)
+
+
+func _refresh_onboarding() -> void:
+	if title_overlay == null:
+		return
+	var read_buoy := "diver_nursery_buoy" in live_discovered_lore
+	var whale_up := bool(live_world_vars.get("archive_whale_surfaced", false))
+	title_overlay.update_onboarding_progress(_talked_sable, read_buoy, _visited_spires, whale_up)
 
 
 func get_live_npc_stats(npc_id: String) -> Dictionary:
@@ -299,11 +351,14 @@ func _refresh_status_bar() -> void:
 		canopy_hud.update_events_badge(storylets.size())
 		if player_body != null:
 			canopy_hud.update_glide_badge(player_body.is_gliding, player_body.is_submerged_zone)
+			canopy_hud.update_vehicle_badge(player_body.vehicle_mode)
 
 
 func _on_3d_interactable_activated(item: CanopyInteractable) -> void:
 	match item.interaction_kind:
 		"npc", "whale_hatch":
+			if item.target_id == "elder_sable":
+				_talked_sable = true
 			var dlg_id := item.aux_id if not item.aux_id.is_empty() else str(dialogue_by_npc.get(item.target_id, ""))
 			if not dlg_id.is_empty():
 				_open_dialogue(dlg_id, item.target_id)
@@ -314,6 +369,8 @@ func _on_3d_interactable_activated(item: CanopyInteractable) -> void:
 		"chime":
 			var tool := item.aux_id if not item.aux_id.is_empty() else "tuning_fork_chime"
 			var freq := acoustic_synth.play_chime_note(item.target_id)
+			if world_vfx != null:
+				world_vfx.spawn_chime_resonance_ring(item.global_position + Vector3(0.0, 1.2, 0.0))
 			log_box.append_text("[color=#80ffdb]Struck %s (%.1f Hz)...[/color]\n" % [item.display_name, freq])
 			mod_skiff_glider.tune_chime(item.target_id, tool)
 		"kelp":
@@ -334,7 +391,91 @@ func _on_3d_interactable_activated(item: CanopyInteractable) -> void:
 				canopy_hud.show_encounter_modal(enm, res)
 		"zone_portal":
 			_travel_to_location(item.target_id, {})
+	_refresh_onboarding()
 	_refresh_status_bar()
+
+
+func _on_hud_map_requested() -> void:
+	_sync_live_state_from_rust(false)
+	var muts := reactive_director.get_active_world_mutations(live_world_vars)
+	canopy_hud.show_archipelago_map_drawer(
+		reactive_director.locations_by_id,
+		reactive_director.transit_routes,
+		current_location_id,
+		live_world_vars,
+		muts,
+		reactive_director
+	)
+
+
+func _on_hud_journal_requested(tab_id: String) -> void:
+	_sync_live_state_from_rust(false)
+	canopy_hud.show_journal_drawer(
+		tab_id,
+		live_quests,
+		live_discovered_lore,
+		live_npc_stats,
+		live_world_vars,
+		reactive_director,
+		ChronicleRuntime.cartridge_preview
+	)
+
+
+func _on_hud_skiff_toggle() -> void:
+	if player_body != null:
+		player_body.toggle_reef_skiff()
+		if canopy_hud != null:
+			canopy_hud.show_toast("Vessel Mode: %s" % player_body.vehicle_mode.replace("_", " ").capitalize(), 2.0)
+
+
+func _on_new_voyage_requested() -> void:
+	_talked_sable = false
+	_visited_spires = false
+	ChronicleRuntime.load_world_file(WORLD_PATH)
+	canopy_hud.show_toast("New Voyage Started — Mangrove Canopy Terrace")
+
+
+func _on_continue_voyage_requested() -> void:
+	var res := save_slots.load_autosave()
+	if not bool(res.get("ok", false)):
+		for i in range(1, SaveSlotManager.SLOT_COUNT + 1):
+			if save_slots.has_slot(i):
+				res = save_slots.load_from_slot(i)
+				break
+	if bool(res.get("ok", false)):
+		current_location_id = str(res.get("location_id", "mangrove_terrace"))
+		_sync_live_state_from_rust(false)
+		_sync_player_to_location(current_location_id)
+		_refresh_status_bar()
+		canopy_hud.show_toast("Voyage Restored — %s" % current_location_id)
+
+
+func _on_save_slot_requested(slot_index: int) -> void:
+	var loc_meta: Dictionary = reactive_director.locations_by_id.get(current_location_id, {})
+	var lname := str(loc_meta.get("name", current_location_id))
+	if save_slots.save_to_slot(slot_index, lname, live_world_vars, live_discovered_lore.size()):
+		canopy_hud.show_toast("Saved Voyage to Slot %d (%s)" % [slot_index, lname])
+
+
+func _on_load_slot_requested(slot_index: int) -> void:
+	var res := save_slots.load_from_slot(slot_index)
+	if bool(res.get("ok", false)):
+		current_location_id = str(res.get("location_id", "mangrove_terrace"))
+		_sync_live_state_from_rust(false)
+		_sync_player_to_location(current_location_id)
+		_refresh_status_bar()
+		canopy_hud.show_toast("Loaded Save Slot %d" % slot_index)
+
+
+func _on_quality_tier_changed(tier_name: String) -> void:
+	match tier_name:
+		"LOW":
+			QualityScaler.apply_tier(QualityScaler.Tier.LOW)
+		"MEDIUM":
+			QualityScaler.apply_tier(QualityScaler.Tier.MEDIUM)
+		_:
+			QualityScaler.apply_tier(QualityScaler.Tier.HIGH)
+	canopy_hud.show_toast("Android Quality Tier: %s" % tier_name, 2.0)
 
 
 func _on_hud_travel_requested(location_id: String, via_transit_route: Dictionary) -> void:
@@ -421,6 +562,8 @@ func _on_hud_joystick_moved(vec: Vector2) -> void:
 
 
 func _open_dialogue(dialogue_id: String, npc_id: String) -> void:
+	if npc_id == "elder_sable":
+		_talked_sable = true
 	_sync_live_state_from_rust(false)
 	var dlg: Variant = ChronicleRuntime.start_dialogue(dialogue_id)
 	if typeof(dlg) != TYPE_DICTIONARY or dlg.is_empty():
@@ -444,6 +587,8 @@ func _open_dialogue(dialogue_id: String, npc_id: String) -> void:
 
 
 func _travel_to_location(destination_id: String, via_transit_route: Dictionary) -> void:
+	if destination_id == "glass_spire_rooftops":
+		_visited_spires = true
 	if not via_transit_route.is_empty():
 		mod_skiff_glider.board_transit_route(via_transit_route, destination_id)
 	else:
@@ -451,6 +596,7 @@ func _travel_to_location(destination_id: String, via_transit_route: Dictionary) 
 	current_location_id = destination_id
 	_sync_player_to_location(destination_id)
 	_apply_live_world_visuals()
+	_refresh_onboarding()
 	_refresh_status_bar()
 
 
@@ -492,10 +638,11 @@ func _on_action_reported(report: Dictionary) -> void:
 
 func _on_silent_lore_awakened(trigger: Dictionary) -> void:
 	var trig_id := str(trigger.get("trigger_id", trigger.get("id", "")))
-	log_box.append_text("[color=#66ffd9][b][LORE AWAKENED (%s)][/b] %s[/color]\n" % [
-		str(trigger.get("mode", "Intentional")),
-		str(trigger.get("title", trig_id)),
-	])
+	var title := str(trigger.get("title", trig_id))
+	var mode := str(trigger.get("mode", "Intentional"))
+	log_box.append_text("[color=#66ffd9][b][LORE AWAKENED (%s)][/b] %s[/color]\n" % [mode, title])
+	if canopy_hud != null:
+		canopy_hud.show_toast("Lore Awakened (%s): %s" % [mode, title], 4.5)
 	if trig_id == "silent_archive_whale_song":
 		live_world_vars["archive_whale_surfaced"] = true
 		cached_world_vars["archive_whale_surfaced"] = true
@@ -515,6 +662,8 @@ func _on_silent_lore_awakened(trigger: Dictionary) -> void:
 
 func _on_plot_twist_revealed(twist_id: String) -> void:
 	log_box.append_text("[color=#ffd166][b][PLOT TWIST REVEALED][/b] %s[/color]\n" % twist_id)
+	if canopy_hud != null:
+		canopy_hud.show_toast("Plot Twist Revealed: %s" % twist_id, 4.5)
 	_sync_live_state_from_rust(false)
 
 
