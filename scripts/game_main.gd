@@ -20,6 +20,7 @@ const INNER_CANOPY_3D_ZONES := [
 @onready var patron_button: Button = $HUD/BottomBar/PatronButton
 @onready var world_env: WorldEnvironment = $Environment/WorldEnvironment
 @onready var sun_light: DirectionalLight3D = $Environment/SunLight
+@onready var water_plane: MeshInstance3D = $Environment/WaterPlane
 @onready var player_body: CanopyPlayerController = $Player
 
 var reactive_director: ReactiveWorldDirector
@@ -79,10 +80,14 @@ func _ready() -> void:
 
 	if player_body != null:
 		player_body.glide_state_changed.connect(func(g: bool):
+			if g and acoustic_synth != null:
+				acoustic_synth.play_wing_whoosh()
 			if canopy_hud != null:
 				canopy_hud.update_glide_badge(g, player_body.is_submerged_zone)
 		)
 		player_body.thermal_entered.connect(func(tid: String):
+			if acoustic_synth != null:
+				acoustic_synth.play_wing_whoosh()
 			log_box.append_text("[color=#9bf6ff]Caught sunlit thermal updraft (%s)![/color]\n" % tid)
 		)
 
@@ -169,6 +174,7 @@ func _sync_live_state_from_rust(log_deltas: bool = true) -> void:
 
 	# 2. Sync Live NPC Social Stats (all 5 axes across all 42 NPCs)
 	var new_stats: Dictionary = parsed.get("npc_stats", {})
+	var net_social_delta := 0
 	for npc_id in new_stats.keys():
 		var raw_axes: Variant = new_stats[npc_id]
 		if typeof(raw_axes) != TYPE_DICTIONARY:
@@ -183,6 +189,7 @@ func _sync_live_state_from_rust(log_deltas: bool = true) -> void:
 				var delta := int(clean_axes[ax]) - int(old_axes.get(ax, 0))
 				if delta != 0:
 					diffs.append("%s %+d" % [ax, delta])
+					net_social_delta += delta
 			if not diffs.is_empty():
 				var nrec: Dictionary = reactive_director.npcs_by_id.get(npc_id, {})
 				var nname := str(nrec.get("name", npc_id))
@@ -195,6 +202,9 @@ func _sync_live_state_from_rust(log_deltas: bool = true) -> void:
 				log_box.append_text("[color=#ffd6a5][Social Shift] %s (%s)%s[/color]\n" % [nname, ", ".join(diffs), tier_note])
 		live_npc_stats[str(npc_id)] = clean_axes
 
+	if log_deltas and net_social_delta != 0 and acoustic_synth != null:
+		acoustic_synth.play_social_chime(net_social_delta > 0)
+
 	# 3. Sync Lore, Quests, Twists, Journal & Inventory
 	live_discovered_lore = parsed.get("discovered_lore", [])
 	live_quests = parsed.get("quests", {})
@@ -205,19 +215,25 @@ func _sync_live_state_from_rust(log_deltas: bool = true) -> void:
 		if not (iid in player_inventory):
 			player_inventory.append(iid)
 
-	# 4. Apply Live Visual Mutations to 3D World & NPC Nameplates
+	# 4. Apply Live Visual Mutations to 3D World, Water Shader & NPC Nameplates
 	_apply_live_world_visuals()
 
 
 func _apply_live_world_visuals() -> void:
+	var blight := bool(live_world_vars.get("kelp_blight_active", false))
+	var reef_hp := int(live_world_vars.get("reef_health", 65))
+
+	if water_plane != null and water_plane.material_override is ShaderMaterial:
+		var wmat := water_plane.material_override as ShaderMaterial
+		wmat.set_shader_parameter(&"reef_vitality", clampf(float(reef_hp) / 100.0, 0.0, 1.0))
+		wmat.set_shader_parameter(&"blight_intensity", 1.0 if blight else 0.0)
+
 	if inner_canopy != null:
 		if bool(live_world_vars.get("archive_whale_surfaced", false)) and not inner_canopy.is_whale_surfaced():
 			inner_canopy.surface_archive_whale()
-		var blight := bool(live_world_vars.get("kelp_blight_active", false))
 		inner_canopy.set_kelp_blight_visual(blight)
 		if not blight:
-			var bleached := int(live_world_vars.get("reef_health", 65)) <= 45
-			inner_canopy.set_reef_bleaching_visual(bleached)
+			inner_canopy.set_reef_bleaching_visual(reef_hp <= 45)
 
 	var npc_colors: Dictionary = {}
 	for npc_id in live_npc_stats.keys():
@@ -444,7 +460,10 @@ func _sync_player_to_location(location_id: String) -> void:
 	player_body.clear_thermal_columns()
 	var loc_meta: Dictionary = reactive_director.locations_by_id.get(location_id, {})
 	var elev := int(loc_meta.get("elevation_m", 0))
+	var region_id := str(loc_meta.get("region_id", "inner_canopy"))
 	player_body.set_submerged_zone(elev < -15 and location_id != "sunken_atrium")
+	if acoustic_synth != null:
+		acoustic_synth.set_region_soundscape(region_id, elev, ChronicleRuntime.current_time_slot)
 
 	if location_id in INNER_CANOPY_3D_ZONES:
 		outer_regions.clear_stage()

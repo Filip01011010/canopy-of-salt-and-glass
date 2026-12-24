@@ -208,6 +208,16 @@ func _run() -> void:
 		# 12. Reconciliation via GIVE_GIFT (favorite item kelp_jasmine_tea_tin at mangrove_terrace during sun_rise)
 		runtime.move_to("mangrove_terrace")
 		runtime.set_time_slot("sun_rise")
+		# First verify that Estranged Elder Sable dynamically unlocks her native Rust `[Estranged]` dialogue option!
+		var estranged_dlg: Variant = runtime.start_dialogue("sable_terrace_chat")
+		var has_reconcile_opt := false
+		if typeof(estranged_dlg) == TYPE_DICTIONARY:
+			for opt in estranged_dlg.get("options", []):
+				if str(opt.get("id", "")) == "posture_reconcile_elder_sable":
+					has_reconcile_opt = true
+		if not has_reconcile_opt:
+			failures.append("Expected posture-gated option 'posture_reconcile_elder_sable' to unlock when Elder Sable is Estranged")
+
 		var pre_gift_trust := int(inst.call(&"get_live_npc_stats", "elder_sable").get("trust", 0))
 		var pre_gift_warmth := int(inst.call(&"get_live_npc_stats", "elder_sable").get("warmth", 0))
 		inst.call(&"offer_reconciliation_gift", "elder_sable", "kelp_jasmine_tea_tin")
@@ -215,10 +225,34 @@ func _run() -> void:
 		if int(post_gift.get("trust", 0)) <= pre_gift_trust or int(post_gift.get("warmth", 0)) <= pre_gift_warmth:
 			failures.append("Expected GIVE_GIFT with kelp_jasmine_tea_tin to boost Sable live trust & warmth (%s -> %s)" % [str(sable_estranged), str(post_gift)])
 
+		# 13. Verify 42/42 NPC Dialogue Coverage + Bespoke New Trees (Nolan Drift & Echo-Twelve)
+		if inst.dialogue_by_npc.size() < 42:
+			failures.append("Expected 42/42 NPC dialogues registered, got %d" % inst.dialogue_by_npc.size())
+		runtime.move_to("drift_raft_commons")
+		var nolan_dlg: Variant = runtime.start_dialogue("nolan_drift_raft_talk")
+		if typeof(nolan_dlg) != TYPE_DICTIONARY or nolan_dlg.get("node_id") != "greet":
+			failures.append("Failed to open newly authored nolan_drift_raft_talk dialogue")
+		runtime.move_to("stratosphere_observatory")
+		var e12_dlg: Variant = runtime.start_dialogue("echo_twelve_downlink_talk")
+		if typeof(e12_dlg) != TYPE_DICTIONARY or e12_dlg.get("node_id") != "greet":
+			failures.append("Failed to open newly authored echo_twelve_downlink_talk dialogue")
+
+		# 14. Verify Stylized 3D Character Rigs, Moored Reef Skiff, Thermal Rings & Ambient Soundscapes
+		if player == null or player.get_node_or_null("CourierCharacterRig") == null:
+			failures.append("Expected articulated CourierCharacterRig on CanopyPlayerController")
+		if canopy_world == null or canopy_world.get_node_or_null("MooredReefSkiff") == null or canopy_world.get_node_or_null("ThermalRing_0") == null:
+			failures.append("Expected MooredReefSkiff and ThermalRing_0 inside InnerCanopyWorld")
+		inst.call(&"_travel_to_location", "heron_crown_roost", {})
+		if synth != null and synth.active_soundscape != "sky_weave_wind_harp":
+			failures.append("Expected sky_weave_wind_harp ambient soundscape at heron_crown_roost, got %s" % synth.active_soundscape)
+		inst.call(&"_travel_to_location", "abyssal_seed_vault", {})
+		if synth != null and synth.active_soundscape != "abyssal_hydrophone":
+			failures.append("Expected abyssal_hydrophone ambient soundscape at abyssal_seed_vault, got %s" % synth.active_soundscape)
+
 		inst.queue_free()
 
 	if failures.is_empty():
-		print("[Canopy of Salt & Glass | Godot 4.7.2 + LIVE RUST] ALL MULTI-ACT & LIVE REACTIVITY TESTS PASSED!")
+		print("[Canopy of Salt & Glass | Godot 4.7.2 + LIVE RUST] ALL MULTI-ACT, 42-NPC & 3D POLISH TESTS PASSED!")
 		quit(0)
 	else:
 		for f in failures:

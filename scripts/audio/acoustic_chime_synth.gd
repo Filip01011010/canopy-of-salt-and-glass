@@ -29,6 +29,16 @@ var _generator: AudioStreamGenerator
 var _active_voices: Array[Dictionary] = []
 var last_played_frequency: float = 0.0
 
+# Procedural Ambient Region Soundscape State
+var active_soundscape: String = "coastal_canopy"
+var _ambient_root_hz: float = 130.81  # C3 coastal warmth
+var _ambient_fifth_hz: float = 196.00 # G3
+var _ambient_phase_a: float = 0.0
+var _ambient_phase_b: float = 0.0
+var _ambient_lfo_phase: float = 0.0
+var _ambient_gain: float = 0.045
+var _noise_seed: int = 1337
+
 
 func _ready() -> void:
 	_player = AudioStreamPlayer.new()
@@ -41,6 +51,29 @@ func _ready() -> void:
 	add_child(_player)
 	if DisplayServer.get_name() != "headless":
 		_player.play()
+
+
+func set_region_soundscape(region_id: String, elevation_m: int, time_slot: String) -> void:
+	if elevation_m <= -25 or region_id == "abyssal_pelagia" or region_id == "drowned_transit_spine":
+		active_soundscape = "abyssal_hydrophone"
+		_ambient_root_hz = 65.41   # C2 deep pressure resonance
+		_ambient_fifth_hz = 98.00  # G2
+		_ambient_gain = 0.055
+	elif elevation_m >= 120 or region_id == "sky_weave_atoll":
+		active_soundscape = "sky_weave_wind_harp"
+		_ambient_root_hz = 261.63  # C4 airy wind-harp
+		_ambient_fifth_hz = 392.00 # G4
+		_ambient_gain = 0.040
+	elif region_id == "echo_sound_reaches" or region_id == "halite_caldera":
+		active_soundscape = "crystalline_echo"
+		_ambient_root_hz = 174.61  # F3 cavern fifth
+		_ambient_fifth_hz = 261.63 # C4
+		_ambient_gain = 0.048
+	else:
+		active_soundscape = "coastal_canopy"
+		_ambient_root_hz = 130.81 if time_slot != "deep_night" else 110.00
+		_ambient_fifth_hz = 196.00 if time_slot != "deep_night" else 164.81
+		_ambient_gain = 0.045
 
 
 func play_chime_note(note_or_target: String, duration_sec: float = 1.6) -> float:
@@ -56,6 +89,33 @@ func play_chime_note(note_or_target: String, duration_sec: float = 1.6) -> float
 		"kind": "chime",
 	})
 	return freq
+
+
+func play_social_chime(positive: bool) -> void:
+	var chord := [392.00, 493.88, 587.33] if positive else [293.66, 261.63]
+	for f in chord:
+		_active_voices.append({
+			"freq": f,
+			"phase": 0.0,
+			"overtone_phase": 0.0,
+			"age": 0.0,
+			"duration": 0.9,
+			"gain": 0.14,
+			"kind": "chime",
+		})
+	last_played_frequency = chord[0]
+
+
+func play_wing_whoosh() -> void:
+	_active_voices.append({
+		"freq": 220.0,
+		"phase": 0.0,
+		"overtone_phase": 0.0,
+		"age": 0.0,
+		"duration": 0.45,
+		"gain": 0.12,
+		"kind": "whoosh",
+	})
 
 
 func play_whale_song() -> void:
@@ -88,10 +148,7 @@ func play_lore_awakened() -> void:
 
 
 func _process(_delta: float) -> void:
-	if _active_voices.is_empty():
-		return
 	if _player == null or not _player.playing:
-		# Clear voice queue cleanly when running headless
 		_active_voices.clear()
 		return
 	var pb := _player.get_stream_playback() as AudioStreamGeneratorPlayback
@@ -104,7 +161,14 @@ func _process(_delta: float) -> void:
 
 	var inv_sr := 1.0 / SAMPLE_RATE
 	for _i in range(frames):
-		var sample := 0.0
+		# Gentle breathing procedural ambient soundscape bed
+		var lfo := 0.55 + 0.45 * sin(_ambient_lfo_phase * TAU)
+		var pad := (sin(_ambient_phase_a * TAU) * 0.65 + sin(_ambient_phase_b * TAU) * 0.35) * lfo * _ambient_gain
+		_ambient_phase_a = fmod(_ambient_phase_a + _ambient_root_hz * inv_sr, 1.0)
+		_ambient_phase_b = fmod(_ambient_phase_b + _ambient_fifth_hz * inv_sr, 1.0)
+		_ambient_lfo_phase = fmod(_ambient_lfo_phase + 0.14 * inv_sr, 1.0)
+
+		var sample := pad
 		var idx := _active_voices.size() - 1
 		while idx >= 0:
 			var v: Dictionary = _active_voices[idx]
@@ -118,17 +182,24 @@ func _process(_delta: float) -> void:
 			var freq := float(v["freq"])
 			var phase := float(v["phase"])
 			var ophase := float(v["overtone_phase"])
+			var kind := str(v["kind"])
 			var env: float
-			if str(v["kind"]) == "whale":
+			if kind == "whale":
 				var attack := clampf(age / 0.65, 0.0, 1.0)
 				var release := clampf((dur - age) / 1.1, 0.0, 1.0)
 				env = attack * release
 				freq *= 1.0 + sin(age * 2.2) * 0.015
+				var bell := sin(phase * TAU) * 0.72 + sin(ophase * TAU) * 0.28
+				sample += bell * env * float(v["gain"])
+			elif kind == "whoosh":
+				_noise_seed = int((_noise_seed * 1103515245 + 12345) & 0x7fffffff)
+				var white := (float(_noise_seed) / 1073741824.0) - 1.0
+				env = sin(clampf(age / dur, 0.0, 1.0) * PI)
+				sample += (white * 0.35 + sin(phase * TAU) * 0.25) * env * float(v["gain"])
 			else:
 				env = exp(-age * 2.6)
-
-			var bell := sin(phase * TAU) * 0.72 + sin(ophase * TAU) * 0.28
-			sample += bell * env * float(v["gain"])
+				var bell := sin(phase * TAU) * 0.72 + sin(ophase * TAU) * 0.28
+				sample += bell * env * float(v["gain"])
 
 			v["phase"] = fmod(phase + freq * inv_sr, 1.0)
 			v["overtone_phase"] = fmod(ophase + (freq * 2.756) * inv_sr, 1.0)

@@ -22,36 +22,77 @@ var camera_yaw_offset: float = 0.0
 
 var _thermal_columns: Array[Dictionary] = []
 var _wings_root: Node3D
+var _wing_unfold: float = 0.0
+var _player_rig: StylizedCharacterBuilder
 var _active_thermal_id: String = ""
 
 
 func _ready() -> void:
+	_build_player_character_rig()
 	_build_solar_glider_wings()
+
+
+func _build_player_character_rig() -> void:
+	var old_body := get_node_or_null("BodyMesh")
+	if old_body != null and old_body is Node3D:
+		old_body.visible = false
+	_player_rig = StylizedCharacterBuilder.new()
+	_player_rig.name = "CourierCharacterRig"
+	_player_rig.position = Vector3(0.0, -0.8, 0.0)
+	add_child(_player_rig)
+	_player_rig.build_character("wind_weavers", true, 0.0)
 
 
 func _build_solar_glider_wings() -> void:
 	_wings_root = Node3D.new()
 	_wings_root.name = "SolarGliderWings"
-	_wings_root.position = Vector3(0.0, 0.45, 0.2)
+	_wings_root.position = Vector3(0.0, 0.45, 0.18)
+	_wings_root.scale = Vector3(0.05, 0.05, 0.05)
 	_wings_root.visible = false
 	add_child(_wings_root)
 
-	var wing_mat := StandardMaterial3D.new()
-	wing_mat.albedo_color = Color(0.98, 0.78, 0.28, 0.92)
-	wing_mat.emission_enabled = true
-	wing_mat.emission = Color(0.85, 0.62, 0.16, 1.0)
-	wing_mat.emission_energy_multiplier = 0.45
-	wing_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	var silk_mat := StandardMaterial3D.new()
+	silk_mat.albedo_color = Color(0.98, 0.80, 0.28, 0.86)
+	silk_mat.emission_enabled = true
+	silk_mat.emission = Color(0.92, 0.66, 0.18, 1.0)
+	silk_mat.emission_energy_multiplier = 0.55
+	silk_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+
+	var spar_mat := StandardMaterial3D.new()
+	spar_mat.albedo_color = Color(0.42, 0.30, 0.20, 1.0)
 
 	for side in [-1.0, 1.0]:
+		# Main swept kelp-silk photovoltaic wing panel
 		var wing := MeshInstance3D.new()
 		var box := BoxMesh.new()
-		box.size = Vector3(1.9, 0.08, 0.85)
+		box.size = Vector3(2.15, 0.06, 0.92)
 		wing.mesh = box
-		wing.material_override = wing_mat
-		wing.position = Vector3(side * 1.15, 0.0, 0.0)
-		wing.rotation_degrees = Vector3(0.0, -side * 12.0, side * 8.0)
+		wing.material_override = silk_mat
+		wing.position = Vector3(side * 1.22, 0.0, 0.06)
+		wing.rotation_degrees = Vector3(0.0, -side * 14.0, side * 7.0)
 		_wings_root.add_child(wing)
+
+		# Leading-edge Sky-Mangrove spar
+		var spar := MeshInstance3D.new()
+		var cyl := CylinderMesh.new()
+		cyl.top_radius = 0.04
+		cyl.bottom_radius = 0.05
+		cyl.height = 2.3
+		spar.mesh = cyl
+		spar.material_override = spar_mat
+		spar.position = Vector3(side * 1.18, 0.04, -0.34)
+		spar.rotation_degrees = Vector3(0.0, -side * 14.0, 90.0 + side * 7.0)
+		_wings_root.add_child(spar)
+
+		# Wingtip stabilizer feather
+		var tip := MeshInstance3D.new()
+		var tip_box := BoxMesh.new()
+		tip_box.size = Vector3(0.65, 0.05, 0.45)
+		tip.mesh = tip_box
+		tip.material_override = silk_mat
+		tip.position = Vector3(side * 2.42, 0.18, 0.24)
+		tip.rotation_degrees = Vector3(0.0, -side * 24.0, side * 18.0)
+		_wings_root.add_child(tip)
 
 
 func register_thermal_column(thermal_id: String, origin: Vector3, radius: float = 3.5, lift_speed: float = 9.5, top_y: float = 24.0) -> void:
@@ -102,8 +143,8 @@ func _set_gliding(enabled: bool) -> void:
 	if is_gliding == enabled:
 		return
 	is_gliding = enabled
-	if _wings_root != null:
-		_wings_root.visible = is_gliding
+	if _wings_root != null and is_gliding:
+		_wings_root.visible = true
 	glide_state_changed.emit(is_gliding)
 
 
@@ -155,9 +196,25 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
+	var bank := 0.0
 	if move_vec.length_squared() > 0.05:
 		var target_yaw := atan2(-move_vec.x, -move_vec.z)
+		var yaw_diff := angle_difference(rotation.y, target_yaw)
+		bank = clampf(yaw_diff * 0.45, -0.35, 0.35)
 		rotation.y = lerp_angle(rotation.y, target_yaw, turn_speed * delta)
+
+	# Smoothly unfold/fold Solar-Glider Wings and animate Courier character rig
+	var target_unfold := 1.0 if is_gliding else 0.0
+	_wing_unfold = lerpf(_wing_unfold, target_unfold, clampf(delta * 8.5, 0.0, 1.0))
+	if _wings_root != null:
+		_wings_root.visible = _wing_unfold > 0.04
+		var s := maxf(0.05, _wing_unfold)
+		_wings_root.scale = Vector3(s, 0.6 + 0.4 * s, s)
+		_wings_root.rotation.z = lerpf(_wings_root.rotation.z, bank, clampf(delta * 6.0, 0.0, 1.0))
+
+	if _player_rig != null:
+		var flat_speed := Vector2(velocity.x, velocity.z).length()
+		_player_rig.set_motion_state(flat_speed / maxf(move_speed, 1.0), is_gliding, bank)
 
 
 func _sample_thermal_lift() -> float:

@@ -106,8 +106,9 @@ func load_outer_location(
 		var dlg_id := str(dialogue_by_npc.get(nid, ""))
 		var npc_node := _add_interactable(
 			_active_stage, pos, "npc", nid,
-			"%s [Talk]" % nname, npc_mesh, npc_mat, 1.1, dlg_id, 2.1
+			"%s [Talk]" % nname, npc_mesh, npc_mat, 1.1, dlg_id, 2.25
 		)
+		npc_node.attach_character_rig(str(npc.get("faction_id", "reef_keepers")), float(n_idx) * 0.85)
 		_npc_interactables[nid] = npc_node
 		n_idx += 1
 	spawned_npc_count = n_idx

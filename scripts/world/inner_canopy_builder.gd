@@ -25,6 +25,8 @@ var _zone_spawns: Dictionary = {
 var _kelp_materials: Array[ShaderMaterial] = []
 var _npc_interactables: Dictionary = {}
 var _whale_root: Node3D
+var _skiff_root: Node3D
+var _thermal_rings: Array[MeshInstance3D] = []
 var _whale_surfaced: bool = false
 var _whale_target_y: float = -18.0
 var _echo_holo_mesh: MeshInstance3D
@@ -39,18 +41,34 @@ func _ready() -> void:
 	_build_sunken_atrium()
 	_build_archive_whale()
 	_build_mycelium_sky_bridges()
+	_build_moored_reef_skiff()
+	_build_thermal_updraft_rings()
 
 
 func _process(delta: float) -> void:
+	var t := float(Time.get_ticks_msec()) * 0.001
 	if _echo_holo_mesh != null:
 		_echo_holo_mesh.rotate_y(delta * 0.75)
-		_echo_holo_mesh.position.y = 2.6 + sin(Time.get_ticks_msec() * 0.0025) * 0.25
+		_echo_holo_mesh.position.y = 2.6 + sin(t * 2.5) * 0.25
 
 	if _whale_root != null:
 		var target_pos := _whale_target_y
 		if _whale_surfaced:
-			target_pos += sin(Time.get_ticks_msec() * 0.0014) * 0.28
+			target_pos += sin(t * 1.4) * 0.28
 		_whale_root.position.y = lerpf(_whale_root.position.y, target_pos, clampf(delta * 1.4, 0.0, 1.0))
+
+	if _skiff_root != null:
+		_skiff_root.position.y = -0.15 + sin(t * 1.8) * 0.14
+		_skiff_root.rotation.z = sin(t * 1.3) * 0.06
+		_skiff_root.rotation.x = cos(t * 1.1) * 0.04
+
+	for i in range(_thermal_rings.size()):
+		var ring := _thermal_rings[i]
+		if ring != null:
+			var cycle := fmod(t * 2.4 + float(i) * 1.6, 16.0)
+			ring.position.y = 1.2 + cycle
+			var s := 0.85 + sin((cycle / 16.0) * PI) * 0.45
+			ring.scale = Vector3(s, 1.0, s)
 
 
 func get_spawn_position(location_id: String) -> Vector3:
@@ -172,14 +190,15 @@ func _build_mangrove_terrace() -> void:
 		crown.height = 3.2
 		_add_static_mesh(root, tp + Vector3(0.0, 4.6, 0.0), crown, canopy_mat, false)
 
-	# Elder Sable NPC Interactable
+	# Elder Sable NPC Interactable (Reef Keepers articulated rig)
 	var npc_mesh := CapsuleMesh.new()
 	npc_mesh.radius = 0.45
 	npc_mesh.height = 1.7
-	_add_interactable(
+	var sable_node := _add_interactable(
 		root, Vector3(0.0, 0.95, -4.2), "npc", "elder_sable",
-		"Elder Sable [Talk]", npc_mesh, npc_sable_mat, 1.1, "sable_terrace_chat", 2.0
+		"Elder Sable [Talk]", npc_mesh, npc_sable_mat, 1.1, "sable_terrace_chat", 2.25
 	)
+	sable_node.attach_character_rig("reef_keepers", 0.2)
 
 	# Buoy Seven Lore Clue (Diver's Rhyme)
 	var buoy_mesh := CylinderMesh.new()
@@ -256,14 +275,15 @@ func _build_glass_spire_rooftops() -> void:
 		"Bronze Chime [Note-E]", chime_mesh, chime_mat, 1.2, "tuning_fork_chime", 2.2
 	)
 
-	# Lin Maris NPC Interactable
+	# Lin Maris NPC Interactable (Sun-Salvage Artificers articulated rig)
 	var npc_mesh := CapsuleMesh.new()
 	npc_mesh.radius = 0.45
 	npc_mesh.height = 1.7
-	_add_interactable(
+	var lin_node := _add_interactable(
 		root, Vector3(4.5, 1.3, 1.5), "npc", "artificer_lin",
-		"Lin Maris [Talk]", npc_mesh, lin_mat, 1.1, "lin_rooftop_workshop", 2.0
+		"Lin Maris [Talk]", npc_mesh, lin_mat, 1.1, "lin_rooftop_workshop", 2.25
 	)
+	lin_node.attach_character_rig("salvage_guild", 1.1)
 
 	# Return Glider Portal -> Mangrove Terrace
 	var pad := BoxMesh.new()
@@ -327,14 +347,15 @@ func _build_luminous_kelp_reef() -> void:
 		"Driftwood Marker [Read Warning]", sign_mesh, _make_toon_mat(Color(0.54, 0.40, 0.26, 1.0)), 1.1, "", 1.8
 	)
 
-	# Botanist Mira Chen NPC
+	# Botanist Mira Chen NPC (Reef Keepers articulated rig)
 	var npc_mesh := CapsuleMesh.new()
 	npc_mesh.radius = 0.45
 	npc_mesh.height = 1.7
-	_add_interactable(
+	var mira_node := _add_interactable(
 		root, Vector3(2.8, 0.95, 2.6), "npc", "botanist_mira_chen",
-		"Botanist Mira Chen [Talk]", npc_mesh, mira_mat, 1.1, "mira_kelp_nursery_talk", 2.0
+		"Botanist Mira Chen [Talk]", npc_mesh, mira_mat, 1.1, "mira_kelp_nursery_talk", 2.25
 	)
+	mira_node.attach_character_rig("reef_keepers", 2.4)
 
 	# Return Portal -> Mangrove Terrace
 	var pad := BoxMesh.new()
@@ -377,7 +398,7 @@ func _build_sunken_atrium() -> void:
 	holo_mesh.size = Vector3(1.8, 2.2, 1.8)
 	var echo_node := _add_interactable(
 		root, Vector3(0.0, 2.6, -2.5), "npc", "echo_seven",
-		"Archive Node Echo-Seven [Parley]", holo_mesh, holo_mat, 1.5, "echo_seven_atrium_parley", 2.0
+		"Archive Node Echo-Seven [Parley]", holo_mesh, holo_mat, 1.5, "echo_seven_atrium_parley", 2.2
 	)
 	_echo_holo_mesh = echo_node.get_child(0) as MeshInstance3D
 
@@ -417,6 +438,12 @@ func _build_archive_whale() -> void:
 	body_mesh.height = 22.0
 	_add_static_mesh(_whale_root, Vector3.ZERO, body_mesh, hull_mat, true, Vector3(90.0, 30.0, 0.0))
 
+	# Swept pectoral hydro-fins & tail fluke
+	var fin := BoxMesh.new()
+	fin.size = Vector3(5.8, 0.45, 2.2)
+	_add_static_mesh(_whale_root, Vector3(-5.2, -0.6, 1.8), fin, hull_mat, false, Vector3(8.0, 42.0, -14.0))
+	_add_static_mesh(_whale_root, Vector3(5.2, -0.6, -1.8), fin, hull_mat, false, Vector3(-8.0, 18.0, 14.0))
+
 	# Coral-encrusted dorsal spine ridge
 	var ridge := BoxMesh.new()
 	ridge.size = Vector3(1.6, 1.4, 12.0)
@@ -434,7 +461,7 @@ func _build_archive_whale() -> void:
 
 
 # ==============================================================================
-# 6. SUSPENDED MYCELIUM SKY-BRIDGES (Visual Solarpunk Landmarks)
+# 6. SUSPENDED MYCELIUM SKY-BRIDGES & ANIMATED SOLARPUNK LANDMARKS
 # ==============================================================================
 func _build_mycelium_sky_bridges() -> void:
 	var bridge_mat := _make_toon_mat(Color(0.76, 0.68, 0.44, 1.0), Color(0.95, 0.98, 0.74, 1.0), 0.5)
@@ -443,3 +470,62 @@ func _build_mycelium_sky_bridges() -> void:
 	cable.bottom_radius = 0.16
 	cable.height = 36.0
 	_add_static_mesh(self, Vector3(0.0, 7.2, -18.0), cable, bridge_mat, false, Vector3(68.0, 0.0, 0.0))
+
+
+func _build_moored_reef_skiff() -> void:
+	_skiff_root = Node3D.new()
+	_skiff_root.name = "MooredReefSkiff"
+	_skiff_root.position = Vector3(-13.8, -0.15, -1.0)
+	add_child(_skiff_root)
+
+	var hull_mat := _make_toon_mat(Color(0.84, 0.76, 0.62, 1.0), Color(0.98, 0.96, 0.86, 1.0), 0.45)
+	var sail_mat := StandardMaterial3D.new()
+	sail_mat.albedo_color = Color(0.24, 0.86, 0.74, 0.88)
+	sail_mat.emission_enabled = true
+	sail_mat.emission = Color(0.16, 0.72, 0.62, 1.0)
+	sail_mat.emission_energy_multiplier = 0.35
+	sail_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+
+	var hull := CapsuleMesh.new()
+	hull.radius = 0.95
+	hull.height = 4.6
+	_add_static_mesh(_skiff_root, Vector3.ZERO, hull, hull_mat, false, Vector3(90.0, 15.0, 0.0))
+
+	var outrigger := CylinderMesh.new()
+	outrigger.top_radius = 0.24
+	outrigger.bottom_radius = 0.24
+	outrigger.height = 3.8
+	_add_static_mesh(_skiff_root, Vector3(-1.85, -0.2, 0.0), outrigger, hull_mat, false, Vector3(90.0, 15.0, 0.0))
+
+	var mast := CylinderMesh.new()
+	mast.top_radius = 0.08
+	mast.bottom_radius = 0.12
+	mast.height = 4.4
+	_add_static_mesh(_skiff_root, Vector3(0.0, 2.2, 0.0), mast, _make_toon_mat(Color(0.46, 0.32, 0.20, 1.0)), false)
+
+	var sail := PrismMesh.new()
+	sail.size = Vector3(0.14, 3.4, 2.5)
+	_add_static_mesh(_skiff_root, Vector3(0.0, 2.5, 0.75), sail, sail_mat, false, Vector3(0.0, 15.0, 0.0))
+
+
+func _build_thermal_updraft_rings() -> void:
+	var ring_mat := StandardMaterial3D.new()
+	ring_mat.albedo_color = Color(1.0, 0.92, 0.54, 0.45)
+	ring_mat.emission_enabled = true
+	ring_mat.emission = Color(1.0, 0.86, 0.36, 1.0)
+	ring_mat.emission_energy_multiplier = 0.95
+	ring_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+
+	var ring_mesh := TorusMesh.new()
+	ring_mesh.inner_radius = 3.2
+	ring_mesh.outer_radius = 3.45
+
+	_thermal_rings.clear()
+	for i in range(4):
+		var mi := MeshInstance3D.new()
+		mi.name = "ThermalRing_%d" % i
+		mi.mesh = ring_mesh
+		mi.material_override = ring_mat
+		mi.position = Vector3(0.0, 2.0 + float(i) * 4.0, -18.0)
+		add_child(mi)
+		_thermal_rings.append(mi)

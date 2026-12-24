@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scripts/game_main.gd" id="1_main"]
 [ext_resource type="Script" path="res://scripts/player/canopy_player_controller.gd" id="2_player"]
 [ext_resource type="Shader" path="res://addons/chronicle_engine/shaders/stylized_world.gdshader" id="3_world_shader"]
-[ext_resource type="Shader" path="res://addons/chronicle_engine/shaders/stylized_water.gdshader" id="4_water_shader"]
+[ext_resource type="Shader" path="res://shaders/pelagic_water.gdshader" id="4_water_shader"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -31,15 +31,19 @@ radius = 12.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_water"]
 shader = ExtResource("4_water_shader")
-shader_parameter/shallow_color = Color(0.18, 0.80, 0.72, 0.90)
-shader_parameter/deep_color = Color(0.04, 0.36, 0.42, 0.98)
-shader_parameter/wave_speed = 0.7
-shader_parameter/wave_height = 0.08
+shader_parameter/shallow_color = Color(0.14, 0.84, 0.76, 0.9)
+shader_parameter/deep_color = Color(0.03, 0.3, 0.42, 0.98)
+shader_parameter/foam_color = Color(0.92, 0.99, 0.97, 1)
+shader_parameter/blight_color = Color(0.58, 0.22, 0.82, 0.95)
+shader_parameter/wave_speed = 0.85
+shader_parameter/wave_height = 0.14
+shader_parameter/reef_vitality = 0.65
+shader_parameter/blight_intensity = 0.0
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_water"]
-size = Vector2(90, 90)
-subdivide_width = 16
-subdivide_depth = 16
+size = Vector2(240, 240)
+subdivide_width = 32
+subdivide_depth = 32
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
 radius = 0.4

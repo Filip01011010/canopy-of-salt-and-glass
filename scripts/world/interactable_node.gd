@@ -12,6 +12,7 @@ signal interacted(interactable: CanopyInteractable)
 
 var _label: Label3D
 var _visual_mesh: MeshInstance3D
+var _character_rig: StylizedCharacterBuilder
 var _base_y: float = 0.0
 var _pulse_timer: float = 0.0
 
@@ -31,10 +32,11 @@ func configure(
 	display_name = p_display_name
 	aux_id = p_aux_id
 
-	_visual_mesh = MeshInstance3D.new()
-	_visual_mesh.mesh = p_mesh
-	_visual_mesh.material_override = p_material
-	add_child(_visual_mesh)
+	if p_mesh != null:
+		_visual_mesh = MeshInstance3D.new()
+		_visual_mesh.mesh = p_mesh
+		_visual_mesh.material_override = p_material
+		add_child(_visual_mesh)
 
 	var col := CollisionShape3D.new()
 	col.shape = p_shape
@@ -50,18 +52,29 @@ func configure(
 	add_child(_label)
 
 
+func attach_character_rig(faction_id: String, seed_offset: float = 0.0) -> void:
+	if _visual_mesh != null:
+		_visual_mesh.visible = false
+	_character_rig = StylizedCharacterBuilder.new()
+	_character_rig.name = "CharacterRig"
+	_character_rig.position = Vector3(0.0, -0.85, 0.0)
+	add_child(_character_rig)
+	_character_rig.build_character(faction_id, false, seed_offset)
+
+
 func _ready() -> void:
 	_base_y = position.y
 
 
 func _process(delta: float) -> void:
+	var target_node: Node3D = _character_rig if _character_rig != null else _visual_mesh
 	if _pulse_timer > 0.0:
 		_pulse_timer = maxf(0.0, _pulse_timer - delta)
-		if _visual_mesh != null:
-			var s := 1.0 + sin(_pulse_timer * 14.0) * 0.14
-			_visual_mesh.scale = Vector3.ONE * s
-	elif _visual_mesh != null and _visual_mesh.scale != Vector3.ONE:
-		_visual_mesh.scale = Vector3.ONE
+		if target_node != null:
+			var s := 1.0 + sin(_pulse_timer * 14.0) * 0.12
+			target_node.scale = Vector3.ONE * s
+	elif target_node != null and target_node.scale != Vector3.ONE:
+		target_node.scale = Vector3.ONE
 
 
 func on_player_interact() -> void:
@@ -72,3 +85,5 @@ func on_player_interact() -> void:
 func set_label_color(col: Color) -> void:
 	if _label != null:
 		_label.modulate = col
+	if _character_rig != null:
+		_character_rig.set_posture_gem_color(col)
