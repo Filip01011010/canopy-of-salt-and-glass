@@ -303,10 +303,86 @@ func _run() -> void:
 			if synth.active_music_mood != "blight_tension":
 				failures.append("Expected blight_tension music mood under kelp blight")
 
+		# 19. Verify PlayerSkillsAndEquipment (5 Branches / 20 Skills / 13 Gear Items), Live Physics Modifiers & Save/Load Persistence
+		var prog: PlayerSkillsAndEquipment = inst.get_node_or_null("PlayerSkillsAndEquipment") as PlayerSkillsAndEquipment
+		if prog == null or prog.skill_branches.size() < 5 or prog.skills_by_id.size() < 20 or prog.equippable_items.size() < 13:
+			failures.append("PlayerSkillsAndEquipment database incomplete (branches=%d, skills=%d, items=%d)" % [
+				prog.skill_branches.size() if prog != null else 0,
+				prog.skills_by_id.size() if prog != null else 0,
+				prog.equippable_items.size() if prog != null else 0,
+			])
+		else:
+			for _i in range(5):
+				prog.award_xp_for_source("TUNE_CHIME")
+			var u1 := prog.unlock_skill("sk_thermal_mastery")
+			var u2 := prog.unlock_skill("sk_solar_glide_efficiency")
+			if not u1 or not u2:
+				failures.append("Failed to unlock Wind-Weaver skill chain (u1=%s, u2=%s, sp=%d)" % [str(u1), str(u2), prog.get_available_skill_points()])
+			if not ("thermal_glider_harness" in inst.player_inventory):
+				inst.player_inventory.append("thermal_glider_harness")
+			var eq_ok := prog.equip_item("thermal_glider_harness", inst.player_inventory)
+			if not eq_ok or player.glide_speed <= player.base_glide_speed + 2.5 or player.thermal_lift_multiplier <= 1.4:
+				failures.append("Expected skills + thermal_glider_harness to boost live glide_speed (%.2f vs %.2f) and thermal_lift_multiplier (%.2f)" % [
+					player.glide_speed, player.base_glide_speed, player.thermal_lift_multiplier
+				])
+			if save_mgr != null:
+				var ok_s2: bool = save_mgr.save_to_slot(2, "Mangrove Terrace", inst.live_world_vars, inst.live_discovered_lore.size(), prog.to_dict())
+				prog.reset_progression()
+				var l2: Dictionary = save_mgr.load_from_slot(2)
+				var pdict: Dictionary = l2.get("progression", {})
+				prog.from_dict(pdict)
+				if not ok_s2 or not prog.has_skill("sk_solar_glide_efficiency") or str(prog.equipped_by_slot.get("traversal_wing", "")) != "thermal_glider_harness":
+					failures.append("SaveSlotManager failed to persist & restore player skills and equipment loadout: %s" % str(pdict))
+
+		# 20. Verify EnvironmentWeatherDirector (6 Player-Action-Reactive Weather States)
+		var wdir: EnvironmentWeatherDirector = inst.get_node_or_null("EnvironmentWeatherDirector") as EnvironmentWeatherDirector
+		if wdir == null:
+			failures.append("EnvironmentWeatherDirector missing from GameMain")
+		else:
+			var w1 := wdir.update_weather("inner_canopy", "midday_zenith", {"reef_health": 40, "kelp_blight_active": false, "syndicate_pressure": 50}, inst.world_env, inst.water_plane, Vector3.ZERO)
+			var w2 := wdir.update_weather("inner_canopy", "midday_zenith", {"reef_health": 40, "kelp_blight_active": true, "syndicate_pressure": 50}, inst.world_env, inst.water_plane, Vector3.ZERO)
+			var w3 := wdir.update_weather("inner_canopy", "twilight_glow", {"reef_health": 80, "kelp_blight_active": false, "syndicate_pressure": 40}, inst.world_env, inst.water_plane, Vector3.ZERO)
+			var w4 := wdir.update_weather("halite_caldera", "midday_zenith", {"reef_health": 60, "kelp_blight_active": false, "syndicate_pressure": 80}, inst.world_env, inst.water_plane, Vector3.ZERO)
+			if w1 != "monsoon_rain" or w2 != "violet_spore_mist" or w3 != "bioluminescent_calm" or w4 != "salt_haze_squall":
+				failures.append("Unexpected weather transitions: w1=%s w2=%s w3=%s w4=%s" % [w1, w2, w3, w4])
+
+		# 21. Verify NpcRelationGraphView (2D Social Relations Web + Plot-Twist Secret Edge Reveal)
+		inst.call(&"_on_hud_journal_requested", "relations")
+		var rgraph: NpcRelationGraphView = hud_ctrl.last_relation_graph
+		if rgraph == null or rgraph.get_visible_edge_count() < 15:
+			failures.append("Expected NpcRelationGraphView to render >= 15 social edges")
+		else:
+			rgraph.configure_graph(runtime.cartridge_preview, inst.live_npc_stats, [], director, false)
+			var hidden_before := rgraph.has_visible_edge("elder_sable", "echo_seven")
+			rgraph.configure_graph(runtime.cartridge_preview, inst.live_npc_stats, ["twist_sable_echo_symbiosis"], director, true)
+			var visible_after := rgraph.has_visible_edge("elder_sable", "echo_seven")
+			if hidden_before or not visible_after:
+				failures.append("Expected secret_ally edge elder_sable<->echo_seven hidden before twist (%s) and revealed after (%s)" % [str(hidden_before), str(visible_after)])
+		hud_ctrl.close_drawer()
+
+		# 22. Verify Bespoke Main Story Gear Reward + Dynamic World Event + Equipped Tool World Action
+		inst.call(&"_travel_to_location", "mangrove_terrace", {})
+		var avail_st: Array = runtime.available_storylets()
+		var has_monsoon_evt := false
+		for st in avail_st:
+			if typeof(st) == TYPE_DICTIONARY and str(st.get("id", "")) == "evt_monsoon_canopy_rally":
+				has_monsoon_evt = true
+		if not has_monsoon_evt:
+			failures.append("Expected dynamic world event evt_monsoon_canopy_rally to unlock when reef_health <= 45")
+		inst.call(&"_on_hud_storylet_selected", "mq_01_tea_beneath_canopy", "mq01_press_salvage_question")
+		if not ("opti_decryptor_lens" in inst.player_inventory):
+			failures.append("Expected bespoke Main Quest choice mq01_press_salvage_question to grant opti_decryptor_lens")
+		if prog != null and str(prog.equipped_by_slot.get("salvage_utility", "")) != "opti_decryptor_lens":
+			failures.append("Expected opti_decryptor_lens (Tier 2) to auto-equip into salvage_utility slot, got %s" % str(prog.equipped_by_slot.get("salvage_utility", "")))
+		var pre_tool_xp := prog.total_xp if prog != null else 0
+		inst.call(&"_on_hud_tool_action_requested", "DECRYPT_PRISM", "opti_decryptor_lens")
+		if prog != null and prog.total_xp <= pre_tool_xp:
+			failures.append("Expected Equipped Tool Action DECRYPT_PRISM to award XP (%d -> %d)" % [pre_tool_xp, prog.total_xp])
+
 		inst.queue_free()
 
 	if failures.is_empty():
-		print("[Canopy of Salt & Glass | Godot 4.7.2 + LIVE RUST] ALL 18 RELEASE-GRADE TESTS PASSED!")
+		print("[Canopy of Salt & Glass | Godot 4.7.2 + LIVE RUST] ALL 22 RELEASE-GRADE TESTS PASSED!")
 		quit(0)
 	else:
 		for f in failures:

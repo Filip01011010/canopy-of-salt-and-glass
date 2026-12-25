@@ -30,7 +30,7 @@ func has_any_save() -> bool:
 	return false
 
 
-func save_to_slot(slot_index: int, location_name: String, world_vars: Dictionary, lore_count: int) -> bool:
+func save_to_slot(slot_index: int, location_name: String, world_vars: Dictionary, lore_count: int, progression_data: Dictionary = {}) -> bool:
 	var save_json := ChronicleRuntime.export_save_json()
 	if save_json.length() < 10:
 		return false
@@ -49,6 +49,7 @@ func save_to_slot(slot_index: int, location_name: String, world_vars: Dictionary
 		"reef_health": int(world_vars.get("reef_health", 65)),
 		"lore_count": lore_count,
 		"saved_at": Time.get_datetime_string_from_system(false, true),
+		"progression": progression_data,
 	}
 	var mf := FileAccess.open(get_meta_path(slot_index), FileAccess.WRITE)
 	if mf != null:
@@ -73,7 +74,8 @@ func load_from_slot(slot_index: int) -> Dictionary:
 	var loc := "mangrove_terrace"
 	if typeof(parsed) == TYPE_DICTIONARY:
 		loc = str(parsed.get("current_location", "mangrove_terrace"))
-	return {"ok": true, "location_id": loc}
+	var summary := get_slot_summary(slot_index)
+	return {"ok": true, "location_id": loc, "progression": summary.get("progression", {})}
 
 
 func load_autosave() -> Dictionary:

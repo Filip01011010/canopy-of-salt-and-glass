@@ -17,8 +17,10 @@ static func populate_journal_tabs(
 	live_npc_stats: Dictionary,
 	live_world_vars: Dictionary,
 	director: ReactiveWorldDirector,
-	cartridge: Dictionary
-) -> void:
+	cartridge: Dictionary,
+	revealed_twists: Array = [],
+	reveal_ripple_weights: bool = false
+) -> NpcRelationGraphView:
 	# Tab Selector Strip
 	var tabs := HBoxContainer.new()
 	tabs.add_theme_constant_override(&"separation", 6)
@@ -28,6 +30,7 @@ static func populate_journal_tabs(
 		{"id": "quests", "label": "Quests (%d)" % quests_state.size()},
 		{"id": "lore", "label": "Lore Board (%d)" % discovered_lore.size()},
 		{"id": "roster", "label": "42-NPC Roster"},
+		{"id": "relations", "label": "Relations Web"},
 	]:
 		var btn := Button.new()
 		var tid := str(tab_def["id"])
@@ -38,10 +41,23 @@ static func populate_journal_tabs(
 	match active_tab:
 		"lore":
 			_build_lore_deduction_board(container, discovered_lore, cartridge)
+			return null
 		"roster":
 			_build_npc_roster(container, live_npc_stats, director)
+			return null
+		"relations":
+			var hdr := Label.new()
+			hdr.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			hdr.text = "Social Relations & 2-Hop Rumor Ripple Web (Revealed Twists: %d)\nTap any NPC node to inspect live posture & ripple pathways." % revealed_twists.size()
+			container.add_child(hdr)
+			var graph := NpcRelationGraphView.new()
+			graph.name = "NpcRelationGraphView"
+			container.add_child(graph)
+			graph.configure_graph(cartridge, live_npc_stats, revealed_twists, director, reveal_ripple_weights)
+			return graph
 		_:
 			_build_quests_tab(container, quests_state, live_world_vars, cartridge)
+			return null
 
 
 static func _build_quests_tab(container: VBoxContainer, quests_state: Dictionary, live_world_vars: Dictionary, cartridge: Dictionary) -> void:

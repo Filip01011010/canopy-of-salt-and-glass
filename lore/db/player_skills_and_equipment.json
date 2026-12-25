@@ -1,0 +1,341 @@
+{
+  "schema_version": "3.0.0",
+  "world_id": "canopy_of_salt_and_glass",
+  "xp_sources": {
+    "TUNE_CHIME": { "xp": 20, "branch": "branch_acoustics" },
+    "PLAY_GLASS_HARP": { "xp": 25, "branch": "branch_acoustics" },
+    "DEPLOY_BUOY": { "xp": 20, "branch": "branch_acoustics" },
+    "PLANT_CORAL": { "xp": 25, "branch": "branch_reef_ecology" },
+    "INJECT_SPORE": { "xp": 25, "branch": "branch_reef_ecology" },
+    "BUFFER_BRINE": { "xp": 25, "branch": "branch_reef_ecology" },
+    "HARVEST_KELP": { "xp": 15, "branch": "branch_reef_ecology" },
+    "GLIDE_THERMAL": { "xp": 20, "branch": "branch_aero_gliding" },
+    "ALIGN_MIRROR": { "xp": 25, "branch": "branch_deep_salvage" },
+    "DIVE_SALVAGE": { "xp": 25, "branch": "branch_deep_salvage" },
+    "DECRYPT_PRISM": { "xp": 30, "branch": "branch_deep_salvage" },
+    "RECALIBRATE_DRONE": { "xp": 30, "branch": "branch_deep_salvage" },
+    "PULSE_STROBE": { "xp": 20, "branch": "branch_deep_salvage" },
+    "SEAL_VENT": { "xp": 25, "branch": "branch_deep_salvage" },
+    "GIVE_GIFT": { "xp": 20, "branch": "branch_diplomacy" },
+    "DISCOVER_LORE": { "xp": 35, "branch": "branch_diplomacy" },
+    "COMPLETE_QUEST": { "xp": 60, "branch": "branch_diplomacy" },
+    "RESOLVE_ENCOUNTER": { "xp": 45, "branch": "branch_acoustics" }
+  },
+  "xp_per_skill_point": 80,
+  "skill_branches": [
+    {
+      "id": "branch_aero_gliding",
+      "name": "Wind-Weaver Aerodynamics",
+      "faction_affinity": "wind_weavers",
+      "skills": [
+        {
+          "id": "sk_thermal_mastery",
+          "name": "Thermal Chimney Mastery",
+          "tier": 1,
+          "cost": 1,
+          "prerequisite": null,
+          "description": "Catch sunlit updrafts with +25% vertical climb speed across vertical skyscraper crowns.",
+          "modifiers": { "thermal_lift_mult": 1.25 }
+        },
+        {
+          "id": "sk_solar_glide_efficiency",
+          "name": "Kelp-Silk Glide Trim",
+          "tier": 2,
+          "cost": 1,
+          "prerequisite": "sk_thermal_mastery",
+          "description": "Reduces solar-wing sink rate by 35% and adds +2.0 m/s forward glide velocity.",
+          "modifiers": { "glide_speed_bonus": 2.0, "glide_sink_mult": 0.65 }
+        },
+        {
+          "id": "sk_skiff_hydrofoil_trim",
+          "name": "Outrigger Hydrofoil Trim",
+          "tier": 3,
+          "cost": 1,
+          "prerequisite": "sk_solar_glide_efficiency",
+          "description": "Channels tidal currents cleanly under the Coral-Crete Skiff (+3.0 m/s sailing speed).",
+          "modifiers": { "skiff_speed_bonus": 3.0 }
+        },
+        {
+          "id": "sk_stratosphere_soaring",
+          "name": "Stratosphere Shear Rider",
+          "tier": 4,
+          "cost": 2,
+          "prerequisite": "sk_skiff_hydrofoil_trim",
+          "description": "Effortlessly stabilizes flight during Salt-Haze Squalls and Monsoon Gales (+2.5 m/s glide).",
+          "modifiers": { "glide_speed_bonus": 2.5, "storm_stability": 1.0 }
+        }
+      ]
+    },
+    {
+      "id": "branch_acoustics",
+      "name": "Tide-Choir Acoustics",
+      "faction_affinity": "tide_choir",
+      "skills": [
+        {
+          "id": "sk_harmonic_ear",
+          "name": "Harmonic Ear",
+          "tier": 1,
+          "cost": 1,
+          "prerequisite": null,
+          "description": "Sharpens acoustic perception; highlights resonant intervals and widens bronze chime rings.",
+          "modifiers": { "chime_ring_scale": 1.35 }
+        },
+        {
+          "id": "sk_cetacean_fluency",
+          "name": "Cetacean Song Fluency",
+          "tier": 2,
+          "cost": 1,
+          "prerequisite": "sk_harmonic_ear",
+          "description": "Deepens harmonic resonance with Archive Whales and Tide Choir listeners (+15% acoustic XP).",
+          "modifiers": { "acoustic_xp_mult": 1.15 }
+        },
+        {
+          "id": "sk_resonant_cascade",
+          "name": "Resonant Cascade",
+          "tier": 3,
+          "cost": 1,
+          "prerequisite": "sk_cetacean_fluency",
+          "description": "Striking chimes or glass harps calms nearby fauna and boosts non-lethal encounter pacification.",
+          "modifiers": { "encounter_bonus_drop": 1.0 }
+        },
+        {
+          "id": "sk_counterphase_mastery",
+          "name": "Counter-Phase Purifier",
+          "tier": 4,
+          "cost": 2,
+          "prerequisite": "sk_resonant_cascade",
+          "description": "Amplifies Counter-Phase cleansing to dissolve Violet Blight faster and restore calm weather.",
+          "modifiers": { "blight_cleanse_power": 2.0 }
+        }
+      ]
+    },
+    {
+      "id": "branch_reef_ecology",
+      "name": "Reef-Keeper Stewardship",
+      "faction_affinity": "reef_keepers",
+      "skills": [
+        {
+          "id": "sk_gentle_harvest",
+          "name": "Ethical Kelp Shearing",
+          "tier": 1,
+          "cost": 1,
+          "prerequisite": null,
+          "description": "Harvesting luminous kelp preserves lantern-ray beds and yields bonus crafting gel.",
+          "modifiers": { "harvest_yield_bonus": 1.0 }
+        },
+        {
+          "id": "sk_rapid_coral_grafting",
+          "name": "Symbiotic Coral Grafting",
+          "tier": 2,
+          "cost": 1,
+          "prerequisite": "sk_gentle_harvest",
+          "description": "Each coral planting event nurtures wider reef recovery and draws lantern-ray flocks back sooner.",
+          "modifiers": { "reef_heal_bonus": 4.0 }
+        },
+        {
+          "id": "sk_mycelium_alchemy",
+          "name": "Living Mycelium Alchemy",
+          "tier": 3,
+          "cost": 1,
+          "prerequisite": "sk_rapid_coral_grafting",
+          "description": "Allows bio-crafting alkaline buffers, sealants, and teas with refined efficiency.",
+          "modifiers": { "craft_bonus_yield": 1.0 }
+        },
+        {
+          "id": "sk_biosphere_symphony",
+          "name": "Biosphere Symphony",
+          "tier": 4,
+          "cost": 2,
+          "prerequisite": "sk_mycelium_alchemy",
+          "description": "Harmonizes Sky-Mangrove roots with marine reefs; monsoon rain passively heals ecological fatigue.",
+          "modifiers": { "rain_reef_regen": 1.0 }
+        }
+      ]
+    },
+    {
+      "id": "branch_deep_salvage",
+      "name": "Artificer & Deep Salvage",
+      "faction_affinity": "salvage_guild",
+      "skills": [
+        {
+          "id": "sk_pressure_trim",
+          "name": "Bathysphere Pressure Trim",
+          "tier": 1,
+          "cost": 1,
+          "prerequisite": null,
+          "description": "Fine-tunes subsea ballast jets for +2.0 m/s Dive-Pod swimming and smoother abyssal control.",
+          "modifiers": { "swim_speed_bonus": 2.0 }
+        },
+        {
+          "id": "sk_optical_decryption",
+          "name": "5D Quartz Optics",
+          "tier": 2,
+          "cost": 1,
+          "prerequisite": "sk_pressure_trim",
+          "description": "Accelerates pre-flood crystal prism decryption and Sun-Forge mirror alignment (+20% salvage XP).",
+          "modifiers": { "salvage_xp_mult": 1.20 }
+        },
+        {
+          "id": "sk_sentinel_whisperer",
+          "name": "Pelagia Sentinel Whisperer",
+          "tier": 3,
+          "cost": 1,
+          "prerequisite": "sk_optical_decryption",
+          "description": "Recalibrating Pelagia drones calms adjacent automated sentinels across submerged ruins.",
+          "modifiers": { "sentinel_calm_radius": 1.5 }
+        },
+        {
+          "id": "sk_pelagia_handshake",
+          "name": "Deep Archive Handshake",
+          "tier": 4,
+          "cost": 2,
+          "prerequisite": "sk_sentinel_whisperer",
+          "description": "Unlocks direct optical diagnostics with Echo AIs and boosts deep dive speed by +2.5 m/s.",
+          "modifiers": { "swim_speed_bonus": 2.5 }
+        }
+      ]
+    },
+    {
+      "id": "branch_diplomacy",
+      "name": "Archipelago Diplomacy",
+      "faction_affinity": "deep_archive",
+      "skills": [
+        {
+          "id": "sk_rumor_listener",
+          "name": "Canopy Rumor Listener",
+          "tier": 1,
+          "cost": 1,
+          "prerequisite": null,
+          "description": "Reveals 2-hop social ripple pathways and NPC relation weights inside the Relations Web.",
+          "modifiers": { "reveal_ripple_weights": 1.0 }
+        },
+        {
+          "id": "sk_tea_ceremony",
+          "name": "Solarpunk Tea Hospitality",
+          "tier": 2,
+          "cost": 1,
+          "prerequisite": "sk_rumor_listener",
+          "description": "Offering cherished gifts earns bonus diplomatic XP and accelerates social reconciliation.",
+          "modifiers": { "gift_xp_mult": 1.5 }
+        },
+        {
+          "id": "sk_council_mediation",
+          "name": "Six-Spire Mediation",
+          "tier": 3,
+          "cost": 1,
+          "prerequisite": "sk_tea_ceremony",
+          "description": "Bridges faction rivalries between Reef Keepers, Artificers, and Halite crews.",
+          "modifiers": { "diplomacy_xp_mult": 1.25 }
+        },
+        {
+          "id": "sk_bridge_builder",
+          "name": "Master Bridge-Builder",
+          "tier": 4,
+          "cost": 2,
+          "prerequisite": "sk_council_mediation",
+          "description": "Softens social friction across all 42 NPCs and highlights every active Continuity Fallback.",
+          "modifiers": { "estranged_buffer": 5.0 }
+        }
+      ]
+    }
+  ],
+  "equipment_slots": [
+    { "id": "traversal_wing", "label": "Traversal Wing & Rig" },
+    { "id": "acoustic_instrument", "label": "Acoustic Instrument" },
+    { "id": "salvage_utility", "label": "Ecology & Salvage Tool" },
+    { "id": "diving_rig", "label": "Subsea & Dive Gear" }
+  ],
+  "equippable_items": {
+    "solar_glider_wing": {
+      "slot": "traversal_wing",
+      "tier": 1,
+      "active_verb": "GLIDE_THERMAL",
+      "verb_label": "Catch Thermal Glide",
+      "stats": { "glide_speed_bonus": 0.0, "glide_sink_mult": 1.0 }
+    },
+    "thermal_glider_harness": {
+      "slot": "traversal_wing",
+      "tier": 2,
+      "active_verb": "GLIDE_THERMAL",
+      "verb_label": "Stratosphere Thermal Climb",
+      "stats": { "glide_speed_bonus": 2.5, "glide_sink_mult": 0.80, "thermal_lift_mult": 1.25 }
+    },
+    "mycelium_grapple_spool": {
+      "slot": "traversal_wing",
+      "tier": 2,
+      "active_verb": "GLIDE_THERMAL",
+      "verb_label": "Mycelium Grapple Vault",
+      "stats": { "glide_speed_bonus": 1.5, "skiff_speed_bonus": 2.0 }
+    },
+    "tuning_fork_chime": {
+      "slot": "acoustic_instrument",
+      "tier": 1,
+      "active_verb": "TUNE_CHIME",
+      "verb_label": "Strike Salt-Bronze Fork",
+      "stats": { "chime_ring_scale": 1.0 }
+    },
+    "glass_harp_bow": {
+      "slot": "acoustic_instrument",
+      "tier": 2,
+      "active_verb": "PLAY_GLASS_HARP",
+      "verb_label": "Play Sea-Glass Harp",
+      "stats": { "chime_ring_scale": 1.45, "acoustic_xp_mult": 1.20 }
+    },
+    "counterphase_resonator": {
+      "slot": "acoustic_instrument",
+      "tier": 3,
+      "active_verb": "PLAY_GLASS_HARP",
+      "verb_label": "Pulse Counter-Phase Wave",
+      "stats": { "chime_ring_scale": 1.65, "blight_cleanse_power": 1.5 }
+    },
+    "hydrophone_lure_buoy": {
+      "slot": "acoustic_instrument",
+      "tier": 2,
+      "active_verb": "DEPLOY_BUOY",
+      "verb_label": "Deploy Hydrophone Buoy",
+      "stats": { "chime_ring_scale": 1.25 }
+    },
+    "kelp_harvester_shears": {
+      "slot": "salvage_utility",
+      "tier": 1,
+      "active_verb": "HARVEST_KELP",
+      "verb_label": "Harvest Luminous Kelp",
+      "stats": { "harvest_yield_bonus": 0.0 }
+    },
+    "opti_decryptor_lens": {
+      "slot": "salvage_utility",
+      "tier": 2,
+      "active_verb": "DECRYPT_PRISM",
+      "verb_label": "Decrypt Optical Prism",
+      "stats": { "salvage_xp_mult": 1.20 }
+    },
+    "recalibration_pulse_wand": {
+      "slot": "salvage_utility",
+      "tier": 3,
+      "active_verb": "RECALIBRATE_DRONE",
+      "verb_label": "Pulse Sentinel Recalibration",
+      "stats": { "sentinel_calm_radius": 1.4, "salvage_xp_mult": 1.25 }
+    },
+    "spore_splicer_pipette": {
+      "slot": "salvage_utility",
+      "tier": 2,
+      "active_verb": "INJECT_SPORE",
+      "verb_label": "Inject Mycelium Spore",
+      "stats": { "reef_heal_bonus": 3.0 }
+    },
+    "abyssal_rebreather_rig": {
+      "slot": "diving_rig",
+      "tier": 2,
+      "active_verb": "DIVE_SALVAGE",
+      "verb_label": "Deep Salvage Scan",
+      "stats": { "swim_speed_bonus": 2.5 }
+    },
+    "biolum_strobe_lantern": {
+      "slot": "diving_rig",
+      "tier": 2,
+      "active_verb": "PULSE_STROBE",
+      "verb_label": "Pulse Biolum Strobe",
+      "stats": { "swim_speed_bonus": 1.2 }
+    }
+  }
+}

@@ -4,7 +4,7 @@
 > **Canonical Year**: 1000 PT (3400 CE) | **Engine**: Chronicle Engine `v0.1.0` | **Verified Playtime Budget**: **87.75 hours** (115 quests)
 
 > [!IMPORTANT]
-> This document is **deterministically generated** from the canonical JSON database in `lore/db/` via `python3 lore/generate_bible.py` after passing all **50 consistency check suites** in `python3 lore/verify_lore.py`. Edit `lore/db/*.json` and re-run both scripts to keep canon 100% synchronized.
+> This document is **deterministically generated** from the canonical JSON database in `lore/db/` via `python3 lore/generate_bible.py` after passing all **52 consistency check suites** in `python3 lore/verify_lore.py`. Edit `lore/db/*.json` and re-run both scripts to keep canon 100% synchronized.
 
 ## Table of Contents
 1. [Theme, Aesthetic Pillars & Canon Invariants](#1-theme-aesthetic-pillars--canon-invariants)

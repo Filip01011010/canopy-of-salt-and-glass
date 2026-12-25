@@ -42,6 +42,7 @@ DB_FILES = {
     "reactive": "reactive_world_events.json",
     "gameplay": "gameplay_systems.json",
     "dialogues": "dialogues.json",
+    "skills_equip": "player_skills_and_equipment.json",
 }
 
 
@@ -736,6 +737,32 @@ class LoreConsistencyVerifier:
         for tw in self.world_json["plot_twists"]:
             if tw["id"] not in twist_ids:
                 self.error(f"world.json plot_twist '{tw['id']}' missing from quests_and_story.json")
+
+        # Validate canonical player_skills_and_equipment.json integrity
+        se_db = self.db.get("skills_equip", {})
+        slot_ids = {s["id"] for s in se_db.get("equipment_slots", [])}
+        skill_graph: dict[str, list[str]] = {}
+        all_skill_ids: set[str] = set()
+        for br in se_db.get("skill_branches", []):
+            if br.get("faction_affinity") not in faction_ids:
+                self.error(f"Skill branch '{br.get('id')}' references unknown faction '{br.get('faction_affinity')}'")
+            for sk in br.get("skills", []):
+                all_skill_ids.add(sk["id"])
+        for br in se_db.get("skill_branches", []):
+            for sk in br.get("skills", []):
+                pre = sk.get("prerequisite")
+                if pre and pre not in all_skill_ids:
+                    self.error(f"Skill '{sk['id']}' references unknown prerequisite '{pre}'")
+                skill_graph[sk["id"]] = [pre] if pre else []
+        self._check_dag(skill_graph, "skill_tree")
+
+        for eq_id, eq_cfg in se_db.get("equippable_items", {}).items():
+            if eq_id not in item_ids:
+                self.error(f"Equippable item '{eq_id}' missing from items_and_crafting.json")
+            if eq_cfg.get("slot") not in slot_ids:
+                self.error(f"Equippable item '{eq_id}' uses unknown slot '{eq_cfg.get('slot')}'")
+            if eq_cfg.get("active_verb") not in verb_ids:
+                self.error(f"Equippable item '{eq_id}' uses unknown verb '{eq_cfg.get('active_verb')}'")
         self.passed()
 
     def _scan_canon_guardrails(self, forbidden_tags: set[str]) -> None:

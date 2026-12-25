@@ -20,6 +20,12 @@ const GLB_DIVE_POD := "res://assets/models/aegis_dive_pod.glb"
 @export var skiff_speed: float = 14.0
 @export var swim_speed: float = 7.5
 
+var base_glide_speed: float = 11.5
+var base_glide_sink_speed: float = 2.2
+var base_skiff_speed: float = 14.0
+var base_swim_speed: float = 7.5
+var thermal_lift_multiplier: float = 1.0
+
 var is_gliding: bool = false
 var is_submerged_zone: bool = false
 var vehicle_mode: String = "on_foot_glider"  # on_foot_glider | reef_skiff | dive_pod
@@ -38,9 +44,21 @@ var _bob_time: float = 0.0
 
 
 func _ready() -> void:
+	base_glide_speed = glide_speed
+	base_glide_sink_speed = glide_sink_speed
+	base_skiff_speed = skiff_speed
+	base_swim_speed = swim_speed
 	_build_player_character_rig()
 	_build_solar_glider_wings()
 	_build_playable_vehicles()
+
+
+func apply_skill_and_equipment_modifiers(mods: Dictionary) -> void:
+	glide_speed = base_glide_speed + float(mods.get("glide_speed_bonus", 0.0))
+	glide_sink_speed = maxf(0.55, base_glide_sink_speed * float(mods.get("glide_sink_mult", 1.0)))
+	skiff_speed = base_skiff_speed + float(mods.get("skiff_speed_bonus", 0.0))
+	swim_speed = base_swim_speed + float(mods.get("swim_speed_bonus", 0.0))
+	thermal_lift_multiplier = float(mods.get("thermal_lift_mult", 1.0))
 
 
 func _build_player_character_rig() -> void:
@@ -336,6 +354,6 @@ func _sample_thermal_lift() -> float:
 			if _active_thermal_id != tid:
 				_active_thermal_id = tid
 				thermal_entered.emit(tid)
-			return float(th["lift_speed"])
+			return float(th["lift_speed"]) * thermal_lift_multiplier
 	_active_thermal_id = ""
 	return 0.0

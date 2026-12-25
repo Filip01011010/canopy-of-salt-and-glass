@@ -26,6 +26,12 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from main_story_branches import (
+    DYNAMIC_WORLD_EVENTS,
+    EXTRA_RIPPLE_RULES,
+    MAIN_QUEST_BESPOKE_CHOICES,
+)
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DB_DIR = REPO_ROOT / "lore" / "db"
 WORLD_OUT = REPO_ROOT / "world" / "world.json"
@@ -659,6 +665,7 @@ def compile_world() -> dict[str, Any]:
             ],
         },
     ]
+    ripple_rules.extend(EXTRA_RIPPLE_RULES)
 
     # 5. Social Graph (All 42 NPCs + 42+ Relations + Guaranteed Hidden Twist Edges)
     compiled_npcs: list[dict[str, Any]] = []
@@ -1020,6 +1027,26 @@ def compile_world() -> dict[str, Any]:
             else q["summary"]
         )
 
+        bespoke_choices = MAIN_QUEST_BESPOKE_CHOICES.get(qid)
+        choices_payload = (
+            bespoke_choices
+            if bespoke_choices
+            else [
+                {
+                    "id": f"{qid}_harmonic",
+                    "label": "Resolve through ecological harmony & patient listening",
+                    "outcome_text": f"Word ripples warmly across the canopy as '{q['title']}' concludes in living balance.",
+                    "effects": eff_steward,
+                },
+                {
+                    "id": f"{qid}_ingenuity",
+                    "label": "Resolve through bio-silicon ingenuity & bold craft",
+                    "outcome_text": f"Artificers and navigators marvel at your inventive solution to '{q['title']}'.",
+                    "effects": eff_ingenuity,
+                },
+            ]
+        )
+
         storylets.append(
             {
                 "id": qid,
@@ -1031,22 +1058,12 @@ def compile_world() -> dict[str, Any]:
                 "repeatable": False,
                 "prompt": prompt_text,
                 "condition": cond,
-                "choices": [
-                    {
-                        "id": f"{qid}_harmonic",
-                        "label": "Resolve through ecological harmony & patient listening",
-                        "outcome_text": f"Word ripples warmly across the canopy as '{q['title']}' concludes in living balance.",
-                        "effects": eff_steward,
-                    },
-                    {
-                        "id": f"{qid}_ingenuity",
-                        "label": "Resolve through bio-silicon ingenuity & bold craft",
-                        "outcome_text": f"Artificers and navigators marvel at your inventive solution to '{q['title']}'.",
-                        "effects": eff_ingenuity,
-                    },
-                ],
+                "choices": choices_payload,
             }
         )
+
+    # Append 4 Action-Driven Dynamic World Event Storylets
+    storylets.extend(DYNAMIC_WORLD_EVENTS)
 
     # Compile all 20 Dynamic Surprise Events into `world_event` Storylets
     for se in reactive_db["surprise_events"]:

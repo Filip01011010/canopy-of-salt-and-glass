@@ -19,13 +19,19 @@ signal crafting_requested(item_id: String)
 signal encounter_resolve_requested(enemy_id: String)
 signal map_requested()
 signal journal_requested(tab_id: String)
+signal skills_drawer_requested()
+signal skill_unlock_requested(skill_id: String)
+signal equip_item_requested(item_id: String)
+signal tool_action_requested(verb: String, item_id: String)
 signal skiff_toggle_requested()
 signal pause_menu_requested()
 signal jump_or_glide_pressed()
 signal joystick_moved(vec: Vector2)
 
 var _action_bar: HBoxContainer
+var _tool_bar: HBoxContainer
 var _events_button: Button
+var _skills_button: Button
 var _glide_button: Button
 var _skiff_button: Button
 var _drawer_panel: PanelContainer
@@ -37,12 +43,14 @@ var _toast_panel: PanelContainer
 var _toast_label: Label
 var _toast_timer: float = 0.0
 var last_map_view: ArchipelagoMapView = null
+var last_relation_graph: NpcRelationGraphView = null
 
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_build_quick_action_bar()
+	_build_tool_action_bar()
 	_build_touch_controls()
 	_build_drawer_panel()
 	_build_toast_banner()
@@ -88,6 +96,42 @@ func show_toast(message: String, duration_sec: float = 3.5) -> void:
 	_toast_timer = duration_sec
 
 
+func _build_tool_action_bar() -> void:
+	_tool_bar = HBoxContainer.new()
+	_tool_bar.name = "EquippedToolActionBar"
+	_tool_bar.anchor_left = 1.0
+	_tool_bar.anchor_right = 1.0
+	_tool_bar.anchor_top = 1.0
+	_tool_bar.anchor_bottom = 1.0
+	_tool_bar.offset_left = -560.0
+	_tool_bar.offset_top = -160.0
+	_tool_bar.offset_right = -16.0
+	_tool_bar.offset_bottom = -120.0
+	_tool_bar.alignment = BoxContainer.ALIGNMENT_END
+	_tool_bar.add_theme_constant_override(&"separation", 6)
+	add_child(_tool_bar)
+
+
+func update_tool_action_strip(actions: Array[Dictionary]) -> void:
+	if _tool_bar == null:
+		return
+	for c in _tool_bar.get_children():
+		c.queue_free()
+	for act in actions:
+		var btn := Button.new()
+		btn.text = str(act.get("label", "Use Tool"))
+		var verb := str(act.get("verb", ""))
+		var iid := str(act.get("item_id", ""))
+		btn.pressed.connect(func(): tool_action_requested.emit(verb, iid))
+		_tool_bar.add_child(btn)
+
+
+func update_skills_badge(level: int, available_pts: int) -> void:
+	if _skills_button == null:
+		return
+	_skills_button.text = "Skills Lv.%d (+%d)" % [level, available_pts] if available_pts > 0 else "Skills Lv.%d" % level
+
+
 func _build_quick_action_bar() -> void:
 	_action_bar = HBoxContainer.new()
 	_action_bar.name = "CanopyActionBar"
@@ -108,7 +152,7 @@ func _build_quick_action_bar() -> void:
 	_action_bar.add_child(btn_menu)
 
 	var btn_map := Button.new()
-	btn_map.text = "Map (38)"
+	btn_map.text = "Map"
 	btn_map.pressed.connect(func(): map_requested.emit())
 	_action_bar.add_child(btn_map)
 
@@ -123,12 +167,17 @@ func _build_quick_action_bar() -> void:
 	_action_bar.add_child(_events_button)
 
 	var btn_journal := Button.new()
-	btn_journal.text = "Journal & Lore"
+	btn_journal.text = "Chronicle"
 	btn_journal.pressed.connect(func(): journal_requested.emit("quests"))
 	_action_bar.add_child(btn_journal)
 
+	_skills_button = Button.new()
+	_skills_button.text = "Skills Lv.1 (+1)"
+	_skills_button.pressed.connect(func(): skills_drawer_requested.emit())
+	_action_bar.add_child(_skills_button)
+
 	var btn_codex := Button.new()
-	btn_codex.text = "Local NPCs"
+	btn_codex.text = "NPCs"
 	btn_codex.pressed.connect(func(): dialogue_requested.emit("__OPEN_CODEX__", ""))
 	_action_bar.add_child(btn_codex)
 
@@ -138,7 +187,7 @@ func _build_quick_action_bar() -> void:
 	_action_bar.add_child(btn_craft)
 
 	_skiff_button = Button.new()
-	_skiff_button.text = "Board Skiff"
+	_skiff_button.text = "Skiff"
 	_skiff_button.pressed.connect(func(): skiff_toggle_requested.emit())
 	_action_bar.add_child(_skiff_button)
 
@@ -609,10 +658,12 @@ func show_journal_drawer(
 	live_npc_stats: Dictionary,
 	live_world_vars: Dictionary,
 	director: ReactiveWorldDirector,
-	cartridge: Dictionary
+	cartridge: Dictionary,
+	revealed_twists: Array = [],
+	reveal_ripple_weights: bool = false
 ) -> void:
-	_open_drawer("Pelagic Chronicle — Quests, Lore Board & Cast")
-	ChronicleJournalDrawer.populate_journal_tabs(
+	_open_drawer("Pelagic Chronicle — Quests, Lore, Cast & Relations")
+	var maybe_graph := ChronicleJournalDrawer.populate_journal_tabs(
 		_drawer_body,
 		active_tab,
 		func(next_tab: String): journal_requested.emit(next_tab),
@@ -621,8 +672,77 @@ func show_journal_drawer(
 		live_npc_stats,
 		live_world_vars,
 		director,
-		cartridge
+		cartridge,
+		revealed_twists,
+		reveal_ripple_weights
 	)
+	if maybe_graph != null:
+		last_relation_graph = maybe_graph
+
+
+func show_skills_and_equipment_drawer(
+	prog: PlayerSkillsAndEquipment,
+	inventory: Array,
+	items_by_id: Dictionary
+) -> void:
+	_open_drawer("Courier Skills (Lv.%d | %d XP | %d SP) & Loadout" % [
+		prog.get_courier_level(), prog.total_xp, prog.get_available_skill_points()
+	])
+
+	var eq_hdr := Label.new()
+	eq_hdr.text = "Equipped Loadout (4 Slots — Tap Carried Gear to Equip):"
+	_drawer_body.add_child(eq_hdr)
+
+	for slot_def in prog.equipment_slots:
+		var sid := str(slot_def.get("id", ""))
+		var slabel := str(slot_def.get("label", sid))
+		var equipped_id := str(prog.equipped_by_slot.get(sid, ""))
+		var eq_name := str(items_by_id.get(equipped_id, {}).get("name", equipped_id if not equipped_id.is_empty() else "[Empty]"))
+		var sl := Label.new()
+		sl.text = "  [%s]: %s" % [slabel, eq_name]
+		_drawer_body.add_child(sl)
+
+		for inv_item in inventory:
+			var iid := str(inv_item)
+			if iid == equipped_id or not prog.equippable_items.has(iid):
+				continue
+			if str(prog.equippable_items[iid].get("slot", "")) != sid:
+				continue
+			var ebtn := Button.new()
+			ebtn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			ebtn.text = "    -> Equip %s (Tier %d)" % [
+				str(items_by_id.get(iid, {}).get("name", iid)),
+				int(prog.equippable_items[iid].get("tier", 1)),
+			]
+			ebtn.pressed.connect(func(): equip_item_requested.emit(iid))
+			_drawer_body.add_child(ebtn)
+
+	var sk_hdr := Label.new()
+	sk_hdr.text = "\nSolarpunk Skill Branches (5 Branches • 20 Skills):"
+	_drawer_body.add_child(sk_hdr)
+
+	for br in prog.skill_branches:
+		var b_lbl := Label.new()
+		b_lbl.text = "— %s (XP: %d) —" % [str(br.get("name", "")), int(prog.branch_xp.get(str(br.get("id", "")), 0))]
+		_drawer_body.add_child(b_lbl)
+		for sk in br.get("skills", []):
+			var skid := str(sk.get("id", ""))
+			var skname := str(sk.get("name", skid))
+			var cost := int(sk.get("cost", 1))
+			var unlocked := prog.has_skill(skid)
+			var can_buy := prog.can_unlock_skill(skid)
+			var btn := Button.new()
+			btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			btn.disabled = unlocked or not can_buy
+			btn.text = "%s %s (%d SP) — %s" % [
+				"[UNLOCKED]" if unlocked else ("[Learn]" if can_buy else "[Locked]"),
+				skname,
+				cost,
+				str(sk.get("description", "")),
+			]
+			btn.pressed.connect(func(): skill_unlock_requested.emit(skid))
+			_drawer_body.add_child(btn)
 
 
 func _open_drawer(title: String) -> void:

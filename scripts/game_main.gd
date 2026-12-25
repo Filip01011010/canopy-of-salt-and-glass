@@ -24,6 +24,8 @@ const INNER_CANOPY_3D_ZONES := [
 @onready var player_body: CanopyPlayerController = $Player
 
 var reactive_director: ReactiveWorldDirector
+var player_progression: PlayerSkillsAndEquipment
+var weather_director: EnvironmentWeatherDirector
 var inner_canopy: InnerCanopyWorld
 var outer_regions: ArchipelagoRegionBuilder
 var world_vfx: WorldVFXManager
@@ -55,6 +57,27 @@ func _ready() -> void:
 	reactive_director = ReactiveWorldDirector.new()
 	reactive_director.name = "ReactiveWorldDirector"
 	add_child(reactive_director)
+
+	player_progression = PlayerSkillsAndEquipment.new()
+	player_progression.name = "PlayerSkillsAndEquipment"
+	player_progression.progression_changed.connect(_apply_progression_to_world)
+	player_progression.skill_unlocked.connect(func(_sid: String, sname: String):
+		log_box.append_text("[color=#a3f7bf][Skill Unlocked] %s[/color]\n" % sname)
+		if acoustic_synth != null:
+			acoustic_synth.play_lore_awakened()
+		if canopy_hud != null:
+			canopy_hud.show_toast("Skill Learned: %s" % sname, 3.0)
+	)
+	add_child(player_progression)
+
+	weather_director = EnvironmentWeatherDirector.new()
+	weather_director.name = "EnvironmentWeatherDirector"
+	weather_director.weather_changed.connect(func(_wid: String, wlabel: String):
+		log_box.append_text("[color=#9bf6ff][Weather Shift] %s[/color]\n" % wlabel)
+		if canopy_hud != null:
+			canopy_hud.show_toast("Weather Shift: %s" % wlabel, 2.8)
+	)
+	add_child(weather_director)
 
 	save_slots = SaveSlotManager.new()
 	save_slots.name = "SaveSlotManager"
@@ -89,6 +112,10 @@ func _ready() -> void:
 	canopy_hud.encounter_resolve_requested.connect(_on_hud_encounter_resolve)
 	canopy_hud.map_requested.connect(_on_hud_map_requested)
 	canopy_hud.journal_requested.connect(_on_hud_journal_requested)
+	canopy_hud.skills_drawer_requested.connect(_on_hud_skills_drawer_requested)
+	canopy_hud.skill_unlock_requested.connect(_on_hud_skill_unlock_requested)
+	canopy_hud.equip_item_requested.connect(_on_hud_equip_item_requested)
+	canopy_hud.tool_action_requested.connect(_on_hud_tool_action_requested)
 	canopy_hud.skiff_toggle_requested.connect(_on_hud_skiff_toggle)
 	canopy_hud.pause_menu_requested.connect(func(): title_overlay.show_title_menu(save_slots, true))
 	canopy_hud.jump_or_glide_pressed.connect(_on_hud_jump_or_glide)
@@ -122,6 +149,8 @@ func _ready() -> void:
 		player_body.thermal_entered.connect(func(tid: String):
 			if acoustic_synth != null:
 				acoustic_synth.play_wing_whoosh()
+			if player_progression != null:
+				player_progression.award_xp_for_source("GLIDE_THERMAL")
 			log_box.append_text("[color=#9bf6ff]Caught sunlit thermal updraft (%s)![/color]\n" % tid)
 		)
 
@@ -183,6 +212,7 @@ func _on_world_loaded(world_id: String, manifest: Dictionary) -> void:
 	])
 	_sync_live_state_from_rust(false)
 	_sync_player_to_location(current_location_id)
+	_apply_progression_to_world()
 	_refresh_status_bar()
 
 
@@ -196,6 +226,8 @@ func _sync_live_state_from_rust(log_deltas: bool = true) -> void:
 
 	var prev_vars := live_world_vars.duplicate(true)
 	var prev_stats := live_npc_stats.duplicate(true)
+	var prev_lore := live_discovered_lore.duplicate()
+	var prev_quests := live_quests.duplicate(true)
 
 	# 1. Sync World Variables
 	var new_vars: Dictionary = parsed.get("world_vars", {})
@@ -248,24 +280,69 @@ func _sync_live_state_from_rust(log_deltas: bool = true) -> void:
 	live_quests = parsed.get("quests", {})
 	live_triggered_twists = parsed.get("triggered_twists", [])
 	live_journal = parsed.get("journal", [])
+
+	var newly_acquired: Array[String] = []
 	for item in parsed.get("inventory", []):
 		var iid := str(item)
 		if not (iid in player_inventory):
 			player_inventory.append(iid)
+			newly_acquired.append(iid)
 
-	# 4. Apply Live Visual Mutations to 3D World, Water Shader, VFX, Adaptive Music & Onboarding
+	# Award XP for newly discovered lore / newly completed quests & auto-equip upgraded gear
+	if player_progression != null:
+		if log_deltas:
+			for lid in live_discovered_lore:
+				if not (lid in prev_lore):
+					player_progression.award_xp_for_source("DISCOVER_LORE")
+			for qid in live_quests.keys():
+				var qstate := str(live_quests[qid])
+				if qstate == "completed" and str(prev_quests.get(qid, "")) != "completed":
+					player_progression.award_xp_for_source("COMPLETE_QUEST")
+		if not newly_acquired.is_empty():
+			var upgraded := player_progression.auto_equip_upgrades(player_inventory)
+			for eq_id in upgraded:
+				var eq_name := str(mod_bio_crafting.items_by_id.get(eq_id, {}).get("name", eq_id)) if mod_bio_crafting != null else eq_id
+				log_box.append_text("[color=#a3f7bf][Gear Auto-Equipped] %s[/color]\n" % eq_name)
+				if canopy_hud != null and log_deltas:
+					canopy_hud.show_toast("Equipped Upgrade: %s" % eq_name, 3.0)
+
+	# 4. Apply Live Visual Mutations to 3D World, Water Shader, Weather, VFX, Adaptive Music & Onboarding
 	_apply_live_world_visuals()
 	_refresh_onboarding()
+
+
+func _apply_progression_to_world() -> void:
+	if player_progression == null:
+		return
+	var mods := player_progression.get_computed_modifiers()
+	if player_body != null:
+		player_body.apply_skill_and_equipment_modifiers(mods)
+	if canopy_hud != null:
+		canopy_hud.update_skills_badge(player_progression.get_courier_level(), player_progression.get_available_skill_points())
+		canopy_hud.update_tool_action_strip(player_progression.get_active_tool_actions())
 
 
 func _apply_live_world_visuals() -> void:
 	var blight := bool(live_world_vars.get("kelp_blight_active", false))
 	var reef_hp := int(live_world_vars.get("reef_health", 65))
+	var loc_meta: Dictionary = reactive_director.locations_by_id.get(current_location_id, {})
+	var region_id := str(loc_meta.get("region_id", "inner_canopy"))
 
 	if water_plane != null and water_plane.material_override is ShaderMaterial:
 		var wmat := water_plane.material_override as ShaderMaterial
 		wmat.set_shader_parameter(&"reef_vitality", clampf(float(reef_hp) / 100.0, 0.0, 1.0))
 		wmat.set_shader_parameter(&"blight_intensity", 1.0 if blight else 0.0)
+
+	if weather_director != null:
+		var anchor := player_body.global_position if player_body != null else Vector3.ZERO
+		weather_director.update_weather(
+			region_id,
+			ChronicleRuntime.current_time_slot,
+			live_world_vars,
+			world_env,
+			water_plane,
+			anchor
+		)
 
 	if world_vfx != null:
 		world_vfx.sync_ecology_vfx(reef_hp, blight)
@@ -318,6 +395,8 @@ func get_live_npc_stats(npc_id: String) -> Dictionary:
 
 func offer_reconciliation_gift(npc_id: String, item_id: String) -> Dictionary:
 	var rep := ChronicleRuntime.emit_action("GIVE_GIFT", npc_id, item_id)
+	if player_progression != null:
+		player_progression.award_xp_for_source("GIVE_GIFT")
 	_sync_live_state_from_rust(true)
 	_refresh_status_bar()
 	return rep
@@ -339,16 +418,21 @@ func _refresh_status_bar() -> void:
 	var routes := reactive_director.get_available_transit_routes(current_location_id, slot, live_world_vars)
 	var storylets := ChronicleRuntime.available_storylets()
 	var loc_meta: Dictionary = reactive_director.locations_by_id.get(current_location_id, {})
-	status_label.text = "%s | Day %d (%s) | Reef: %d | NPCs: %d | Transit: %d" % [
+	var weather_tag := weather_director.current_weather_label if weather_director != null else "Clear"
+	status_label.text = "%s | Day %d (%s) | %s | Reef: %d | NPCs: %d | Transit: %d" % [
 		str(loc_meta.get("name", current_location_id)),
 		day,
 		slot,
+		weather_tag,
 		int(live_world_vars.get("reef_health", 65)),
 		npcs.size(),
 		routes.size(),
 	]
 	if canopy_hud != null:
 		canopy_hud.update_events_badge(storylets.size())
+		if player_progression != null:
+			canopy_hud.update_skills_badge(player_progression.get_courier_level(), player_progression.get_available_skill_points())
+			canopy_hud.update_tool_action_strip(player_progression.get_active_tool_actions())
 		if player_body != null:
 			canopy_hud.update_glide_badge(player_body.is_gliding, player_body.is_submerged_zone)
 			canopy_hud.update_vehicle_badge(player_body.vehicle_mode)
@@ -367,20 +451,27 @@ func _on_3d_interactable_activated(item: CanopyInteractable) -> void:
 				var pre := reactive_director.build_reactive_npc_preamble(item.target_id, get_live_npc_stats(item.target_id), live_world_vars)
 				log_box.append_text("[b]%s:[/b] %s\n%s\n" % [str(npc_rec.get("name", item.target_id)), str(npc_rec.get("bio", "")), pre])
 		"chime":
-			var tool := item.aux_id if not item.aux_id.is_empty() else "tuning_fork_chime"
+			var equipped_acoustic := str(player_progression.equipped_by_slot.get("acoustic_instrument", "tuning_fork_chime")) if player_progression != null else "tuning_fork_chime"
+			var tool := item.aux_id if not item.aux_id.is_empty() else equipped_acoustic
 			var freq := acoustic_synth.play_chime_note(item.target_id)
 			if world_vfx != null:
 				world_vfx.spawn_chime_resonance_ring(item.global_position + Vector3(0.0, 1.2, 0.0))
 			log_box.append_text("[color=#80ffdb]Struck %s (%.1f Hz)...[/color]\n" % [item.display_name, freq])
 			mod_skiff_glider.tune_chime(item.target_id, tool)
+			if player_progression != null:
+				player_progression.award_xp_for_source("TUNE_CHIME")
 		"kelp":
 			var tool := item.aux_id if not item.aux_id.is_empty() else "kelp_harvester_shears"
 			if mod_ecology_web.is_zenith_blight_risk(current_location_id, ChronicleRuntime.current_time_slot):
 				log_box.append_text("[color=#d980fa]Shearing lantern-fronds at zenith tide stirs violet spores![/color]\n")
 			mod_ecology_web.harvest_kelp(tool)
+			if player_progression != null:
+				player_progression.award_xp_for_source("HARVEST_KELP")
 		"coral":
 			var spore := item.aux_id if not item.aux_id.is_empty() else "coral_spore_ampoule"
 			mod_ecology_web.plant_coral(item.target_id, spore)
+			if player_progression != null:
+				player_progression.award_xp_for_source("PLANT_CORAL")
 		"lore_clue":
 			acoustic_synth.play_lore_awakened()
 			ChronicleRuntime.discover_lore(item.target_id)
@@ -410,6 +501,7 @@ func _on_hud_map_requested() -> void:
 
 func _on_hud_journal_requested(tab_id: String) -> void:
 	_sync_live_state_from_rust(false)
+	var reveal_weights := player_progression != null and player_progression.has_skill("sk_rumor_listener")
 	canopy_hud.show_journal_drawer(
 		tab_id,
 		live_quests,
@@ -417,8 +509,55 @@ func _on_hud_journal_requested(tab_id: String) -> void:
 		live_npc_stats,
 		live_world_vars,
 		reactive_director,
-		ChronicleRuntime.cartridge_preview
+		ChronicleRuntime.cartridge_preview,
+		live_triggered_twists,
+		reveal_weights
 	)
+
+
+func _on_hud_skills_drawer_requested() -> void:
+	if player_progression == null:
+		return
+	canopy_hud.show_skills_and_equipment_drawer(
+		player_progression,
+		player_inventory,
+		mod_bio_crafting.items_by_id if mod_bio_crafting != null else {}
+	)
+
+
+func _on_hud_skill_unlock_requested(skill_id: String) -> void:
+	if player_progression != null and player_progression.unlock_skill(skill_id):
+		_on_hud_skills_drawer_requested()
+		_refresh_status_bar()
+
+
+func _on_hud_equip_item_requested(item_id: String) -> void:
+	if player_progression != null and player_progression.equip_item(item_id, player_inventory):
+		var iname := str(mod_bio_crafting.items_by_id.get(item_id, {}).get("name", item_id)) if mod_bio_crafting != null else item_id
+		if canopy_hud != null:
+			canopy_hud.show_toast("Equipped: %s" % iname, 2.2)
+		_on_hud_skills_drawer_requested()
+		_refresh_status_bar()
+
+
+func _on_hud_tool_action_requested(verb: String, item_id: String) -> void:
+	if verb.is_empty():
+		return
+	if verb == "GLIDE_THERMAL" and player_body != null:
+		player_body.trigger_jump_or_glide()
+	if verb in ["TUNE_CHIME", "PLAY_GLASS_HARP", "DEPLOY_BUOY"]:
+		if acoustic_synth != null:
+			acoustic_synth.play_chime_note("glass_spire_chime_low")
+		if world_vfx != null and player_body != null:
+			world_vfx.spawn_chime_resonance_ring(player_body.global_position + Vector3(0.0, 1.0, 0.0))
+	ChronicleRuntime.emit_action(verb, current_location_id, item_id)
+	var xp_res := player_progression.award_xp_for_source(verb) if player_progression != null else {"xp": 0}
+	var xp_gained := int(xp_res.get("xp", 0))
+	log_box.append_text("[color=#9bf6ff][Equipped Tool] %s (%s) +%d XP[/color]\n" % [verb, item_id, xp_gained])
+	if canopy_hud != null:
+		canopy_hud.show_toast("Used %s (+%d XP)" % [item_id.replace("_", " ").capitalize(), xp_gained], 2.2)
+	_sync_live_state_from_rust(true)
+	_refresh_status_bar()
 
 
 func _on_hud_skiff_toggle() -> void:
@@ -431,6 +570,8 @@ func _on_hud_skiff_toggle() -> void:
 func _on_new_voyage_requested() -> void:
 	_talked_sable = false
 	_visited_spires = false
+	if player_progression != null:
+		player_progression.reset_progression()
 	ChronicleRuntime.load_world_file(WORLD_PATH)
 	canopy_hud.show_toast("New Voyage Started — Mangrove Canopy Terrace")
 
@@ -444,8 +585,12 @@ func _on_continue_voyage_requested() -> void:
 				break
 	if bool(res.get("ok", false)):
 		current_location_id = str(res.get("location_id", "mangrove_terrace"))
+		var prog_data: Variant = res.get("progression", {})
+		if player_progression != null and typeof(prog_data) == TYPE_DICTIONARY and not prog_data.is_empty():
+			player_progression.from_dict(prog_data)
 		_sync_live_state_from_rust(false)
 		_sync_player_to_location(current_location_id)
+		_apply_progression_to_world()
 		_refresh_status_bar()
 		canopy_hud.show_toast("Voyage Restored — %s" % current_location_id)
 
@@ -453,7 +598,8 @@ func _on_continue_voyage_requested() -> void:
 func _on_save_slot_requested(slot_index: int) -> void:
 	var loc_meta: Dictionary = reactive_director.locations_by_id.get(current_location_id, {})
 	var lname := str(loc_meta.get("name", current_location_id))
-	if save_slots.save_to_slot(slot_index, lname, live_world_vars, live_discovered_lore.size()):
+	var prog_dict := player_progression.to_dict() if player_progression != null else {}
+	if save_slots.save_to_slot(slot_index, lname, live_world_vars, live_discovered_lore.size(), prog_dict):
 		canopy_hud.show_toast("Saved Voyage to Slot %d (%s)" % [slot_index, lname])
 
 
@@ -461,8 +607,12 @@ func _on_load_slot_requested(slot_index: int) -> void:
 	var res := save_slots.load_from_slot(slot_index)
 	if bool(res.get("ok", false)):
 		current_location_id = str(res.get("location_id", "mangrove_terrace"))
+		var prog_data: Variant = res.get("progression", {})
+		if player_progression != null and typeof(prog_data) == TYPE_DICTIONARY and not prog_data.is_empty():
+			player_progression.from_dict(prog_data)
 		_sync_live_state_from_rust(false)
 		_sync_player_to_location(current_location_id)
+		_apply_progression_to_world()
 		_refresh_status_bar()
 		canopy_hud.show_toast("Loaded Save Slot %d" % slot_index)
 
@@ -535,6 +685,8 @@ func _on_hud_crafting_requested(item_id: String) -> void:
 		return
 	if mod_bio_crafting.can_craft_item(item_id, player_inventory):
 		player_inventory.append(item_id)
+		if player_progression != null:
+			player_progression.auto_equip_upgrades(player_inventory)
 		log_box.append_text("[color=#a3f7bf][Bio-Crafted] %s[/color]\n" % item_id)
 
 
@@ -542,6 +694,8 @@ func _on_hud_encounter_resolve(enemy_id: String) -> void:
 	var res := reactive_director.resolve_non_lethal_encounter(enemy_id, player_inventory)
 	if bool(res.get("ok", false)):
 		acoustic_synth.play_lore_awakened()
+		if player_progression != null:
+			player_progression.award_xp_for_source("RESOLVE_ENCOUNTER")
 		log_box.append_text("[color=#7bf1a8][Non-Lethal Resolution] %s: %s[/color]\n" % [
 			str(res.get("enemy_name", enemy_id)),
 			str(res.get("non_lethal_resolution", "")),
@@ -549,6 +703,8 @@ func _on_hud_encounter_resolve(enemy_id: String) -> void:
 		for drop_id in res.get("drops", []):
 			if not (str(drop_id) in player_inventory):
 				player_inventory.append(str(drop_id))
+		if player_progression != null:
+			player_progression.auto_equip_upgrades(player_inventory)
 
 
 func _on_hud_jump_or_glide() -> void:
