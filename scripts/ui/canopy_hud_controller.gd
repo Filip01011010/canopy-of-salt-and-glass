@@ -29,6 +29,7 @@ signal skiff_toggle_requested()
 signal pause_menu_requested()
 signal jump_or_glide_pressed()
 signal joystick_moved(vec: Vector2)
+signal drawer_visibility_changed(is_open: bool)
 
 var _action_scroll: ScrollContainer
 var _tool_scroll: ScrollContainer
@@ -103,9 +104,10 @@ func _on_nearest_interactable_changed(item: CanopyInteractable) -> void:
 	_active_proximity_target = item
 	if _proximity_button == null:
 		return
+	var drawer_open := _drawer_panel != null and _drawer_panel.visible
 	if item != null and is_instance_valid(item):
 		_proximity_button.text = "[Tap / E] %s" % item.display_name
-		_proximity_button.visible = true
+		_proximity_button.visible = not drawer_open
 	else:
 		_proximity_button.visible = false
 
@@ -150,13 +152,22 @@ func has_responsive_mobile_hud() -> bool:
 func _build_toast_banner() -> void:
 	_toast_panel = PanelContainer.new()
 	_toast_panel.name = "ReactiveToastBanner"
-	_toast_panel.anchor_left = 0.16
-	_toast_panel.anchor_right = 0.84
+	_toast_panel.anchor_left = 0.5
+	_toast_panel.anchor_right = 0.5
 	_toast_panel.anchor_top = 0.0
 	_toast_panel.anchor_bottom = 0.0
-	_toast_panel.offset_top = 56.0
+	_toast_panel.offset_left = -210.0
+	_toast_panel.offset_right = 210.0
+	_toast_panel.offset_top = 60.0
 	_toast_panel.offset_bottom = 98.0
 	_toast_panel.visible = false
+	var tstyle := StyleBoxFlat.new()
+	tstyle.bg_color = Color(0.04, 0.16, 0.23, 0.92)
+	tstyle.border_color = Color(0.95, 0.82, 0.36, 0.85)
+	tstyle.set_border_width_all(1)
+	tstyle.set_corner_radius_all(10)
+	tstyle.set_content_margin_all(6)
+	_toast_panel.add_theme_stylebox_override(&"panel", tstyle)
 	add_child(_toast_panel)
 
 	_toast_label = Label.new()
@@ -353,9 +364,16 @@ func _build_drawer_panel() -> void:
 	_drawer_panel.anchor_right = 0.0
 	_drawer_panel.anchor_bottom = 1.0
 	_drawer_panel.offset_left = 16.0
-	_drawer_panel.offset_top = 64.0
-	_drawer_panel.offset_right = 510.0
-	_drawer_panel.offset_bottom = -124.0
+	_drawer_panel.offset_top = 60.0
+	_drawer_panel.offset_right = 516.0
+	_drawer_panel.offset_bottom = -172.0
+	var dstyle := StyleBoxFlat.new()
+	dstyle.bg_color = Color(0.04, 0.13, 0.20, 0.96)
+	dstyle.border_color = Color(0.38, 0.90, 0.84, 0.82)
+	dstyle.set_border_width_all(2)
+	dstyle.set_corner_radius_all(10)
+	dstyle.set_content_margin_all(12)
+	_drawer_panel.add_theme_stylebox_override(&"panel", dstyle)
 	add_child(_drawer_panel)
 
 	var outer := VBoxContainer.new()
@@ -367,16 +385,19 @@ func _build_drawer_panel() -> void:
 
 	_drawer_title = Label.new()
 	_drawer_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_drawer_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_drawer_title.text = "Canopy Panel"
 	header.add_child(_drawer_title)
 
 	_close_button = Button.new()
+	_close_button.custom_minimum_size = Vector2(72, 36)
 	_close_button.text = "Close"
 	_close_button.pressed.connect(close_drawer)
 	header.add_child(_close_button)
 
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	outer.add_child(scroll)
 
 	_drawer_body = VBoxContainer.new()
@@ -385,9 +406,18 @@ func _build_drawer_panel() -> void:
 	scroll.add_child(_drawer_body)
 
 
+func is_drawer_open() -> bool:
+	return _drawer_panel != null and _drawer_panel.visible
+
+
 func close_drawer() -> void:
 	_drawer_panel.visible = false
 	_clear_body()
+	if _joystick != null:
+		_joystick.visible = true
+	if _proximity_button != null and _active_proximity_target != null and is_instance_valid(_active_proximity_target):
+		_proximity_button.visible = true
+	drawer_visibility_changed.emit(false)
 
 
 func update_events_badge(count: int) -> void:
@@ -876,6 +906,14 @@ func _open_drawer(title: String) -> void:
 	_clear_body()
 	_drawer_title.text = title
 	_drawer_panel.visible = true
+	if _joystick != null:
+		_joystick.visible = false
+	if _proximity_button != null:
+		_proximity_button.visible = false
+	if _toast_panel != null:
+		_toast_panel.visible = false
+		_toast_timer = 0.0
+	drawer_visibility_changed.emit(true)
 
 
 func _clear_body() -> void:

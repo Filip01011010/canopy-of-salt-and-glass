@@ -17,6 +17,8 @@ var _body: VBoxContainer
 var _onboarding_panel: PanelContainer
 var _onboarding_lbl: Label
 var _onboarding_dismissed: bool = false
+var _modal_active: bool = false
+var _all_steps_done: bool = false
 
 var chime_volume: float = 0.85
 var ambient_volume: float = 0.70
@@ -44,6 +46,13 @@ func _build_modal() -> void:
 	_panel.anchor_right = 0.78
 	_panel.anchor_top = 0.10
 	_panel.anchor_bottom = 0.90
+	var pstyle := StyleBoxFlat.new()
+	pstyle.bg_color = Color(0.04, 0.14, 0.21, 0.97)
+	pstyle.border_color = Color(0.38, 0.92, 0.86, 0.85)
+	pstyle.set_border_width_all(2)
+	pstyle.set_corner_radius_all(12)
+	pstyle.set_content_margin_all(16)
+	_panel.add_theme_stylebox_override(&"panel", pstyle)
 	_backdrop.add_child(_panel)
 
 	var vbox := VBoxContainer.new()
@@ -57,6 +66,7 @@ func _build_modal() -> void:
 
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	vbox.add_child(scroll)
 
 	_body = VBoxContainer.new()
@@ -74,9 +84,16 @@ func _build_onboarding_banner() -> void:
 	_onboarding_panel.anchor_bottom = 0.0
 	_onboarding_panel.offset_left = 16.0
 	_onboarding_panel.offset_top = 60.0
-	_onboarding_panel.offset_right = 420.0
+	_onboarding_panel.offset_right = 386.0
 	_onboarding_panel.offset_bottom = 175.0
 	_onboarding_panel.visible = false
+	var ostyle := StyleBoxFlat.new()
+	ostyle.bg_color = Color(0.03, 0.13, 0.20, 0.86)
+	ostyle.border_color = Color(0.42, 0.88, 0.82, 0.55)
+	ostyle.set_border_width_all(1)
+	ostyle.set_corner_radius_all(8)
+	ostyle.set_content_margin_all(10)
+	_onboarding_panel.add_theme_stylebox_override(&"panel", ostyle)
 	add_child(_onboarding_panel)
 
 	var vb := VBoxContainer.new()
@@ -103,13 +120,31 @@ func _build_onboarding_banner() -> void:
 	vb.add_child(_onboarding_lbl)
 
 
+func set_modal_active(active: bool) -> void:
+	_modal_active = active
+	_refresh_onboarding_visibility()
+
+
+func _refresh_onboarding_visibility() -> void:
+	if _onboarding_panel == null:
+		return
+	var has_text := _onboarding_lbl != null and not _onboarding_lbl.text.is_empty()
+	_onboarding_panel.visible = (
+		not _onboarding_dismissed
+		and not _all_steps_done
+		and not _modal_active
+		and (_backdrop == null or not _backdrop.visible)
+		and has_text
+	)
+
+
 func update_onboarding_progress(talked_sable: bool, read_buoy: bool, visited_spires: bool, whale_surfaced: bool) -> void:
 	if _onboarding_dismissed or _onboarding_panel == null:
 		return
-	if talked_sable and read_buoy and visited_spires and whale_surfaced:
+	_all_steps_done = talked_sable and read_buoy and visited_spires and whale_surfaced
+	if _all_steps_done:
 		_onboarding_panel.visible = false
 		return
-	_onboarding_panel.visible = not _backdrop.visible
 	var lines: Array[String] = [
 		"%s 1. Speak with Elder Sable on Mangrove Terrace" % ("[Done]" if talked_sable else "[ ]"),
 		"%s 2. Inspect Buoy Seven to read the Diver's Rhyme" % ("[Done]" if read_buoy else "[ ]"),
@@ -117,6 +152,7 @@ func update_onboarding_progress(talked_sable: bool, read_buoy: bool, visited_spi
 		"%s 4. Ring High-C -> Low-G -> Note-E at twilight_glow" % ("[Done]" if whale_surfaced else "[ ]"),
 	]
 	_onboarding_lbl.text = "\n".join(lines)
+	_refresh_onboarding_visibility()
 
 
 func show_title_menu(save_mgr: SaveSlotManager, is_pause: bool = false) -> void:
@@ -276,8 +312,7 @@ func close_menu() -> void:
 	_backdrop.visible = false
 	if get_parent() != null:
 		get_parent().move_child(self, 0)
-	if not _onboarding_dismissed and _onboarding_panel != null and not _onboarding_lbl.text.is_empty():
-		_onboarding_panel.visible = true
+	_refresh_onboarding_visibility()
 
 
 func is_menu_open() -> bool:

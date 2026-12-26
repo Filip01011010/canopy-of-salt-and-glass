@@ -1140,6 +1140,17 @@
         ]
       },
       {
+        "id": "ritual_silent_citrus_heirloom_cipher",
+        "title": "Stitchwork of Maren Solis",
+        "kind": "ritual",
+        "summary": "Inspect Yara's heirloom tea cloth through the Optical Decryptor Lens at zenith_tide to trigger Regional Twist #8: the Reef Keepers' founder herself partnered with Pelagia bio-seeds!",
+        "excerpt": "High sun refracting through Old-World quartz lights up glowing UV kelp stitches—revealing that Maren Solis herself used a Pelagia seed vial in 2462 CE!",
+        "tags": [
+          "ritual",
+          "lore_driven"
+        ]
+      },
+      {
         "id": "ritual_silent_wandering_sister_song",
         "title": "Answer from the Seventh Sister (Cetacea-VII)",
         "kind": "ritual",
@@ -1333,6 +1344,12 @@
         "to": "maren_solis_tea_stitch",
         "kind": "foreshadows",
         "note": "Diegetic clue 'sky_weave_migration_map' foreshadows silent trigger 'silent_thermal_chimney_glide'."
+      },
+      {
+        "from": "maren_solis_tea_stitch",
+        "to": "ritual_silent_citrus_heirloom_cipher",
+        "kind": "foreshadows",
+        "note": "Diegetic clue 'maren_solis_tea_stitch' foreshadows silent trigger 'silent_citrus_heirloom_cipher'."
       },
       {
         "from": "gilded_crab_shanty",
@@ -13931,7 +13948,7 @@
     {
       "id": "silent_citrus_heirloom_cipher",
       "title": "Stitchwork of Maren Solis",
-      "lore_node_id": "era_great_thaw",
+      "lore_node_id": "ritual_silent_citrus_heirloom_cipher",
       "ordered": false,
       "steps": [
         {
@@ -13947,7 +13964,7 @@
       "effects": [
         {
           "type": "discover_lore",
-          "lore_id": "era_great_thaw"
+          "lore_id": "ritual_silent_citrus_heirloom_cipher"
         },
         {
           "type": "set_quest_state",
@@ -13957,6 +13974,10 @@
         {
           "type": "add_journal_entry",
           "entry": "Awakened Lore-Driven Discovery: [Lore-Driven] Stitchwork of Maren Solis"
+        },
+        {
+          "type": "discover_lore",
+          "lore_id": "era_great_thaw"
         },
         {
           "type": "add_world_var_int",

@@ -98,13 +98,20 @@ current = true
 
 [node name="HUD" type="CanvasLayer" parent="."]
 
+[node name="TopBarBg" type="ColorRect" parent="HUD"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 52.0
+mouse_filter = 2
+color = Color(0.03, 0.11, 0.17, 0.72)
+
 [node name="TopBar" type="HBoxContainer" parent="HUD"]
 anchors_preset = 10
 anchor_right = 1.0
 offset_left = 16.0
-offset_top = 12.0
+offset_top = 10.0
 offset_right = -16.0
-offset_bottom = 52.0
+offset_bottom = 48.0
 theme_override_constants/separation = 16
 
 [node name="TitleLabel" type="Label" parent="HUD/TopBar"]
@@ -118,8 +125,8 @@ text = "Day 1"
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -440.0
-offset_top = 64.0
+offset_left = -406.0
+offset_top = 60.0
 offset_right = -16.0
 offset_bottom = 340.0
 

@@ -527,8 +527,9 @@ def compile_world() -> dict[str, Any]:
         # Compile remaining 18 Lore-Driven Quests with guaranteed `foreshadows` edge
         clue_id = q["required_lore_clues"][0]
         target_lore = q["lore_unlocked"][0]
-        if target_lore == clue_id or target_lore not in foreshadow_targets:
-            if target_lore == clue_id:
+        starting_lore_set = {"era_great_thaw", "reef_council_charter"}
+        if target_lore == clue_id or target_lore in starting_lore_set or target_lore not in foreshadow_targets:
+            if target_lore == clue_id or target_lore in starting_lore_set:
                 ritual_id = f"ritual_{qid}"
                 if ritual_id not in lore_node_ids:
                     lore_node_ids.add(ritual_id)

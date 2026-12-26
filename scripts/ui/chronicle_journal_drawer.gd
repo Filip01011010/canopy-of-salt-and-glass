@@ -23,9 +23,11 @@ static func populate_journal_tabs(
 	trials_mgr: SolarpunkTrialsAndMilestones = null,
 	on_start_trial: Callable = Callable()
 ) -> NpcRelationGraphView:
-	# Responsive horizontally scrollable Tab Selector Strip
-	var tabs := HBoxContainer.new()
-	tabs.add_theme_constant_override(&"separation", 6)
+	# Responsive wrapping Tab Selector Strip (never overflows drawer width)
+	var tabs := HFlowContainer.new()
+	tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tabs.add_theme_constant_override(&"h_separation", 6)
+	tabs.add_theme_constant_override(&"v_separation", 6)
 	container.add_child(tabs)
 
 	var ms_count := trials_mgr.get_unlocked_milestone_count() if trials_mgr != null else 0
@@ -37,6 +39,7 @@ static func populate_journal_tabs(
 		{"id": "trials", "label": "Trials (%d/12)" % ms_count},
 	]:
 		var btn := Button.new()
+		btn.custom_minimum_size = Vector2(0, 36)
 		var tid := str(tab_def["id"])
 		btn.text = "[%s]" % str(tab_def["label"]) if tid == active_tab else str(tab_def["label"])
 		btn.pressed.connect(func(): on_switch_tab.call(tid))
@@ -77,25 +80,32 @@ static func _build_trials_and_milestones_tab(
 	hdr.text = "Solarpunk Field Trials & Persistent Chronicle Milestones (Preserved across New Voyage+)"
 	container.add_child(hdr)
 
-	var btn_row := HBoxContainer.new()
-	btn_row.add_theme_constant_override(&"separation", 8)
-	container.add_child(btn_row)
+	var btn_col := VBoxContainer.new()
+	btn_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	btn_col.add_theme_constant_override(&"separation", 6)
+	container.add_child(btn_col)
 
 	var sky_btn := Button.new()
+	sky_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sky_btn.custom_minimum_size = Vector2(0, 40)
+	sky_btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	sky_btn.text = "Start Sky-Ring Glide Trial (5 Rings)"
 	sky_btn.pressed.connect(func():
 		if on_start_trial.is_valid():
 			on_start_trial.call("sky_ring_glide")
 	)
-	btn_row.add_child(sky_btn)
+	btn_col.add_child(sky_btn)
 
 	var dive_btn := Button.new()
+	dive_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	dive_btn.custom_minimum_size = Vector2(0, 40)
+	dive_btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	dive_btn.text = "Start Deep-Dive Optical Salvage (4 Prisms)"
 	dive_btn.pressed.connect(func():
 		if on_start_trial.is_valid():
 			on_start_trial.call("dive_optical_salvage")
 	)
-	btn_row.add_child(dive_btn)
+	btn_col.add_child(dive_btn)
 
 	if trials_mgr == null:
 		return

@@ -1,0 +1,63 @@
+name: E2E QA Gate (Continuity, Gameplay, Multi-Viewport UI/UX)
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  e2e-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Install Xvfb & Mesa Software OpenGL3
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends xvfb libgl1 libglx-mesa0 libgl1-mesa-dri libxi6 libxcursor1 libxinerama1 libxrandr2
+
+      - name: Verify Lore DB & Cartridge Consistency
+        run: python3 lore/verify_lore.py --summary
+
+      - name: Download Godot 4.7.2-stable
+        run: |
+          mkdir -p /tmp/godot
+          curl -fsSL -o /tmp/godot.zip "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          chmod +x /tmp/godot/Godot_v4.7.2-stable_linux.x86_64
+
+      - name: Import Project Resources
+        run: /tmp/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --import --quit || true
+
+      - name: Run Core Unit & Rust GDExtension Tests (34/34)
+        run: /tmp/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --path . -s res://tests/run_game_tests.gd
+
+      - name: Run Phase 1 Quest Continuity & Lore-Trigger E2E (7/7)
+        run: /tmp/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --path . -s res://tests/run_continuity_e2e.gd
+
+      - name: Run Phase 2 Gameplay, Physics & Features E2E (7/7)
+        run: /tmp/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --path . -s res://tests/run_gameplay_e2e.gd
+
+      - name: Run Phase 3 Multi-Viewport UI/UX Audit (960x540, 1600x720, 1280x720)
+        run: |
+          mkdir -p build/ui_ux_audit
+          for RES in 960x540 1600x720 1280x720; do
+            echo "=== Auditing Viewport $RES ==="
+            xvfb-run -a -s "-screen 0 ${RES}x24" env LIBGL_ALWAYS_SOFTWARE=1 \
+              CANOPY_AUDIT_DIR="$PWD/build/ui_ux_audit/$RES" \
+              /tmp/godot/Godot_v4.7.2-stable_linux.x86_64 \
+                --rendering-driver opengl3 --windowed --resolution "$RES" \
+                --audio-driver Dummy --path . -s res://tests/run_ui_ux_audit.gd
+          done
+
+      - name: Upload UI/UX Audit Screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-ux-audit-screenshots
+          path: build/ui_ux_audit

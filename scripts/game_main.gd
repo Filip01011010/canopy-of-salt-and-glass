@@ -143,6 +143,7 @@ func _ready() -> void:
 	canopy_hud.pause_menu_requested.connect(func(): title_overlay.show_title_menu(save_slots, true))
 	canopy_hud.jump_or_glide_pressed.connect(_on_hud_jump_or_glide)
 	canopy_hud.joystick_moved.connect(_on_hud_joystick_moved)
+	canopy_hud.drawer_visibility_changed.connect(func(_open: bool): _sync_modal_onboarding_visibility())
 	$HUD.add_child(canopy_hud)
 	if player_body != null:
 		canopy_hud.bind_compass_player(player_body)
@@ -155,12 +156,14 @@ func _ready() -> void:
 			canopy_hud.show_toast("Post-Summit Free Sail Active", 2.5)
 	)
 	ending_director.new_voyage_plus_requested.connect(_on_new_voyage_plus_requested)
+	ending_director.visibility_changed.connect(_sync_modal_onboarding_visibility)
 	$HUD.add_child(ending_director)
 
 	minigame_overlay = SolarpunkMinigameOverlay.new()
 	minigame_overlay.name = "SolarpunkMinigameOverlay"
 	minigame_overlay.acoustic_tuning_completed.connect(_on_acoustic_tuning_completed)
 	minigame_overlay.coral_splicing_completed.connect(_on_coral_splicing_completed)
+	minigame_overlay.visibility_changed.connect(_sync_modal_onboarding_visibility)
 	$HUD.add_child(minigame_overlay)
 
 	title_overlay = TitleAndSettingsOverlay.new()
@@ -1006,3 +1009,14 @@ func _apply_atmosphere_for_slot(slot: String) -> void:
 func _update_patron_button(is_patron: bool) -> void:
 	patron_button.text = "Patron Active (Zero Ads)" if is_patron else "Remove Ads Forever ($1.99)"
 	patron_button.disabled = is_patron
+
+
+func _sync_modal_onboarding_visibility() -> void:
+	if title_overlay == null:
+		return
+	var any_modal := (
+		(canopy_hud != null and canopy_hud.is_drawer_open())
+		or (minigame_overlay != null and minigame_overlay.visible)
+		or (ending_director != null and ending_director.visible)
+	)
+	title_overlay.set_modal_active(any_modal)
