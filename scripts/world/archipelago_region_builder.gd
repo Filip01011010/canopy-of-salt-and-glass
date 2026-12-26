@@ -12,6 +12,14 @@ signal interactable_activated(interactable: CanopyInteractable)
 
 const WORLD_SHADER_PATH := "res://addons/chronicle_engine/shaders/stylized_world.gdshader"
 const OUTER_STAGE_ORIGIN := Vector3(120.0, 0.0, 0.0)
+const GLB_WIND_HARP := "res://assets/models/sky_weave_wind_harp.glb"
+const GLB_BRINE_DREDGER := "res://assets/models/halite_brine_dredger.glb"
+const GLB_ABYSSAL_AIRLOCK := "res://assets/models/abyssal_seed_vault_airlock.glb"
+const GLB_SOLAR_CATAMARAN := "res://assets/models/solar_sail_catamaran.glb"
+const GLB_DRIFT_LANTERN := "res://assets/models/drift_raft_lantern_beacon.glb"
+const GLB_GLASS_EXPRESS := "res://assets/models/glass_express_monorail_car.glb"
+const GLB_BRONZE_CHIME := "res://assets/models/bronze_wind_chime.glb"
+const GLB_GLASS_SPIRE := "res://assets/models/glass_spire_crown.glb"
 
 var _world_shader: Shader
 var _active_stage: Node3D
@@ -20,6 +28,7 @@ var active_location_id: String = ""
 var active_region_id: String = ""
 var spawned_npc_count: int = 0
 var spawned_encounter_count: int = 0
+var loaded_outer_glb_count: int = 0
 
 
 func _ready() -> void:
@@ -35,6 +44,26 @@ func clear_stage() -> void:
 	active_region_id = ""
 	spawned_npc_count = 0
 	spawned_encounter_count = 0
+	loaded_outer_glb_count = 0
+
+
+func _try_mount_glb(root: Node3D, res_path: String, pos: Vector3, rot_deg: Vector3 = Vector3.ZERO, scl: Vector3 = Vector3.ONE) -> bool:
+	if not ResourceLoader.exists(res_path):
+		return false
+	var res: Variant = load(res_path)
+	if not (res is PackedScene):
+		return false
+	var inst: Node = (res as PackedScene).instantiate()
+	if inst is Node3D:
+		var n3 := inst as Node3D
+		n3.position = pos
+		n3.rotation_degrees = rot_deg
+		n3.scale = scl
+		root.add_child(n3)
+		loaded_outer_glb_count += 1
+		return true
+	inst.queue_free()
+	return false
 
 
 func update_npc_posture_colors(npc_colors: Dictionary) -> void:
@@ -165,52 +194,52 @@ func _build_region_landmarks(
 ) -> void:
 	match region_id:
 		"sky_weave_atoll":
-			# High-altitude broadcast needles + golden thermal updraft column
-			for x_off in [-8.5, 8.5]:
-				var needle := CylinderMesh.new()
-				needle.top_radius = 0.4
-				needle.bottom_radius = 1.2
-				needle.height = 16.0
-				_add_static_mesh(root, Vector3(x_off, 7.0, -7.0), needle, accent_mat, false)
+			# Authored colossal Aeolian Wind-Harp spire + moored Solar-Sail Catamaran + thermal updraft
+			if not _try_mount_glb(root, GLB_WIND_HARP, Vector3(0.0, 0.0, -9.2), Vector3.ZERO, Vector3(1.15, 1.15, 1.15)):
+				for x_off in [-8.5, 8.5]:
+					var needle := CylinderMesh.new()
+					needle.top_radius = 0.4
+					needle.bottom_radius = 1.2
+					needle.height = 16.0
+					_add_static_mesh(root, Vector3(x_off, 7.0, -7.0), needle, accent_mat, false)
+			_try_mount_glb(root, GLB_SOLAR_CATAMARAN, Vector3(9.5, 0.2, 3.5), Vector3(0.0, -35.0, 0.0), Vector3(0.95, 0.95, 0.95))
 			if player_controller != null:
 				player_controller.register_thermal_column(
 					"sky_weave_chimney", OUTER_STAGE_ORIGIN + Vector3(0.0, 0.0, -4.0), 4.5, 11.0, 26.0
 				)
 		"echo_sound_reaches":
-			# Curved bronze resonance arch + acoustic chime bell
-			var arch := TorusMesh.new()
-			arch.inner_radius = 6.5
-			arch.outer_radius = 7.4
-			_add_static_mesh(root, Vector3(0.0, 2.0, -6.0), arch, accent_mat, false, Vector3(90.0, 0.0, 0.0))
+			# Authored Bronze Wind Chime arch + Solar-Sail Catamaran + interactive Resonance Bell
+			_try_mount_glb(root, GLB_BRONZE_CHIME, Vector3(-7.2, 0.0, -7.5), Vector3(0.0, 22.0, 0.0), Vector3(1.6, 1.6, 1.6))
+			_try_mount_glb(root, GLB_SOLAR_CATAMARAN, Vector3(9.8, -0.3, -2.5), Vector3(0.0, 120.0, 0.0), Vector3(1.0, 1.0, 1.0))
 			var bell := CylinderMesh.new()
 			bell.top_radius = 0.5
 			bell.bottom_radius = 0.9
 			bell.height = 2.4
 			_add_interactable(
 				root, Vector3(0.0, 2.0, -6.0), "chime", "grotto_low_e_arch",
-				"Resonance Bell [Strike]", bell, landmark_mat, 1.4, "tuning_fork_chime", 2.4
+				"Resonance Bell [Tune]", bell, landmark_mat, 1.4, "tuning_fork_chime", 2.4
 			)
 		"drowned_transit_spine":
-			# Submerged maglev glass carriage frame
-			var car := BoxMesh.new()
-			car.size = Vector3(12.0, 3.2, 3.6)
-			_add_static_mesh(root, Vector3(0.0, 1.6, -8.0), car, landmark_mat, true)
+			# Authored streamlined Glass Express Maglev Carriage
+			if not _try_mount_glb(root, GLB_GLASS_EXPRESS, Vector3(0.0, 0.2, -8.5), Vector3.ZERO, Vector3(1.1, 1.1, 1.1)):
+				var car := BoxMesh.new()
+				car.size = Vector3(12.0, 3.2, 3.6)
+				_add_static_mesh(root, Vector3(0.0, 1.6, -8.0), car, landmark_mat, true)
 		"outer_glass_atoll":
-			# Rotating solar Prism Lighthouse column
-			var tower := CylinderMesh.new()
-			tower.top_radius = 1.4
-			tower.bottom_radius = 2.2
-			tower.height = 12.0
-			_add_static_mesh(root, Vector3(0.0, 5.5, -8.0), tower, accent_mat, true)
-			var lantern := SphereMesh.new()
-			lantern.radius = 2.0
-			lantern.height = 4.0
-			_add_static_mesh(root, Vector3(0.0, 12.0, -8.0), lantern, landmark_mat, false)
+			# Authored Pre-Flood Glass Spire Prism Lighthouse + Solar-Sail Catamaran
+			if not _try_mount_glb(root, GLB_GLASS_SPIRE, Vector3(0.0, -1.0, -9.5), Vector3.ZERO, Vector3(0.75, 0.85, 0.75)):
+				var tower := CylinderMesh.new()
+				tower.top_radius = 1.4
+				tower.bottom_radius = 2.2
+				tower.height = 12.0
+				_add_static_mesh(root, Vector3(0.0, 5.5, -8.0), tower, accent_mat, true)
+			_try_mount_glb(root, GLB_SOLAR_CATAMARAN, Vector3(-9.4, -0.2, 2.8), Vector3(0.0, 40.0, 0.0), Vector3(1.0, 1.0, 1.0))
 		"halite_caldera":
-			# Crystalline white salt spires (sprouting lotus blossoms if reformed!)
-			for off in [Vector3(-8.0, 4.5, -6.0), Vector3(8.0, 5.0, -6.0), Vector3(0.0, 6.2, -9.5)]:
+			# Authored Halite Brine Dredger rig + crystalline white salt spires (sprouting Salt-Lotus blossoms when reformed!)
+			_try_mount_glb(root, GLB_BRINE_DREDGER, Vector3(0.0, 0.0, -8.8), Vector3(0.0, 180.0, 0.0), Vector3(1.15, 1.15, 1.15))
+			for off in [Vector3(-8.5, 4.5, -5.5), Vector3(8.5, 5.0, -5.5)]:
 				var spire := PrismMesh.new()
-				spire.size = Vector3(3.2, 10.0, 3.2)
+				spire.size = Vector3(3.0, 9.5, 3.0)
 				_add_static_mesh(root, off, spire, accent_mat, false)
 			if int(world_vars.get("syndicate_pressure", 60)) <= 30:
 				var lotus := SphereMesh.new()
@@ -218,25 +247,27 @@ func _build_region_landmarks(
 				lotus.height = 1.0
 				_add_static_mesh(root, Vector3(0.0, 0.6, -3.0), lotus, landmark_mat, false)
 		"verdant_drift_shoals":
-			# Floating bamboo raft arches + luminous kelp pillars
+			# Authored Drift-Raft Bioluminescent Lantern Beacon + floating kelp fronds
+			_try_mount_glb(root, GLB_DRIFT_LANTERN, Vector3(0.0, 0.0, -8.2), Vector3.ZERO, Vector3(1.25, 1.25, 1.25))
+			_try_mount_glb(root, GLB_SOLAR_CATAMARAN, Vector3(9.0, -0.3, 4.0), Vector3(0.0, -65.0, 0.0), Vector3(0.95, 0.95, 0.95))
 			var frond := CylinderMesh.new()
 			frond.top_radius = 0.3
 			frond.bottom_radius = 0.55
 			frond.height = 6.0
-			for ang in [0.5, 1.8, 3.2, 4.7]:
+			for ang in [0.6, 2.1, 3.8, 5.1]:
 				_add_static_mesh(root, Vector3(cos(ang) * 9.5, 2.2, sin(ang) * 9.5), frond, landmark_mat, false)
 		"abyssal_pelagia":
-			# -890m Geodesic Dome + Towering Echo-One Double-Helix Pillar
+			# Authored -890m Geodesic Abyssal Seed Vault Airlock + Echo-One Double-Helix Core
+			if not _try_mount_glb(root, GLB_ABYSSAL_AIRLOCK, Vector3(0.0, 0.0, -8.5), Vector3.ZERO, Vector3(1.25, 1.25, 1.25)):
+				var core := CylinderMesh.new()
+				core.top_radius = 1.4
+				core.bottom_radius = 1.4
+				core.height = 11.0
+				_add_static_mesh(root, Vector3(0.0, 5.5, -6.5), core, landmark_mat, false)
 			var rib := TorusMesh.new()
 			rib.inner_radius = 11.8
 			rib.outer_radius = 12.3
 			_add_static_mesh(root, Vector3(0.0, 1.5, 0.0), rib, accent_mat, false, Vector3(90.0, 0.0, 0.0))
-			_add_static_mesh(root, Vector3(0.0, 1.5, 0.0), rib, accent_mat, false, Vector3(90.0, 90.0, 0.0))
-			var core := CylinderMesh.new()
-			core.top_radius = 1.4
-			core.bottom_radius = 1.4
-			core.height = 11.0
-			_add_static_mesh(root, Vector3(0.0, 5.5, -6.5), core, landmark_mat, false)
 
 
 func _get_region_palette(region_id: String, world_vars: Dictionary) -> Dictionary:

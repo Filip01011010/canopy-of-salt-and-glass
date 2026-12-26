@@ -61,6 +61,17 @@ func apply_skill_and_equipment_modifiers(mods: Dictionary) -> void:
 	thermal_lift_multiplier = float(mods.get("thermal_lift_mult", 1.0))
 
 
+func sync_equipped_gear_visuals(equipped_by_slot: Dictionary) -> void:
+	if _player_rig != null:
+		_player_rig.update_equipped_gear_visuals(equipped_by_slot)
+
+
+func get_visible_gear_attachments() -> Array[String]:
+	if _player_rig != null:
+		return _player_rig.get_visible_gear_attachments()
+	return []
+
+
 func _build_player_character_rig() -> void:
 	var old_body := get_node_or_null("BodyMesh")
 	if old_body != null and old_body is Node3D:

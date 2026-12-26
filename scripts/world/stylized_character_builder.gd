@@ -174,6 +174,108 @@ func build_character(faction_id: String, is_player: bool = false, seed_offset: f
 		var gem := PrismMesh.new()
 		gem.size = Vector3(0.16, 0.24, 0.16)
 		_add_part(_body_pivot, Vector3(0.42, 1.62, 0.0), gem, _posture_gem_mat)
+	else:
+		_build_player_gear_attachments()
+
+
+var _gear_attachments: Dictionary = {}
+
+
+func _build_player_gear_attachments() -> void:
+	if _body_pivot == null or _head_pivot == null:
+		return
+
+	# 1. Stratosphere Thermal Glider Harness (twin gilded solar stabilizer fins)
+	var harness := Node3D.new()
+	harness.name = "Gear_ThermalGliderHarness"
+	harness.visible = false
+	_body_pivot.add_child(harness)
+	var gold_mat := _make_toon_mat(Color(1.0, 0.82, 0.26, 1.0), Color(0.75, 0.98, 1.0, 1.0), 0.95)
+	for side in [-1.0, 1.0]:
+		var fin := BoxMesh.new()
+		fin.size = Vector3(0.42, 0.62, 0.08)
+		_add_part(harness, Vector3(side * 0.34, 1.08, 0.28), fin, gold_mat, Vector3(12.0, side * 18.0, -side * 22.0))
+	_gear_attachments["thermal_glider_harness"] = harness
+
+	# 2. Resonance Glass Harp Bow (luminous cyan crystal bow slung diagonally on back)
+	var harp := Node3D.new()
+	harp.name = "Gear_GlassHarpBow"
+	harp.visible = false
+	_body_pivot.add_child(harp)
+	var cyan_mat := _make_toon_mat(Color(0.32, 0.96, 1.0, 1.0), Color(0.95, 1.0, 1.0, 1.0), 1.15)
+	var bow_arc := TorusMesh.new()
+	bow_arc.inner_radius = 0.28
+	bow_arc.outer_radius = 0.33
+	_add_part(harp, Vector3(0.0, 1.04, 0.30), bow_arc, cyan_mat, Vector3(90.0, 0.0, 28.0))
+	_gear_attachments["glass_harp_bow"] = harp
+
+	# 3. Optical Decryptor Lens (amber-cyan holo eyepiece visor on Courier head)
+	var lens := Node3D.new()
+	lens.name = "Gear_OptiDecryptorLens"
+	lens.visible = false
+	_head_pivot.add_child(lens)
+	var lens_mat := _make_toon_mat(Color(0.28, 0.92, 0.98, 1.0), Color(1.0, 0.95, 0.65, 1.0), 1.2)
+	var monocle := CylinderMesh.new()
+	monocle.top_radius = 0.075
+	monocle.bottom_radius = 0.075
+	monocle.height = 0.07
+	_add_part(lens, Vector3(0.09, 0.03, -0.23), monocle, lens_mat, Vector3(90.0, 0.0, 0.0))
+	_gear_attachments["opti_decryptor_lens"] = lens
+
+	# 4. Abyssal Rebreather Rig (titanium dive collar + glowing teal pressure canisters)
+	var rebreather := Node3D.new()
+	rebreather.name = "Gear_AbyssalRebreather"
+	rebreather.visible = false
+	_body_pivot.add_child(rebreather)
+	var dive_mat := _make_toon_mat(Color(0.22, 0.86, 0.78, 1.0), Color(0.85, 1.0, 1.0, 1.0), 1.0)
+	var collar := TorusMesh.new()
+	collar.inner_radius = 0.22
+	collar.outer_radius = 0.30
+	_add_part(rebreather, Vector3(0.0, 1.26, 0.0), collar, dive_mat, Vector3(90.0, 0.0, 0.0))
+	for side in [-1.0, 1.0]:
+		var tank := CylinderMesh.new()
+		tank.top_radius = 0.08
+		tank.bottom_radius = 0.08
+		tank.height = 0.48
+		_add_part(rebreather, Vector3(side * 0.14, 0.94, 0.28), tank, dive_mat)
+	_gear_attachments["abyssal_rebreather_rig"] = rebreather
+
+	# 5. Bioluminescent Strobe Lantern (warm emerald-cyan hip lantern)
+	var lantern := Node3D.new()
+	lantern.name = "Gear_BiolumLantern"
+	lantern.visible = false
+	_body_pivot.add_child(lantern)
+	var orb_mat := StandardMaterial3D.new()
+	orb_mat.albedo_color = Color(0.38, 1.0, 0.82, 1.0)
+	orb_mat.emission_enabled = true
+	orb_mat.emission = Color(0.32, 1.0, 0.78, 1.0)
+	orb_mat.emission_energy_multiplier = 1.6
+	var orb := SphereMesh.new()
+	orb.radius = 0.11
+	orb.height = 0.22
+	_add_part(lantern, Vector3(-0.32, 0.68, -0.06), orb, orb_mat)
+	_gear_attachments["biolum_strobe_lantern"] = lantern
+
+
+func update_equipped_gear_visuals(equipped_by_slot: Dictionary) -> void:
+	var active_ids: Array[String] = []
+	for slot_id in equipped_by_slot.keys():
+		var iid := str(equipped_by_slot[slot_id])
+		if not iid.is_empty():
+			active_ids.append(iid)
+	for gear_id in _gear_attachments.keys():
+		var node: Node3D = _gear_attachments[gear_id]
+		if node != null and is_instance_valid(node):
+			node.visible = (gear_id in active_ids)
+
+
+func get_visible_gear_attachments() -> Array[String]:
+	var shown: Array[String] = []
+	for gear_id in _gear_attachments.keys():
+		var node: Node3D = _gear_attachments[gear_id]
+		if node != null and is_instance_valid(node) and node.visible:
+			shown.append(str(gear_id))
+	return shown
 
 
 func _build_archive_ai_rig() -> void:

@@ -32,6 +32,8 @@ var world_vfx: WorldVFXManager
 var acoustic_synth: AcousticChimeSynth
 var save_slots: SaveSlotManager
 var title_overlay: TitleAndSettingsOverlay
+var ending_director: EndingEpilogueDirector
+var minigame_overlay: SolarpunkMinigameOverlay
 var canopy_hud: CanopyHUDController
 var mod_skiff_glider: ModSkiffAndGlider
 var mod_diving_salvage: ModDivingSalvage
@@ -116,11 +118,29 @@ func _ready() -> void:
 	canopy_hud.skill_unlock_requested.connect(_on_hud_skill_unlock_requested)
 	canopy_hud.equip_item_requested.connect(_on_hud_equip_item_requested)
 	canopy_hud.tool_action_requested.connect(_on_hud_tool_action_requested)
+	canopy_hud.summit_epilogue_requested.connect(_on_hud_summit_requested)
+	canopy_hud.minigame_requested.connect(_on_hud_minigame_requested)
 	canopy_hud.skiff_toggle_requested.connect(_on_hud_skiff_toggle)
 	canopy_hud.pause_menu_requested.connect(func(): title_overlay.show_title_menu(save_slots, true))
 	canopy_hud.jump_or_glide_pressed.connect(_on_hud_jump_or_glide)
 	canopy_hud.joystick_moved.connect(_on_hud_joystick_moved)
 	$HUD.add_child(canopy_hud)
+
+	ending_director = EndingEpilogueDirector.new()
+	ending_director.name = "EndingEpilogueDirector"
+	ending_director.free_sail_requested.connect(func():
+		log_box.append_text("[color=#ffd166][Pelagic Summit] Continuing Post-Summit Free Sail across the Pelagic Crown![/color]\n")
+		if canopy_hud != null:
+			canopy_hud.show_toast("Post-Summit Free Sail Active", 2.5)
+	)
+	ending_director.new_voyage_plus_requested.connect(_on_new_voyage_plus_requested)
+	$HUD.add_child(ending_director)
+
+	minigame_overlay = SolarpunkMinigameOverlay.new()
+	minigame_overlay.name = "SolarpunkMinigameOverlay"
+	minigame_overlay.acoustic_tuning_completed.connect(_on_acoustic_tuning_completed)
+	minigame_overlay.coral_splicing_completed.connect(_on_coral_splicing_completed)
+	$HUD.add_child(minigame_overlay)
 
 	title_overlay = TitleAndSettingsOverlay.new()
 	title_overlay.name = "TitleAndSettingsOverlay"
@@ -317,6 +337,7 @@ func _apply_progression_to_world() -> void:
 	var mods := player_progression.get_computed_modifiers()
 	if player_body != null:
 		player_body.apply_skill_and_equipment_modifiers(mods)
+		player_body.sync_equipped_gear_visuals(player_progression.equipped_by_slot)
 	if canopy_hud != null:
 		canopy_hud.update_skills_badge(player_progression.get_courier_level(), player_progression.get_available_skill_points())
 		canopy_hud.update_tool_action_strip(player_progression.get_active_tool_actions())
@@ -556,6 +577,81 @@ func _on_hud_tool_action_requested(verb: String, item_id: String) -> void:
 	log_box.append_text("[color=#9bf6ff][Equipped Tool] %s (%s) +%d XP[/color]\n" % [verb, item_id, xp_gained])
 	if canopy_hud != null:
 		canopy_hud.show_toast("Used %s (+%d XP)" % [item_id.replace("_", " ").capitalize(), xp_gained], 2.2)
+	_sync_live_state_from_rust(true)
+	_refresh_status_bar()
+
+
+func _on_hud_summit_requested() -> void:
+	if ending_director == null:
+		return
+	_sync_live_state_from_rust(false)
+	ending_director.show_summit_epilogue(
+		live_world_vars,
+		live_quests,
+		live_npc_stats,
+		live_discovered_lore,
+		live_triggered_twists,
+		reactive_director,
+		player_progression
+	)
+
+
+func _on_new_voyage_plus_requested() -> void:
+	_talked_sable = false
+	_visited_spires = false
+	var saved_skills := player_progression.to_dict() if player_progression != null else {}
+	ChronicleRuntime.load_world_file(WORLD_PATH)
+	if player_progression != null and not saved_skills.is_empty():
+		player_progression.from_dict(saved_skills)
+		_apply_progression_to_world()
+	if canopy_hud != null:
+		canopy_hud.show_toast("New Voyage+ Started — Courier Skills Preserved!", 3.5)
+
+
+func _on_hud_minigame_requested(kind: String) -> void:
+	if minigame_overlay == null:
+		return
+	if kind == "acoustic":
+		var tool_id := str(player_progression.equipped_by_slot.get("acoustic_instrument", "tuning_fork_chime")) if player_progression != null else "tuning_fork_chime"
+		var target_hz := 392.0 if current_location_id == "glass_spire_rooftops" else 329.6
+		minigame_overlay.open_acoustic_tuner(current_location_id, target_hz, tool_id, acoustic_synth)
+	elif kind == "coral":
+		var tool_id := str(player_progression.equipped_by_slot.get("salvage_utility", "coral_spore_ampoule")) if player_progression != null else "coral_spore_ampoule"
+		minigame_overlay.open_coral_splicer(current_location_id, tool_id)
+
+
+func _on_acoustic_tuning_completed(target_id: String, tool_id: String, accuracy_pct: float, bonus_xp: int) -> void:
+	if acoustic_synth != null:
+		acoustic_synth.play_chime_note("glass_spire_chime_high")
+	if world_vfx != null and player_body != null:
+		world_vfx.spawn_chime_resonance_ring(player_body.global_position + Vector3(0.0, 1.2, 0.0))
+	ChronicleRuntime.emit_action("TUNE_CHIME", target_id, tool_id)
+	if player_progression != null:
+		player_progression.award_xp_for_source("TUNE_CHIME")
+		player_progression.total_xp += bonus_xp
+		player_progression.branch_xp["branch_acoustics"] = int(player_progression.branch_xp.get("branch_acoustics", 0)) + bonus_xp
+		player_progression.skill_points_earned = 1 + int(player_progression.total_xp / maxi(player_progression.xp_per_skill_point, 1))
+		player_progression.progression_changed.emit()
+	log_box.append_text("[color=#80ffdb][Acoustic Harmonic Locked] %.1f%% match on %s (+%d bonus Acoustics XP)![/color]\n" % [accuracy_pct, target_id, bonus_xp])
+	if canopy_hud != null:
+		canopy_hud.show_toast("Harmonic Locked (%.0f%%) +%d XP!" % [accuracy_pct, bonus_xp], 3.0)
+	_sync_live_state_from_rust(true)
+	_refresh_status_bar()
+
+
+func _on_coral_splicing_completed(target_id: String, tool_id: String, strain_name: String, stability_pct: float, bonus_xp: int) -> void:
+	if acoustic_synth != null:
+		acoustic_synth.play_lore_awakened()
+	ChronicleRuntime.emit_action("PLANT_CORAL", target_id, tool_id)
+	if player_progression != null:
+		player_progression.award_xp_for_source("PLANT_CORAL")
+		player_progression.total_xp += bonus_xp
+		player_progression.branch_xp["branch_reef_ecology"] = int(player_progression.branch_xp.get("branch_reef_ecology", 0)) + bonus_xp
+		player_progression.skill_points_earned = 1 + int(player_progression.total_xp / maxi(player_progression.xp_per_skill_point, 1))
+		player_progression.progression_changed.emit()
+	log_box.append_text("[color=#7bf1a8][Coral Spliced] Cultured %s (%.0f%% stability, +%d bonus Reef Ecology XP)![/color]\n" % [strain_name, stability_pct, bonus_xp])
+	if canopy_hud != null:
+		canopy_hud.show_toast("Spliced %s (+%d XP)!" % [strain_name, bonus_xp], 3.0)
 	_sync_live_state_from_rust(true)
 	_refresh_status_bar()
 

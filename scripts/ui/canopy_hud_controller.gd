@@ -23,6 +23,8 @@ signal skills_drawer_requested()
 signal skill_unlock_requested(skill_id: String)
 signal equip_item_requested(item_id: String)
 signal tool_action_requested(verb: String, item_id: String)
+signal summit_epilogue_requested()
+signal minigame_requested(kind: String)
 signal skiff_toggle_requested()
 signal pause_menu_requested()
 signal jump_or_glide_pressed()
@@ -103,7 +105,7 @@ func _build_tool_action_bar() -> void:
 	_tool_bar.anchor_right = 1.0
 	_tool_bar.anchor_top = 1.0
 	_tool_bar.anchor_bottom = 1.0
-	_tool_bar.offset_left = -560.0
+	_tool_bar.offset_left = -740.0
 	_tool_bar.offset_top = -160.0
 	_tool_bar.offset_right = -16.0
 	_tool_bar.offset_bottom = -120.0
@@ -117,6 +119,16 @@ func update_tool_action_strip(actions: Array[Dictionary]) -> void:
 		return
 	for c in _tool_bar.get_children():
 		c.queue_free()
+	var tune_btn := Button.new()
+	tune_btn.text = "Tune Chime"
+	tune_btn.pressed.connect(func(): minigame_requested.emit("acoustic"))
+	_tool_bar.add_child(tune_btn)
+
+	var splice_btn := Button.new()
+	splice_btn.text = "Splice Coral"
+	splice_btn.pressed.connect(func(): minigame_requested.emit("coral"))
+	_tool_bar.add_child(splice_btn)
+
 	for act in actions:
 		var btn := Button.new()
 		btn.text = str(act.get("label", "Use Tool"))
@@ -175,6 +187,11 @@ func _build_quick_action_bar() -> void:
 	_skills_button.text = "Skills Lv.1 (+1)"
 	_skills_button.pressed.connect(func(): skills_drawer_requested.emit())
 	_action_bar.add_child(_skills_button)
+
+	var btn_summit := Button.new()
+	btn_summit.text = "Summit"
+	btn_summit.pressed.connect(func(): summit_epilogue_requested.emit())
+	_action_bar.add_child(btn_summit)
 
 	var btn_codex := Button.new()
 	btn_codex.text = "NPCs"

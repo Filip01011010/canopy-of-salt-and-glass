@@ -347,6 +347,124 @@ def build_aegis_dive_pod() -> list[MeshPart]:
     return [hull, glass]
 
 
+def build_sky_weave_wind_harp() -> list[MeshPart]:
+    frame = MeshPart("CarbonBambooFrame", (0.84, 0.68, 0.36, 1.0), 0.18, 0.55)
+    # Swept parabolic twin masts + crown crossbeam
+    frame.add_loft([
+        _circle_ring(-2.4, 0.0, 0.0, 0.48, 0.48, 8),
+        _circle_ring(-2.1, 5.5, 0.0, 0.34, 0.34, 8),
+        _circle_ring(-1.2, 11.0, 0.0, 0.22, 0.22, 8),
+    ])
+    frame.add_loft([
+        _circle_ring(2.4, 0.0, 0.0, 0.48, 0.48, 8),
+        _circle_ring(2.1, 5.5, 0.0, 0.34, 0.34, 8),
+        _circle_ring(1.2, 11.0, 0.0, 0.22, 0.22, 8),
+    ])
+    frame.add_box((0.0, 11.0, 0.0), (2.9, 0.42, 0.45))
+    frame.add_box((0.0, 0.4, 0.0), (5.4, 0.65, 1.4))
+
+    strings = MeshPart("AeolianStrings", (0.64, 0.96, 1.0, 0.92), 0.72, 0.22, emissive=(0.18, 0.44, 0.50))
+    for i in range(7):
+        x = -1.5 + i * 0.5
+        strings.add_box((x, 5.6, 0.0), (0.05, 10.2, 0.05))
+    # Solar wind vane finial
+    vane = MeshPart("SolarVane", (0.98, 0.80, 0.28, 1.0), 0.55, 0.32, emissive=(0.24, 0.18, 0.05))
+    vane.add_icosphere((0.0, 12.1, 0.0), 0.75, 0.75, 0.75, rings=4, segs=8)
+    return [frame, strings, vane]
+
+
+def build_halite_brine_dredger() -> list[MeshPart]:
+    hull = MeshPart("SaltTitaniumHull", (0.86, 0.84, 0.78, 1.0), 0.42, 0.48)
+    hull.add_box((0.0, 1.2, 0.0), (6.4, 2.2, 4.0))
+    hull.add_box((-2.2, 3.2, -0.5), (1.4, 2.4, 1.6))
+    hull.add_box((2.2, 3.2, -0.5), (1.4, 2.4, 1.6))
+    # Desalination vapor stacks
+    for x in (-1.2, 1.2):
+        hull.add_loft([
+            _circle_ring(x, 2.3, 0.9, 0.42, 0.42, 8),
+            _circle_ring(x, 6.5, 0.9, 0.32, 0.32, 8),
+        ])
+
+    salt = MeshPart("HaliteCrystalScoop", (0.98, 0.74, 0.32, 1.0), 0.25, 0.35, emissive=(0.28, 0.16, 0.04))
+    salt.add_box((0.0, 0.5, -2.6), (4.8, 1.1, 1.6))
+    salt.add_icosphere((0.0, 4.6, -0.5), 1.05, 0.85, 1.05, rings=4, segs=8)
+    return [hull, salt]
+
+
+def build_abyssal_seed_vault_airlock() -> list[MeshPart]:
+    ring = MeshPart("AbyssalTitaniumBulkhead", (0.24, 0.34, 0.44, 1.0), 0.58, 0.36)
+    # Octagonal heavy pressure arch frame
+    for k in range(8):
+        a = k * math.pi * 0.25
+        cx, cy = math.cos(a) * 4.2, 4.4 + math.sin(a) * 4.2
+        ring.add_box((cx, cy, 0.0), (1.4, 1.4, 1.6))
+    ring.add_box((0.0, 0.5, 0.0), (8.6, 1.0, 2.6))
+
+    core = MeshPart("PelagiaSeedCore", (0.28, 0.96, 0.94, 0.88), 0.15, 0.18, emissive=(0.14, 0.54, 0.56))
+    core.add_icosphere((0.0, 4.4, 0.0), 2.2, 2.6, 1.1, rings=6, segs=12)
+    gold = MeshPart("ArchiveHelix", (0.98, 0.82, 0.30, 1.0), 0.65, 0.28, emissive=(0.26, 0.20, 0.05))
+    for i in range(6):
+        y = 1.6 + i * 1.1
+        a = i * 1.05
+        gold.add_icosphere((math.cos(a) * 2.5, y, math.sin(a) * 1.1), 0.34, 0.34, 0.34, rings=3, segs=6)
+        gold.add_icosphere((-math.cos(a) * 2.5, y, -math.sin(a) * 1.1), 0.34, 0.34, 0.34, rings=3, segs=6)
+    return [ring, core, gold]
+
+
+def build_solar_sail_catamaran() -> list[MeshPart]:
+    hull = MeshPart("CatamaranTwinHulls", (0.88, 0.84, 0.72, 1.0), 0.14, 0.60)
+    for x in (-1.8, 1.8):
+        hull.add_loft([
+            _circle_ring(x, 0.2, -3.4, 0.16, 0.22, 6),
+            _circle_ring(x, 0.3, -1.2, 0.58, 0.45, 6),
+            _circle_ring(x, 0.3, 1.4, 0.54, 0.42, 6),
+            _circle_ring(x, 0.2, 3.4, 0.18, 0.22, 6),
+        ])
+    hull.add_box((0.0, 0.75, 0.0), (3.8, 0.24, 3.6))
+
+    sail = MeshPart("PhotovoltaicWingSail", (0.98, 0.76, 0.24, 0.90), 0.32, 0.34, emissive=(0.22, 0.16, 0.04))
+    sail.add_tri((0.0, 6.4, -0.4), (1.9, 1.2, 2.2), (0.0, 1.2, -1.6))
+    sail.add_tri((0.0, 6.4, -0.4), (-1.9, 1.2, 2.2), (0.0, 1.2, -1.6))
+    return [hull, sail]
+
+
+def build_drift_raft_lantern_beacon() -> list[MeshPart]:
+    bamboo = MeshPart("WovenDriftBamboo", (0.58, 0.44, 0.24, 1.0), 0.0, 0.84)
+    bamboo.add_loft([
+        _circle_ring(0.0, 0.0, 0.0, 2.6, 2.6, 8),
+        _circle_ring(0.0, 0.55, 0.0, 2.4, 2.4, 8),
+    ])
+    for k in range(4):
+        a = k * math.pi * 0.5 + 0.4
+        px, pz = math.cos(a) * 1.8, math.sin(a) * 1.8
+        bamboo.add_loft([
+            _circle_ring(px, 0.5, pz, 0.16, 0.16, 6),
+            _circle_ring(px * 0.65, 4.8, pz * 0.65, 0.12, 0.12, 6),
+        ])
+    bamboo.add_loft([
+        _circle_ring(0.0, 4.6, 0.0, 2.4, 2.4, 8),
+        _circle_ring(0.0, 5.8, 0.0, 0.35, 0.35, 8),
+    ])
+
+    orb = MeshPart("BiolumKelpLantern", (0.34, 0.98, 0.76, 0.92), 0.05, 0.25, emissive=(0.16, 0.56, 0.40))
+    orb.add_icosphere((0.0, 3.1, 0.0), 1.05, 1.25, 1.05, rings=5, segs=10)
+    return [bamboo, orb]
+
+
+def build_glass_express_monorail_car() -> list[MeshPart]:
+    chassis = MeshPart("BrassMaglevChassis", (0.68, 0.54, 0.30, 1.0), 0.58, 0.36)
+    chassis.add_box((0.0, 0.9, 0.0), (10.8, 1.2, 3.2))
+    chassis.add_box((-4.0, 0.2, 0.0), (2.2, 0.6, 2.6))
+    chassis.add_box((4.0, 0.2, 0.0), (2.2, 0.6, 2.6))
+
+    canopy = MeshPart("GlassExpressCanopy", (0.28, 0.86, 0.94, 0.82), 0.18, 0.16, emissive=(0.10, 0.34, 0.40))
+    canopy.add_loft([
+        [(-5.6, 1.5, -1.4), (5.6, 1.5, -1.4), (5.6, 1.5, 1.4), (-5.6, 1.5, 1.4)],
+        [(-4.6, 3.3, -1.1), (4.6, 3.3, -1.1), (4.6, 3.3, 1.1), (-4.6, 3.3, 1.1)],
+    ])
+    return [chassis, canopy]
+
+
 def main() -> None:
     builders = {
         "sky_mangrove_tree.glb": build_sky_mangrove_tree,
@@ -355,6 +473,12 @@ def main() -> None:
         "bronze_wind_chime.glb": build_bronze_wind_chime,
         "glass_spire_crown.glb": build_glass_spire_crown,
         "aegis_dive_pod.glb": build_aegis_dive_pod,
+        "sky_weave_wind_harp.glb": build_sky_weave_wind_harp,
+        "halite_brine_dredger.glb": build_halite_brine_dredger,
+        "abyssal_seed_vault_airlock.glb": build_abyssal_seed_vault_airlock,
+        "solar_sail_catamaran.glb": build_solar_sail_catamaran,
+        "drift_raft_lantern_beacon.glb": build_drift_raft_lantern_beacon,
+        "glass_express_monorail_car.glb": build_glass_express_monorail_car,
     }
     for fname, fn in builders.items():
         out = OUT_DIR / fname

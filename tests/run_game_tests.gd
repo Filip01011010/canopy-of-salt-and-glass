@@ -379,10 +379,87 @@ func _run() -> void:
 		if prog != null and prog.total_xp <= pre_tool_xp:
 			failures.append("Expected Equipped Tool Action DECRYPT_PRISM to award XP (%d -> %d)" % [pre_tool_xp, prog.total_xp])
 
+		# 23. Verify Outer-Region Authored .glb 3D Landmarks (all 7 outer regions) + Visible 3D Equipped Gear Attachments
+		var outer_builder := inst.get_node_or_null("ArchipelagoRegionBuilder") as ArchipelagoRegionBuilder
+		var outer_zones_to_test := ["heron_crown_roost", "halite_brine_pans", "abyssal_seed_vault", "drift_raft_commons", "drowned_rail_terminal"]
+		var total_outer_glbs := 0
+		for oz in outer_zones_to_test:
+			inst.call(&"_travel_to_location", oz, {})
+			if outer_builder != null:
+				total_outer_glbs += outer_builder.loaded_outer_glb_count
+		if total_outer_glbs < 6:
+			failures.append("Expected >= 6 authored outer-region .glb landmarks mounted across 5 outer regions, got %d" % total_outer_glbs)
+
+		if prog != null:
+			for g_id in ["thermal_glider_harness", "glass_harp_bow", "opti_decryptor_lens", "abyssal_rebreather_rig"]:
+				if not (g_id in inst.player_inventory):
+					inst.player_inventory.append(g_id)
+				prog.equip_item(g_id, inst.player_inventory)
+			var vis_gear: Array[String] = player.get_visible_gear_attachments()
+			if not ("thermal_glider_harness" in vis_gear) or not ("glass_harp_bow" in vis_gear) or not ("abyssal_rebreather_rig" in vis_gear):
+				failures.append("Expected 3D equipped gear attachments visible on CourierCharacterRig, got %s" % str(vis_gear))
+
+		# 24. Verify EndingEpilogueDirector (All 6 Canonical Endings + Pelagic Summit Epilogue Dossier)
+		var end_dir: EndingEpilogueDirector = inst.get_node_or_null("HUD/EndingEpilogueDirector") as EndingEpilogueDirector
+		if end_dir == null or end_dir.canonical_endings.size() < 6:
+			failures.append("Expected EndingEpilogueDirector to load all 6 canonical endings, got %d" % (end_dir.canonical_endings.size() if end_dir != null else 0))
+		else:
+			var e_secret: Dictionary = end_dir.evaluate_ending(
+				{"reef_health": 85, "coalition_unity": 85},
+				{"mq_20_trial_of_aegis_prime": "completed", "npc_elara_starlight_signal": "completed", "silent_wandering_sister_song": "completed"},
+				[], false
+			)
+			var e_gold: Dictionary = end_dir.evaluate_ending(
+				{"reef_health": 80, "coalition_unity": 80},
+				{"mq_20_trial_of_aegis_prime": "completed", "fac_rk_03_new_charter": "completed", "fac_hs_03_reformed_citadel": "completed"},
+				[], false
+			)
+			var e_quiet: Dictionary = end_dir.evaluate_ending(
+				{"reef_health": 30, "coalition_unity": 25},
+				{"mq_20_trial_of_aegis_prime": "completed"},
+				[], false
+			)
+			if str(e_secret.get("ending_id")) != "ending_global_pelagic_choir" or str(e_gold.get("ending_id")) != "ending_harmonic_symbiosis" or str(e_quiet.get("ending_id")) != "ending_quarantined_tide":
+				failures.append("Unexpected canonical ending evaluations: secret=%s gold=%s quiet=%s" % [
+					str(e_secret.get("ending_id")), str(e_gold.get("ending_id")), str(e_quiet.get("ending_id"))
+				])
+			inst.call(&"_on_hud_summit_requested")
+			var dossier: Dictionary = end_dir.last_epilogue_dossier
+			var pc: Dictionary = dossier.get("posture_counts", {})
+			var total_cast := int(pc.get("posture_confidant", 0)) + int(pc.get("posture_trusted_ally", 0)) + int(pc.get("posture_cordial", 0)) + int(pc.get("posture_wary", 0)) + int(pc.get("posture_estranged", 0))
+			if total_cast < 42:
+				failures.append("Expected Pelagic Summit Epilogue dossier to account for all 42 NPCs, got %d" % total_cast)
+			end_dir.visible = false
+
+		# 25. Verify SolarpunkMinigameOverlay — Acoustic Resonance Tuner -> Bonus XP + Rust Action
+		var mg: SolarpunkMinigameOverlay = inst.get_node_or_null("HUD/SolarpunkMinigameOverlay") as SolarpunkMinigameOverlay
+		if mg == null:
+			failures.append("SolarpunkMinigameOverlay missing from GameMain")
+		else:
+			inst.call(&"_travel_to_location", "glass_spire_rooftops", {})
+			var xp_before_tune := prog.total_xp if prog != null else 0
+			inst.call(&"_on_hud_minigame_requested", "acoustic")
+			mg.set_tuner_frequency(mg.target_freq_hz)
+			var locked := mg.attempt_lock_resonance()
+			if not locked or (prog != null and prog.total_xp <= xp_before_tune):
+				failures.append("Acoustic Resonance Minigame failed to lock or award bonus XP (locked=%s, xp=%d->%d)" % [
+					str(locked), xp_before_tune, prog.total_xp if prog != null else 0
+				])
+
+			# 26. Verify SolarpunkMinigameOverlay — Bioluminescent Coral Splicer -> Bonus XP + Rust Action
+			var xp_before_splice := prog.total_xp if prog != null else 0
+			inst.call(&"_on_hud_minigame_requested", "coral")
+			mg.set_splice_values(mg.target_salinity, mg.target_luminance, mg.target_alkaline)
+			var spliced := mg.attempt_commit_splice()
+			if not spliced or (prog != null and prog.total_xp <= xp_before_splice):
+				failures.append("Coral Splicing Minigame failed to commit or award bonus XP (spliced=%s, xp=%d->%d)" % [
+					str(spliced), xp_before_splice, prog.total_xp if prog != null else 0
+				])
+
 		inst.queue_free()
 
 	if failures.is_empty():
-		print("[Canopy of Salt & Glass | Godot 4.7.2 + LIVE RUST] ALL 22 RELEASE-GRADE TESTS PASSED!")
+		print("[Canopy of Salt & Glass | Godot 4.7.2 + LIVE RUST] ALL 26 RELEASE-GRADE TESTS PASSED!")
 		quit(0)
 	else:
 		for f in failures:

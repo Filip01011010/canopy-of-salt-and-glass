@@ -116,8 +116,8 @@ func spawn_chime_resonance_ring(world_pos: Vector3, tint: Color = Color(0.45, 0.
 	mat.emission_energy_multiplier = 1.6
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	ring.material_override = mat
-	ring.global_position = world_pos
 	add_child(ring)
+	ring.global_position = world_pos
 	_active_chime_rings.append({"node": ring, "mat": mat, "age": 0.0, "duration": 1.4})
 
 
