@@ -25,6 +25,7 @@ const INNER_CANOPY_3D_ZONES := [
 
 var reactive_director: ReactiveWorldDirector
 var player_progression: PlayerSkillsAndEquipment
+var trials_milestones: SolarpunkTrialsAndMilestones
 var weather_director: EnvironmentWeatherDirector
 var inner_canopy: InnerCanopyWorld
 var outer_regions: ArchipelagoRegionBuilder
@@ -69,8 +70,26 @@ func _ready() -> void:
 			acoustic_synth.play_lore_awakened()
 		if canopy_hud != null:
 			canopy_hud.show_toast("Skill Learned: %s" % sname, 3.0)
+		if trials_milestones != null and player_progression.unlocked_skills.size() >= 3:
+			trials_milestones.unlock_milestone("ms_skill_specialist")
 	)
 	add_child(player_progression)
+
+	trials_milestones = SolarpunkTrialsAndMilestones.new()
+	trials_milestones.name = "SolarpunkTrialsAndMilestones"
+	trials_milestones.set_player_tracker(player_body)
+	trials_milestones.trial_started.connect(func(_tid: String, ttitle: String, tgt: int):
+		log_box.append_text("[color=#ffd166][Trial Started] %s (%d checkpoints)[/color]\n" % [ttitle, tgt])
+		if canopy_hud != null:
+			canopy_hud.show_toast("Trial Active: %s (%d)" % [ttitle, tgt], 3.0)
+	)
+	trials_milestones.trial_completed.connect(_on_trial_completed)
+	trials_milestones.milestone_unlocked.connect(func(_mid: String, mtitle: String):
+		log_box.append_text("[color=#ffd166][b][Milestone Unlocked][/b] %s[/color]\n" % mtitle)
+		if canopy_hud != null:
+			canopy_hud.show_toast("Milestone Unlocked: %s" % mtitle, 3.2)
+	)
+	add_child(trials_milestones)
 
 	weather_director = EnvironmentWeatherDirector.new()
 	weather_director.name = "EnvironmentWeatherDirector"
@@ -219,7 +238,7 @@ func _on_world_loaded(world_id: String, manifest: Dictionary) -> void:
 		if typeof(dlg) == TYPE_DICTIONARY and dlg.has("npc_id") and dlg.has("id"):
 			dialogue_by_npc[str(dlg["npc_id"])] = str(dlg["id"])
 
-	title_label.text = "%s — %s" % [manifest.get("title", world_id), manifest.get("era", "")]
+	title_label.text = "%s (3400 CE)" % str(manifest.get("title", world_id))
 	var mode := "Native Rust GDExtension" if ChronicleRuntime.is_native_rust_active() else "Preview"
 	var loc_count: int = manifest.get("locations", []).size()
 	log_box.clear()
@@ -532,8 +551,41 @@ func _on_hud_journal_requested(tab_id: String) -> void:
 		reactive_director,
 		ChronicleRuntime.cartridge_preview,
 		live_triggered_twists,
-		reveal_weights
+		reveal_weights,
+		trials_milestones,
+		_on_start_trial_requested
 	)
+
+
+func _on_start_trial_requested(trial_id: String) -> void:
+	if trials_milestones == null:
+		return
+	var origin := player_body.global_position if player_body != null else Vector3.ZERO
+	if trial_id == "sky_ring_glide":
+		trials_milestones.start_sky_ring_trial(origin)
+	elif trial_id == "dive_optical_salvage":
+		trials_milestones.start_dive_salvage_trial(origin)
+
+
+func _on_trial_completed(trial_id: String, elapsed_sec: float, bonus_xp: int) -> void:
+	if acoustic_synth != null:
+		acoustic_synth.play_lore_awakened()
+	if world_vfx != null and player_body != null:
+		world_vfx.spawn_chime_resonance_ring(player_body.global_position + Vector3(0.0, 1.2, 0.0))
+	var verb := "GLIDE_THERMAL" if trial_id == "sky_ring_glide" else "DIVE_SALVAGE"
+	var branch := "branch_aero_gliding" if trial_id == "sky_ring_glide" else "branch_deep_salvage"
+	ChronicleRuntime.emit_action(verb, current_location_id, "")
+	if player_progression != null:
+		player_progression.award_xp_for_source(verb)
+		player_progression.total_xp += bonus_xp
+		player_progression.branch_xp[branch] = int(player_progression.branch_xp.get(branch, 0)) + bonus_xp
+		player_progression.skill_points_earned = 1 + int(player_progression.total_xp / maxi(player_progression.xp_per_skill_point, 1))
+		player_progression.progression_changed.emit()
+	log_box.append_text("[color=#ffd166][Trial Complete] %s finished in %.1fs (+%d bonus XP)![/color]\n" % [trial_id, elapsed_sec, bonus_xp])
+	if canopy_hud != null:
+		canopy_hud.show_toast("Trial Complete! (+%d XP)" % bonus_xp, 3.2)
+	_sync_live_state_from_rust(true)
+	_refresh_status_bar()
 
 
 func _on_hud_skills_drawer_requested() -> void:
@@ -555,6 +607,8 @@ func _on_hud_skill_unlock_requested(skill_id: String) -> void:
 func _on_hud_equip_item_requested(item_id: String) -> void:
 	if player_progression != null and player_progression.equip_item(item_id, player_inventory):
 		var iname := str(mod_bio_crafting.items_by_id.get(item_id, {}).get("name", item_id)) if mod_bio_crafting != null else item_id
+		if trials_milestones != null and int(player_progression.equippable_items.get(item_id, {}).get("tier", 1)) >= 2:
+			trials_milestones.unlock_milestone("ms_gear_outfitted")
 		if canopy_hud != null:
 			canopy_hud.show_toast("Equipped: %s" % iname, 2.2)
 		_on_hud_skills_drawer_requested()
@@ -567,6 +621,8 @@ func _on_hud_tool_action_requested(verb: String, item_id: String) -> void:
 	if verb == "GLIDE_THERMAL" and player_body != null:
 		player_body.trigger_jump_or_glide()
 	if verb in ["TUNE_CHIME", "PLAY_GLASS_HARP", "DEPLOY_BUOY"]:
+		if trials_milestones != null:
+			trials_milestones.unlock_milestone("ms_first_chime")
 		if acoustic_synth != null:
 			acoustic_synth.play_chime_note("glass_spire_chime_low")
 		if world_vfx != null and player_body != null:
@@ -585,6 +641,8 @@ func _on_hud_summit_requested() -> void:
 	if ending_director == null:
 		return
 	_sync_live_state_from_rust(false)
+	if trials_milestones != null:
+		trials_milestones.unlock_milestone("ms_pelagic_summit")
 	ending_director.show_summit_epilogue(
 		live_world_vars,
 		live_quests,
@@ -599,13 +657,15 @@ func _on_hud_summit_requested() -> void:
 func _on_new_voyage_plus_requested() -> void:
 	_talked_sable = false
 	_visited_spires = false
+	if trials_milestones != null:
+		trials_milestones.unlock_milestone("ms_new_voyage_plus")
 	var saved_skills := player_progression.to_dict() if player_progression != null else {}
 	ChronicleRuntime.load_world_file(WORLD_PATH)
 	if player_progression != null and not saved_skills.is_empty():
 		player_progression.from_dict(saved_skills)
 		_apply_progression_to_world()
 	if canopy_hud != null:
-		canopy_hud.show_toast("New Voyage+ Started — Courier Skills Preserved!", 3.5)
+		canopy_hud.show_toast("New Voyage+ Started — Courier Skills & Milestones Preserved!", 3.5)
 
 
 func _on_hud_minigame_requested(kind: String) -> void:
@@ -625,6 +685,9 @@ func _on_acoustic_tuning_completed(target_id: String, tool_id: String, accuracy_
 		acoustic_synth.play_chime_note("glass_spire_chime_high")
 	if world_vfx != null and player_body != null:
 		world_vfx.spawn_chime_resonance_ring(player_body.global_position + Vector3(0.0, 1.2, 0.0))
+	if trials_milestones != null:
+		trials_milestones.unlock_milestone("ms_first_chime")
+		trials_milestones.unlock_milestone("ms_harmonic_virtuoso")
 	ChronicleRuntime.emit_action("TUNE_CHIME", target_id, tool_id)
 	if player_progression != null:
 		player_progression.award_xp_for_source("TUNE_CHIME")
@@ -642,6 +705,8 @@ func _on_acoustic_tuning_completed(target_id: String, tool_id: String, accuracy_
 func _on_coral_splicing_completed(target_id: String, tool_id: String, strain_name: String, stability_pct: float, bonus_xp: int) -> void:
 	if acoustic_synth != null:
 		acoustic_synth.play_lore_awakened()
+	if trials_milestones != null:
+		trials_milestones.unlock_milestone("ms_coral_symbiont")
 	ChronicleRuntime.emit_action("PLANT_CORAL", target_id, tool_id)
 	if player_progression != null:
 		player_progression.award_xp_for_source("PLANT_CORAL")
@@ -790,6 +855,8 @@ func _on_hud_encounter_resolve(enemy_id: String) -> void:
 	var res := reactive_director.resolve_non_lethal_encounter(enemy_id, player_inventory)
 	if bool(res.get("ok", false)):
 		acoustic_synth.play_lore_awakened()
+		if trials_milestones != null:
+			trials_milestones.unlock_milestone("ms_zero_violence_paragon")
 		if player_progression != null:
 			player_progression.award_xp_for_source("RESOLVE_ENCOUNTER")
 		log_box.append_text("[color=#7bf1a8][Non-Lethal Resolution] %s: %s[/color]\n" % [
@@ -899,6 +966,8 @@ func _on_silent_lore_awakened(trigger: Dictionary) -> void:
 		live_world_vars["archive_whale_surfaced"] = true
 		cached_world_vars["archive_whale_surfaced"] = true
 		acoustic_synth.play_whale_song()
+		if trials_milestones != null:
+			trials_milestones.unlock_milestone("ms_whale_caller")
 		if inner_canopy != null:
 			inner_canopy.surface_archive_whale()
 	elif trig_id == "silent_kelp_blight_trigger":
@@ -916,6 +985,8 @@ func _on_plot_twist_revealed(twist_id: String) -> void:
 	log_box.append_text("[color=#ffd166][b][PLOT TWIST REVEALED][/b] %s[/color]\n" % twist_id)
 	if canopy_hud != null:
 		canopy_hud.show_toast("Plot Twist Revealed: %s" % twist_id, 4.5)
+	if twist_id == "twist_sable_echo_symbiosis" and trials_milestones != null:
+		trials_milestones.unlock_milestone("ms_living_silicon_pact")
 	_sync_live_state_from_rust(false)
 
 

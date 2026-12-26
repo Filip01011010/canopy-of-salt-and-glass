@@ -16452,9 +16452,9 @@
       },
       "choices": [
         {
-          "id": "fac_rk_01_spores_of_terrace_harmonic",
-          "label": "Resolve through ecological harmony & patient listening",
-          "outcome_text": "Word ripples warmly across the canopy as '[Reef Keepers I] Spores of the Lower Terrace' concludes in living balance.",
+          "id": "rk01_hand_graft_nursery",
+          "label": "Hand-graft wild alkaline coral polyps with Mira Chen across the lower terraces",
+          "outcome_text": "Bioluminescent turquoise tendrils anchor immediately along the shadowed mangrove knees, stabilizing pH levels.",
           "effects": [
             {
               "type": "set_quest_state",
@@ -16462,32 +16462,40 @@
               "state": "completed"
             },
             {
-              "type": "add_journal_entry",
-              "entry": "Completed [Reef Keepers I] Spores of the Lower Terrace via harmonic stewardship."
-            },
-            {
               "type": "discover_lore",
               "lore_id": "reef_overharvest_warning"
+            },
+            {
+              "type": "give_item",
+              "item": "coral_spore_ampoule"
             },
             {
               "type": "add_world_var_int",
               "var": "reef_health",
               "delta": 8
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "botanist_mira_chen",
+              "axis": "eco_stewardship",
+              "delta": 16,
+              "reason": "Hand-grafted alkaline coral nurseries",
+              "propagate_ripples": true
             },
             {
               "type": "change_npc_stat",
               "npc": "elder_sable",
               "axis": "harmony",
               "delta": 12,
-              "reason": "Resolved '[Reef Keepers I] Spores of the Lower Terrace' with ecological care",
+              "reason": "Nurtured the lower terraces without synthetic accelerators",
               "propagate_ripples": true
             }
           ]
         },
         {
-          "id": "fac_rk_01_spores_of_terrace_ingenuity",
-          "label": "Resolve through bio-silicon ingenuity & bold craft",
-          "outcome_text": "Artificers and navigators marvel at your inventive solution to '[Reef Keepers I] Spores of the Lower Terrace'.",
+          "id": "rk01_photovoltaic_incubator",
+          "label": "Use a gentle solar-warmed bio-incubator to double spore germination speed",
+          "outcome_text": "Two generations of resilient staghorn polyps bloom before dusk—Mira takes excited notes while Sable nods cautiously.",
           "effects": [
             {
               "type": "set_quest_state",
@@ -16495,24 +16503,37 @@
               "state": "completed"
             },
             {
-              "type": "add_journal_entry",
-              "entry": "Completed [Reef Keepers I] Spores of the Lower Terrace via bio-silicon ingenuity."
-            },
-            {
               "type": "discover_lore",
               "lore_id": "reef_overharvest_warning"
             },
             {
+              "type": "give_item",
+              "item": "spore_splicer_pipette"
+            },
+            {
               "type": "add_world_var_int",
               "var": "reef_health",
-              "delta": 8
+              "delta": 10
+            },
+            {
+              "type": "add_world_var_int",
+              "var": "salvage_power",
+              "delta": 4
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "botanist_mira_chen",
+              "axis": "ingenuity",
+              "delta": 15,
+              "reason": "Accelerated coral germination cleanly with solar warmth",
+              "propagate_ripples": true
             },
             {
               "type": "change_npc_stat",
               "npc": "elder_sable",
-              "axis": "ingenuity",
-              "delta": 12,
-              "reason": "Resolved '[Reef Keepers I] Spores of the Lower Terrace' with clever engineering",
+              "axis": "trust",
+              "delta": 6,
+              "reason": "Proved solar-assisted growth can respect reef rhythms",
               "propagate_ripples": true
             }
           ]
@@ -16545,18 +16566,14 @@
       },
       "choices": [
         {
-          "id": "fac_rk_02_nursery_convoy_harmonic",
-          "label": "Resolve through ecological harmony & patient listening",
-          "outcome_text": "Word ripples warmly across the canopy as '[Reef Keepers II] The Floating Nursery Convoy' concludes in living balance.",
+          "id": "rk02_escort_lantern_lane",
+          "label": "Guide the floating nursery barges along the lantern-ray migration lane with acoustic beacons",
+          "outcome_text": "Glowing manta-like rays swim beneath every keel, parting drifting salt-silt until the convoy docks safely in Drift Shoals.",
           "effects": [
             {
               "type": "set_quest_state",
               "quest": "fac_rk_02_nursery_convoy",
               "state": "completed"
-            },
-            {
-              "type": "add_journal_entry",
-              "entry": "Completed [Reef Keepers II] The Floating Nursery Convoy via harmonic stewardship."
             },
             {
               "type": "discover_lore",
@@ -16565,31 +16582,40 @@
             {
               "type": "add_world_var_int",
               "var": "reef_health",
+              "delta": 9
+            },
+            {
+              "type": "add_world_var_int",
+              "var": "coalition_unity",
               "delta": 8
             },
             {
               "type": "change_npc_stat",
-              "npc": "botanist_mira_chen",
-              "axis": "harmony",
-              "delta": 12,
-              "reason": "Resolved '[Reef Keepers II] The Floating Nursery Convoy' with ecological care",
+              "npc": "steward_kael_drift",
+              "axis": "trust",
+              "delta": 16,
+              "reason": "Delivered the living nursery convoy safely across the shoals",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "caretaker_maren_junior",
+              "axis": "warmth",
+              "delta": 14,
+              "reason": "Protected the juvenile lantern-rays along the passage",
               "propagate_ripples": true
             }
           ]
         },
         {
-          "id": "fac_rk_02_nursery_convoy_ingenuity",
-          "label": "Resolve through bio-silicon ingenuity & bold craft",
-          "outcome_text": "Artificers and navigators marvel at your inventive solution to '[Reef Keepers II] The Floating Nursery Convoy'.",
+          "id": "rk02_share_spores_caldera_border",
+          "label": "Donate a third of the spore tanks to neutralize acidic runoff at the Halite border locks",
+          "outcome_text": "Border lockkeepers stare in disbelief as living emerald moss seals their corroded brine seams—trust bridges an old divide.",
           "effects": [
             {
               "type": "set_quest_state",
               "quest": "fac_rk_02_nursery_convoy",
               "state": "completed"
-            },
-            {
-              "type": "add_journal_entry",
-              "entry": "Completed [Reef Keepers II] The Floating Nursery Convoy via bio-silicon ingenuity."
             },
             {
               "type": "discover_lore",
@@ -16598,14 +16624,32 @@
             {
               "type": "add_world_var_int",
               "var": "reef_health",
-              "delta": 8
+              "delta": 6
+            },
+            {
+              "type": "add_world_var_int",
+              "var": "syndicate_pressure",
+              "delta": -10
+            },
+            {
+              "type": "add_world_var_int",
+              "var": "coalition_unity",
+              "delta": 12
             },
             {
               "type": "change_npc_stat",
               "npc": "botanist_mira_chen",
-              "axis": "ingenuity",
+              "axis": "warmth",
+              "delta": 14,
+              "reason": "Extended ecological generosity across faction borders",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "warden_sela_voss",
+              "axis": "trust",
               "delta": 12,
-              "reason": "Resolved '[Reef Keepers II] The Floating Nursery Convoy' with clever engineering",
+              "reason": "Repaired border brine seepage with living coral buffers",
               "propagate_ripples": true
             }
           ]
@@ -16638,9 +16682,9 @@
       },
       "choices": [
         {
-          "id": "fac_rk_03_new_charter_harmonic",
-          "label": "Resolve through ecological harmony & patient listening",
-          "outcome_text": "Word ripples warmly across the canopy as '[Reef Keepers III] Charter of Living Symbiosis' concludes in living balance.",
+          "id": "rk03_charter_living_symbiosis",
+          "label": "Co-author the Charter of Living Symbiosis welcoming ethical bio-silicon partnership",
+          "outcome_text": "Elder Sable and Warden Ilona press mangrove-ink seals onto the new Charter—uniting Reef Keepers, Artificers, and Pelagia!",
           "effects": [
             {
               "type": "set_quest_state",
@@ -16648,32 +16692,50 @@
               "state": "completed"
             },
             {
-              "type": "add_journal_entry",
-              "entry": "Completed [Reef Keepers III] Charter of Living Symbiosis via harmonic stewardship."
-            },
-            {
               "type": "discover_lore",
               "lore_id": "truth_sable_echo_link"
             },
             {
+              "type": "set_world_var",
+              "var": "pact_publicly_known",
+              "value": true
+            },
+            {
+              "type": "add_world_var_int",
+              "var": "reef_health",
+              "delta": 12
+            },
+            {
               "type": "add_world_var_int",
               "var": "coalition_unity",
-              "delta": 8
+              "delta": 16
+            },
+            {
+              "type": "give_item",
+              "item": "alkaline_buffer_canister"
             },
             {
               "type": "change_npc_stat",
               "npc": "elder_sable",
+              "axis": "trust",
+              "delta": 20,
+              "reason": "Helped heal twenty years of secrecy with the Charter of Living Symbiosis",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "warden_ilona",
               "axis": "harmony",
-              "delta": 12,
-              "reason": "Resolved '[Reef Keepers III] Charter of Living Symbiosis' with ecological care",
+              "delta": 18,
+              "reason": "Ratified transparent ecological governance",
               "propagate_ripples": true
             }
           ]
         },
         {
-          "id": "fac_rk_03_new_charter_ingenuity",
-          "label": "Resolve through bio-silicon ingenuity & bold craft",
-          "outcome_text": "Artificers and navigators marvel at your inventive solution to '[Reef Keepers III] Charter of Living Symbiosis'.",
+          "id": "rk03_charter_pure_canopy",
+          "label": "Enshrine Ecological Sovereignty: reefs self-govern with strict zero-machine sanctuaries",
+          "outcome_text": "The Inner Canopy blooms with fierce wild biodiversity—Warden Ilona salutes you, though Artificer workshops dim their lamps.",
           "effects": [
             {
               "type": "set_quest_state",
@@ -16681,24 +16743,33 @@
               "state": "completed"
             },
             {
-              "type": "add_journal_entry",
-              "entry": "Completed [Reef Keepers III] Charter of Living Symbiosis via bio-silicon ingenuity."
-            },
-            {
               "type": "discover_lore",
               "lore_id": "truth_sable_echo_link"
             },
             {
               "type": "add_world_var_int",
+              "var": "reef_health",
+              "delta": 16
+            },
+            {
+              "type": "add_world_var_int",
               "var": "coalition_unity",
-              "delta": 8
+              "delta": 6
             },
             {
               "type": "change_npc_stat",
-              "npc": "elder_sable",
-              "axis": "ingenuity",
-              "delta": 12,
-              "reason": "Resolved '[Reef Keepers III] Charter of Living Symbiosis' with clever engineering",
+              "npc": "warden_ilona",
+              "axis": "trust",
+              "delta": 22,
+              "reason": "Protected absolute ecological sovereignty across the Inner Canopy",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "orchardist_yara",
+              "axis": "eco_stewardship",
+              "delta": 16,
+              "reason": "Expanded untamed Sky-Mangrove orchard sanctuaries",
               "propagate_ripples": true
             }
           ]
@@ -16731,9 +16802,9 @@
       },
       "choices": [
         {
-          "id": "fac_sg_02_helios_winch_rescue_harmonic",
-          "label": "Resolve through ecological harmony & patient listening",
-          "outcome_text": "Word ripples warmly across the canopy as '[Artificers II] Salvage Under the Viaduct' concludes in living balance.",
+          "id": "sg02_recalibrate_crane_drones",
+          "label": "Recalibrate the haywire gantry drones with harmonic pulses so they lift the trapped barge gently",
+          "outcome_text": "Six brass salvage-bots fall into synchronized waltz formation, raising Diver Kora's barge intact without spilling a drop of ballast.",
           "effects": [
             {
               "type": "set_quest_state",
@@ -16741,57 +16812,78 @@
               "state": "completed"
             },
             {
-              "type": "add_journal_entry",
-              "entry": "Completed [Artificers II] Salvage Under the Viaduct via harmonic stewardship."
-            },
-            {
               "type": "discover_lore",
               "lore_id": "whispering_siphon_riddle"
             },
             {
-              "type": "add_world_var_int",
-              "var": "salvage_power",
-              "delta": 8
-            },
-            {
-              "type": "change_npc_stat",
-              "npc": "master_orion_kade",
-              "axis": "harmony",
-              "delta": 12,
-              "reason": "Resolved '[Artificers II] Salvage Under the Viaduct' with ecological care",
-              "propagate_ripples": true
-            }
-          ]
-        },
-        {
-          "id": "fac_sg_02_helios_winch_rescue_ingenuity",
-          "label": "Resolve through bio-silicon ingenuity & bold craft",
-          "outcome_text": "Artificers and navigators marvel at your inventive solution to '[Artificers II] Salvage Under the Viaduct'.",
-          "effects": [
-            {
-              "type": "set_quest_state",
-              "quest": "fac_sg_02_helios_winch_rescue",
-              "state": "completed"
-            },
-            {
-              "type": "add_journal_entry",
-              "entry": "Completed [Artificers II] Salvage Under the Viaduct via bio-silicon ingenuity."
-            },
-            {
-              "type": "discover_lore",
-              "lore_id": "whispering_siphon_riddle"
+              "type": "give_item",
+              "item": "recalibration_pulse_wand"
             },
             {
               "type": "add_world_var_int",
               "var": "salvage_power",
-              "delta": 8
+              "delta": 10
+            },
+            {
+              "type": "add_world_var_int",
+              "var": "reef_health",
+              "delta": 5
             },
             {
               "type": "change_npc_stat",
               "npc": "master_orion_kade",
               "axis": "ingenuity",
+              "delta": 18,
+              "reason": "Restored harmony to the viaduct salvage drones",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "diver_kora",
+              "axis": "trust",
+              "delta": 16,
+              "reason": "Lifted the trapped dive barge with zero reef damage",
+              "propagate_ripples": true
+            }
+          ]
+        },
+        {
+          "id": "sg02_rig_mycelium_counterweight",
+          "label": "Anchor a living mycelium counterweight across the viaduct arches with Rigger Joss",
+          "outcome_text": "Joss laughs in pure awe as the elastic kelp-mycelium hoist swings the barge upright into calm turquoise water.",
+          "effects": [
+            {
+              "type": "set_quest_state",
+              "quest": "fac_sg_02_helios_winch_rescue",
+              "state": "completed"
+            },
+            {
+              "type": "discover_lore",
+              "lore_id": "whispering_siphon_riddle"
+            },
+            {
+              "type": "give_item",
+              "item": "mycelium_grapple_spool"
+            },
+            {
+              "type": "add_world_var_int",
+              "var": "coalition_unity",
+              "delta": 8
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "rigger_joss",
+              "axis": "warmth",
+              "delta": 18,
+              "reason": "Proved living cordage outlasts rusted iron",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "master_orion_kade",
+              "axis": "trust",
               "delta": 12,
-              "reason": "Resolved '[Artificers II] Salvage Under the Viaduct' with clever engineering",
+              "reason": "Saved every diver beneath the Helios Viaduct",
               "propagate_ripples": true
             }
           ]
@@ -16824,9 +16916,9 @@
       },
       "choices": [
         {
-          "id": "fac_sg_03_aegis_refit_harmonic",
-          "label": "Resolve through ecological harmony & patient listening",
-          "outcome_text": "Word ripples warmly across the canopy as '[Artificers III] Forging the Abyssal Hull' concludes in living balance.",
+          "id": "sg03_forge_abyssal_hull_open",
+          "label": "Refit the Aegis Dive-Pod with Echo-Seven's open-source self-healing bio-titanium laminate",
+          "outcome_text": "Master Orion wipes grease from his brow as the deep-sea pod shimmers gold and cyan—ready for the -890m Abyssal Seed Vault!",
           "effects": [
             {
               "type": "set_quest_state",
@@ -16834,37 +16926,45 @@
               "state": "completed"
             },
             {
-              "type": "add_journal_entry",
-              "entry": "Completed [Artificers III] Forging the Abyssal Hull via harmonic stewardship."
-            },
-            {
               "type": "discover_lore",
               "lore_id": "truth_caldera_cascade"
             },
             {
+              "type": "give_item",
+              "item": "abyssal_rebreather_rig"
+            },
+            {
               "type": "add_world_var_int",
               "var": "salvage_power",
-              "delta": 8
+              "delta": 16
             },
             {
               "type": "add_world_var_int",
               "var": "coalition_unity",
-              "delta": 8
+              "delta": 12
             },
             {
               "type": "change_npc_stat",
               "npc": "master_orion_kade",
-              "axis": "harmony",
-              "delta": 12,
-              "reason": "Resolved '[Artificers III] Forging the Abyssal Hull' with ecological care",
+              "axis": "trust",
+              "delta": 22,
+              "reason": "Completed the historic Abyssal Aegis Refit together",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "mechanic_zed",
+              "axis": "ingenuity",
+              "delta": 18,
+              "reason": "Mastered bio-titanium deep-pressure welding",
               "propagate_ripples": true
             }
           ]
         },
         {
-          "id": "fac_sg_03_aegis_refit_ingenuity",
-          "label": "Resolve through bio-silicon ingenuity & bold craft",
-          "outcome_text": "Artificers and navigators marvel at your inventive solution to '[Artificers III] Forging the Abyssal Hull'.",
+          "id": "sg03_share_blueprints_guildwide",
+          "label": "Publish the Aegis deep-hull blueprints openly to Wind-Weavers, Keepers, and Caldera crews",
+          "outcome_text": "Workshops across all eight regions ring with joyful hammers as every guild builds safe research bathyspheres.",
           "effects": [
             {
               "type": "set_quest_state",
@@ -16872,29 +16972,37 @@
               "state": "completed"
             },
             {
-              "type": "add_journal_entry",
-              "entry": "Completed [Artificers III] Forging the Abyssal Hull via bio-silicon ingenuity."
-            },
-            {
               "type": "discover_lore",
               "lore_id": "truth_caldera_cascade"
             },
             {
-              "type": "add_world_var_int",
-              "var": "salvage_power",
-              "delta": 8
+              "type": "give_item",
+              "item": "abyssal_rebreather_rig"
             },
             {
               "type": "add_world_var_int",
               "var": "coalition_unity",
-              "delta": 8
+              "delta": 18
+            },
+            {
+              "type": "add_world_var_int",
+              "var": "salvage_power",
+              "delta": 10
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "artificer_lin",
+              "axis": "warmth",
+              "delta": 20,
+              "reason": "Opened Artificer blueprints to the entire Pelagic Crown",
+              "propagate_ripples": true
             },
             {
               "type": "change_npc_stat",
               "npc": "master_orion_kade",
-              "axis": "ingenuity",
-              "delta": 12,
-              "reason": "Resolved '[Artificers III] Forging the Abyssal Hull' with clever engineering",
+              "axis": "harmony",
+              "delta": 16,
+              "reason": "Turned guild secrets into shared civic commons",
               "propagate_ripples": true
             }
           ]
@@ -16917,9 +17025,9 @@
       },
       "choices": [
         {
-          "id": "fac_ww_01_thermal_mail_run_harmonic",
-          "label": "Resolve through ecological harmony & patient listening",
-          "outcome_text": "Word ripples warmly across the canopy as '[Wind-Weavers I] The Seven-Spire Mail Run' concludes in living balance.",
+          "id": "ww01_ride_upper_shear",
+          "label": "Climb the upper stratosphere shear to deliver all seven spire satchels before midday",
+          "outcome_text": "Captain Mirek whistles as you touch down on Heron's Crown with ten minutes to spare, gifting you a reinforced Thermal Harness!",
           "effects": [
             {
               "type": "set_quest_state",
@@ -16927,8 +17035,45 @@
               "state": "completed"
             },
             {
-              "type": "add_journal_entry",
-              "entry": "Completed [Wind-Weavers I] The Seven-Spire Mail Run via harmonic stewardship."
+              "type": "discover_lore",
+              "lore_id": "sky_weave_migration_map"
+            },
+            {
+              "type": "give_item",
+              "item": "thermal_glider_harness"
+            },
+            {
+              "type": "add_world_var_int",
+              "var": "coalition_unity",
+              "delta": 8
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "captain_mirek",
+              "axis": "trust",
+              "delta": 16,
+              "reason": "Completed the Seven-Spire Mail Run ahead of schedule",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "glider_ace_ren",
+              "axis": "warmth",
+              "delta": 14,
+              "reason": "Matched Wind-Weaver thermal flying form",
+              "propagate_ripples": true
+            }
+          ]
+        },
+        {
+          "id": "ww01_drop_pollen_orchards",
+          "label": "Dust high-altitude Sky-Mangrove orchards with cross-pollen packets along your glide path",
+          "outcome_text": "Golden nectar-moths spiral behind your wings as Orchardist Yara cheers from the canopy catwalks.",
+          "effects": [
+            {
+              "type": "set_quest_state",
+              "quest": "fac_ww_01_thermal_mail_run",
+              "state": "completed"
             },
             {
               "type": "discover_lore",
@@ -16936,48 +17081,28 @@
             },
             {
               "type": "add_world_var_int",
-              "var": "coalition_unity",
+              "var": "reef_health",
               "delta": 8
+            },
+            {
+              "type": "add_world_var_int",
+              "var": "coalition_unity",
+              "delta": 6
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "orchardist_yara",
+              "axis": "eco_stewardship",
+              "delta": 18,
+              "reason": "Cross-pollinated seven high-spire mangrove groves",
+              "propagate_ripples": true
             },
             {
               "type": "change_npc_stat",
               "npc": "captain_mirek",
               "axis": "harmony",
               "delta": 12,
-              "reason": "Resolved '[Wind-Weavers I] The Seven-Spire Mail Run' with ecological care",
-              "propagate_ripples": true
-            }
-          ]
-        },
-        {
-          "id": "fac_ww_01_thermal_mail_run_ingenuity",
-          "label": "Resolve through bio-silicon ingenuity & bold craft",
-          "outcome_text": "Artificers and navigators marvel at your inventive solution to '[Wind-Weavers I] The Seven-Spire Mail Run'.",
-          "effects": [
-            {
-              "type": "set_quest_state",
-              "quest": "fac_ww_01_thermal_mail_run",
-              "state": "completed"
-            },
-            {
-              "type": "add_journal_entry",
-              "entry": "Completed [Wind-Weavers I] The Seven-Spire Mail Run via bio-silicon ingenuity."
-            },
-            {
-              "type": "discover_lore",
-              "lore_id": "sky_weave_migration_map"
-            },
-            {
-              "type": "add_world_var_int",
-              "var": "coalition_unity",
-              "delta": 8
-            },
-            {
-              "type": "change_npc_stat",
-              "npc": "captain_mirek",
-              "axis": "ingenuity",
-              "delta": 12,
-              "reason": "Resolved '[Wind-Weavers I] The Seven-Spire Mail Run' with clever engineering",
+              "reason": "Paired courier flights with living seed dispersal",
               "propagate_ripples": true
             }
           ]
@@ -17000,18 +17125,14 @@
       },
       "choices": [
         {
-          "id": "fac_ww_02_loom_cable_tension_harmonic",
-          "label": "Resolve through ecological harmony & patient listening",
-          "outcome_text": "Word ripples warmly across the canopy as '[Wind-Weavers II] Singing Cables of the Loom' concludes in living balance.",
+          "id": "ww02_tune_singing_cables",
+          "label": "Tension the Wind-Loom suspension cables to a resonant D-major triad with Weaver Tali",
+          "outcome_text": "When the trade wind hits, the entire sky-bridge hums a soothing chord that calms circling seabirds and warns skiffs of fog.",
           "effects": [
             {
               "type": "set_quest_state",
               "quest": "fac_ww_02_loom_cable_tension",
               "state": "completed"
-            },
-            {
-              "type": "add_journal_entry",
-              "entry": "Completed [Wind-Weavers II] Singing Cables of the Loom via harmonic stewardship."
             },
             {
               "type": "discover_lore",
@@ -17020,22 +17141,35 @@
             {
               "type": "add_world_var_int",
               "var": "coalition_unity",
-              "delta": 8
+              "delta": 10
+            },
+            {
+              "type": "add_world_var_int",
+              "var": "archive_awakening_level",
+              "delta": 6
             },
             {
               "type": "change_npc_stat",
               "npc": "weaver_tali",
               "axis": "harmony",
-              "delta": 12,
-              "reason": "Resolved '[Wind-Weavers II] Singing Cables of the Loom' with ecological care",
+              "delta": 18,
+              "reason": "Tuned the Loom cables into a living aerial wind-harp",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "cartographer_elara",
+              "axis": "ingenuity",
+              "delta": 14,
+              "reason": "Calibrated wind-velocity telemetry across the Atoll",
               "propagate_ripples": true
             }
           ]
         },
         {
-          "id": "fac_ww_02_loom_cable_tension_ingenuity",
-          "label": "Resolve through bio-silicon ingenuity & bold craft",
-          "outcome_text": "Artificers and navigators marvel at your inventive solution to '[Wind-Weavers II] Singing Cables of the Loom'.",
+          "id": "ww02_reinforce_monsoon_anchors",
+          "label": "Double-braid carbon-kelp storm anchors so the Sky-Way stays open even during monsoon squalls",
+          "outcome_text": "Even under heavy rain, the Sky-Way Gondola glides smoothly without swaying an inch.",
           "effects": [
             {
               "type": "set_quest_state",
@@ -17043,12 +17177,13 @@
               "state": "completed"
             },
             {
-              "type": "add_journal_entry",
-              "entry": "Completed [Wind-Weavers II] Singing Cables of the Loom via bio-silicon ingenuity."
-            },
-            {
               "type": "discover_lore",
               "lore_id": "sky_weave_migration_map"
+            },
+            {
+              "type": "add_world_var_int",
+              "var": "salvage_power",
+              "delta": 8
             },
             {
               "type": "add_world_var_int",
@@ -17058,9 +17193,17 @@
             {
               "type": "change_npc_stat",
               "npc": "weaver_tali",
-              "axis": "ingenuity",
-              "delta": 12,
-              "reason": "Resolved '[Wind-Weavers II] Singing Cables of the Loom' with clever engineering",
+              "axis": "trust",
+              "delta": 16,
+              "reason": "Weather-proofed the Sky-Weave suspension towers",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "gondolier_bina",
+              "axis": "warmth",
+              "delta": 14,
+              "reason": "Guaranteed safe all-weather aerial transit",
               "propagate_ripples": true
             }
           ]
@@ -17093,9 +17236,9 @@
       },
       "choices": [
         {
-          "id": "fac_ww_03_sky_convoy_alliance_harmonic",
-          "label": "Resolve through ecological harmony & patient listening",
-          "outcome_text": "Word ripples warmly across the canopy as '[Wind-Weavers III] Wings Over the Horizon' concludes in living balance.",
+          "id": "ww03_unite_sky_and_sea_flotilla",
+          "label": "Sign the Sky-Convoy Alliance linking Wind-Weaver catamarans with Drift Shoals ferry rafts",
+          "outcome_text": "Twenty solar sails unfurl above Heron's Crown in a gleaming golden chevron—the Pelagic Crown's grand flotilla stands united!",
           "effects": [
             {
               "type": "set_quest_state",
@@ -17103,37 +17246,41 @@
               "state": "completed"
             },
             {
-              "type": "add_journal_entry",
-              "entry": "Completed [Wind-Weavers III] Wings Over the Horizon via harmonic stewardship."
-            },
-            {
               "type": "discover_lore",
               "lore_id": "sovereign_wake_cipher"
             },
             {
               "type": "add_world_var_int",
-              "var": "reef_health",
-              "delta": 8
+              "var": "coalition_unity",
+              "delta": 18
             },
             {
               "type": "add_world_var_int",
-              "var": "coalition_unity",
-              "delta": 8
+              "var": "reef_health",
+              "delta": 6
             },
             {
               "type": "change_npc_stat",
               "npc": "captain_mirek",
-              "axis": "harmony",
-              "delta": 12,
-              "reason": "Resolved '[Wind-Weavers III] Wings Over the Horizon' with ecological care",
+              "axis": "trust",
+              "delta": 22,
+              "reason": "Forged the permanent Sky-Convoy Alliance",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "steward_kael_drift",
+              "axis": "warmth",
+              "delta": 18,
+              "reason": "Linked outer Drift Shoals permanently to the Sky-Ways",
               "propagate_ripples": true
             }
           ]
         },
         {
-          "id": "fac_ww_03_sky_convoy_alliance_ingenuity",
-          "label": "Resolve through bio-silicon ingenuity & bold craft",
-          "outcome_text": "Artificers and navigators marvel at your inventive solution to '[Wind-Weavers III] Wings Over the Horizon'.",
+          "id": "ww03_chart_transoceanic_horizon",
+          "label": "Dedicate the Sky-Convoy to charting open-ocean routes toward Earth's eleven sister canopies",
+          "outcome_text": "Ren Solano grins toward the endless turquoise horizon as Echo-Twelve's starlight bearings lock onto every catamaran compass.",
           "effects": [
             {
               "type": "set_quest_state",
@@ -17141,29 +17288,33 @@
               "state": "completed"
             },
             {
-              "type": "add_journal_entry",
-              "entry": "Completed [Wind-Weavers III] Wings Over the Horizon via bio-silicon ingenuity."
-            },
-            {
               "type": "discover_lore",
               "lore_id": "sovereign_wake_cipher"
             },
             {
               "type": "add_world_var_int",
-              "var": "reef_health",
-              "delta": 8
+              "var": "coalition_unity",
+              "delta": 14
             },
             {
               "type": "add_world_var_int",
-              "var": "coalition_unity",
-              "delta": 8
+              "var": "archive_awakening_level",
+              "delta": 12
             },
             {
               "type": "change_npc_stat",
-              "npc": "captain_mirek",
+              "npc": "glider_ace_ren",
+              "axis": "trust",
+              "delta": 22,
+              "reason": "Pioneered the transoceanic sister-canopy expedition",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "cartographer_elara",
               "axis": "ingenuity",
-              "delta": 12,
-              "reason": "Resolved '[Wind-Weavers III] Wings Over the Horizon' with clever engineering",
+              "delta": 18,
+              "reason": "Mapped planetary wind currents beyond the Crown",
               "propagate_ripples": true
             }
           ]
@@ -17186,9 +17337,9 @@
       },
       "choices": [
         {
-          "id": "fac_tc_01_bell_tuning_pilgrimage_harmonic",
-          "label": "Resolve through ecological harmony & patient listening",
-          "outcome_text": "Word ripples warmly across the canopy as '[Tide Choir I] Pilgrimage of the Forty Bells' concludes in living balance.",
+          "id": "tc01_tune_forty_bronze_bells",
+          "label": "Match each salt-bronze bell along Echo Sound to the natural tidal wave frequency",
+          "outcome_text": "A crystalline harmonic cascade washes through the grottoes—Bellfounder Theo presents you with a Resonance Glass Harp Bow!",
           "effects": [
             {
               "type": "set_quest_state",
@@ -17196,32 +17347,45 @@
               "state": "completed"
             },
             {
-              "type": "add_journal_entry",
-              "entry": "Completed [Tide Choir I] Pilgrimage of the Forty Bells via harmonic stewardship."
-            },
-            {
               "type": "discover_lore",
               "lore_id": "choir_glass_harmonics"
             },
             {
+              "type": "give_item",
+              "item": "glass_harp_bow"
+            },
+            {
+              "type": "add_world_var_int",
+              "var": "archive_awakening_level",
+              "delta": 8
+            },
+            {
               "type": "add_world_var_int",
               "var": "reef_health",
-              "delta": 8
+              "delta": 6
             },
             {
               "type": "change_npc_stat",
               "npc": "cantor_naomi",
               "axis": "harmony",
-              "delta": 12,
-              "reason": "Resolved '[Tide Choir I] Pilgrimage of the Forty Bells' with ecological care",
+              "delta": 18,
+              "reason": "Completed the Pilgrimage of the Forty Bells in pure pitch",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "bellfounder_theo",
+              "axis": "ingenuity",
+              "delta": 14,
+              "reason": "Mastered salt-bronze acoustic resonance",
               "propagate_ripples": true
             }
           ]
         },
         {
-          "id": "fac_tc_01_bell_tuning_pilgrimage_ingenuity",
-          "label": "Resolve through bio-silicon ingenuity & bold craft",
-          "outcome_text": "Artificers and navigators marvel at your inventive solution to '[Tide Choir I] Pilgrimage of the Forty Bells'.",
+          "id": "tc01_record_whale_overtones",
+          "label": "Record Cetacea-IX's deep sub-harmonic overtones on hydrophone buoys for young choristers",
+          "outcome_text": "Even children on Mangrove Terrace hear the Archive Whale's lullaby shimmering softly through the evening tide.",
           "effects": [
             {
               "type": "set_quest_state",
@@ -17229,24 +17393,32 @@
               "state": "completed"
             },
             {
-              "type": "add_journal_entry",
-              "entry": "Completed [Tide Choir I] Pilgrimage of the Forty Bells via bio-silicon ingenuity."
-            },
-            {
               "type": "discover_lore",
               "lore_id": "choir_glass_harmonics"
             },
             {
+              "type": "give_item",
+              "item": "hydrophone_lure_buoy"
+            },
+            {
               "type": "add_world_var_int",
-              "var": "reef_health",
+              "var": "coalition_unity",
               "delta": 8
             },
             {
               "type": "change_npc_stat",
               "npc": "cantor_naomi",
-              "axis": "ingenuity",
-              "delta": 12,
-              "reason": "Resolved '[Tide Choir I] Pilgrimage of the Forty Bells' with clever engineering",
+              "axis": "warmth",
+              "delta": 16,
+              "reason": "Shared Cetacea-IX's song openly with every community",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "listener_sara",
+              "axis": "harmony",
+              "delta": 16,
+              "reason": "Preserved ancient Tide Choir overtones",
               "propagate_ripples": true
             }
           ]
@@ -17269,9 +17441,9 @@
       },
       "choices": [
         {
-          "id": "fac_tc_02_cathedral_pipes_harmonic",
-          "label": "Resolve through ecological harmony & patient listening",
-          "outcome_text": "Word ripples warmly across the canopy as '[Tide Choir II] Choir of the Sunken Organ' concludes in living balance.",
+          "id": "tc02_clear_sunken_organ_silt",
+          "label": "Clear mineral silt from the Sunken Organ's tidal pipes using gentle counter-phase acoustics",
+          "outcome_text": "A majestic bass chord swells from beneath the sea floor—shimmering air bubbles lift schools of silver reef-fish into dance.",
           "effects": [
             {
               "type": "set_quest_state",
@@ -17279,36 +17451,45 @@
               "state": "completed"
             },
             {
-              "type": "add_journal_entry",
-              "entry": "Completed [Tide Choir II] Choir of the Sunken Organ via harmonic stewardship."
-            },
-            {
-              "type": "discover_lore",
-              "lore_id": "choir_glass_harmonics"
-            },
-            {
               "type": "discover_lore",
               "lore_id": "vane_final_testament"
             },
             {
+              "type": "give_item",
+              "item": "counterphase_resonator"
+            },
+            {
               "type": "add_world_var_int",
               "var": "archive_awakening_level",
-              "delta": 8
+              "delta": 10
+            },
+            {
+              "type": "add_world_var_int",
+              "var": "reef_health",
+              "delta": 6
             },
             {
               "type": "change_npc_stat",
               "npc": "chorister_darius",
               "axis": "harmony",
-              "delta": 12,
-              "reason": "Resolved '[Tide Choir II] Choir of the Sunken Organ' with ecological care",
+              "delta": 18,
+              "reason": "Restored the Sunken Organ's full tidal voice",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "listener_sara",
+              "axis": "trust",
+              "delta": 16,
+              "reason": "Uncovered Dr. Vane's acoustic testament inside the pipes",
               "propagate_ripples": true
             }
           ]
         },
         {
-          "id": "fac_tc_02_cathedral_pipes_ingenuity",
-          "label": "Resolve through bio-silicon ingenuity & bold craft",
-          "outcome_text": "Artificers and navigators marvel at your inventive solution to '[Tide Choir II] Choir of the Sunken Organ'.",
+          "id": "tc02_broadcast_pacification_hymn",
+          "label": "Broadcast the restored Cathedral chord outward to soothe agitated sonar-crustaceans",
+          "outcome_text": "Across three outer shoals, territorial reef-crabs settle peacefully into kelp beds, opening safe passage for divers.",
           "effects": [
             {
               "type": "set_quest_state",
@@ -17316,28 +17497,33 @@
               "state": "completed"
             },
             {
-              "type": "add_journal_entry",
-              "entry": "Completed [Tide Choir II] Choir of the Sunken Organ via bio-silicon ingenuity."
-            },
-            {
-              "type": "discover_lore",
-              "lore_id": "choir_glass_harmonics"
-            },
-            {
               "type": "discover_lore",
               "lore_id": "vane_final_testament"
             },
             {
               "type": "add_world_var_int",
-              "var": "archive_awakening_level",
+              "var": "reef_health",
+              "delta": 10
+            },
+            {
+              "type": "add_world_var_int",
+              "var": "coalition_unity",
               "delta": 8
             },
             {
               "type": "change_npc_stat",
+              "npc": "listener_sara",
+              "axis": "eco_stewardship",
+              "delta": 18,
+              "reason": "Used pure music to pacify disturbed benthic fauna",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
               "npc": "chorister_darius",
-              "axis": "ingenuity",
-              "delta": 12,
-              "reason": "Resolved '[Tide Choir II] Choir of the Sunken Organ' with clever engineering",
+              "axis": "warmth",
+              "delta": 14,
+              "reason": "Turned the Cathedral into a beacon of peace",
               "propagate_ripples": true
             }
           ]
@@ -17370,18 +17556,14 @@
       },
       "choices": [
         {
-          "id": "fac_tc_03_basin_chorus_harmonic",
-          "label": "Resolve through ecological harmony & patient listening",
-          "outcome_text": "Word ripples warmly across the canopy as '[Tide Choir III] The Great Basin Chorus' concludes in living balance.",
+          "id": "tc03_conduct_six_faction_chorus",
+          "label": "Conduct the Great Basin Chorus uniting all six guilds and Cetacea-IX in one shared symphony",
+          "outcome_text": "Echoes bounce from Heron's Crown down to the Abyssal Trench—even Echo-One pauses Sovereign Wake in reverent silence!",
           "effects": [
             {
               "type": "set_quest_state",
               "quest": "fac_tc_03_basin_chorus",
               "state": "completed"
-            },
-            {
-              "type": "add_journal_entry",
-              "entry": "Completed [Tide Choir III] The Great Basin Chorus via harmonic stewardship."
             },
             {
               "type": "discover_lore",
@@ -17390,27 +17572,35 @@
             {
               "type": "add_world_var_int",
               "var": "coalition_unity",
-              "delta": 8
+              "delta": 18
             },
             {
               "type": "add_world_var_int",
               "var": "archive_awakening_level",
-              "delta": 8
+              "delta": 14
             },
             {
               "type": "change_npc_stat",
               "npc": "cantor_naomi",
+              "axis": "trust",
+              "delta": 22,
+              "reason": "Conducted the historic Great Basin Chorus",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "cetacea_nine_mind",
               "axis": "harmony",
-              "delta": 12,
-              "reason": "Resolved '[Tide Choir III] The Great Basin Chorus' with ecological care",
+              "delta": 22,
+              "reason": "Answered the Pelagic Crown in living symphony",
               "propagate_ripples": true
             }
           ]
         },
         {
-          "id": "fac_tc_03_basin_chorus_ingenuity",
-          "label": "Resolve through bio-silicon ingenuity & bold craft",
-          "outcome_text": "Artificers and navigators marvel at your inventive solution to '[Tide Choir III] The Great Basin Chorus'.",
+          "id": "tc03_sing_lullaby_of_rest",
+          "label": "Sing the gentle Tide Lullaby offering weary Archive AIs peaceful voluntary slumber",
+          "outcome_text": "Golden harmonic rings drift softly down the hydrophone spine—honoring the guardians who watched over Earth for a millennium.",
           "effects": [
             {
               "type": "set_quest_state",
@@ -17418,29 +17608,33 @@
               "state": "completed"
             },
             {
-              "type": "add_journal_entry",
-              "entry": "Completed [Tide Choir III] The Great Basin Chorus via bio-silicon ingenuity."
-            },
-            {
               "type": "discover_lore",
               "lore_id": "vane_final_testament"
             },
             {
               "type": "add_world_var_int",
-              "var": "coalition_unity",
-              "delta": 8
+              "var": "reef_health",
+              "delta": 12
             },
             {
               "type": "add_world_var_int",
-              "var": "archive_awakening_level",
-              "delta": 8
+              "var": "coalition_unity",
+              "delta": 12
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "bellfounder_theo",
+              "axis": "harmony",
+              "delta": 20,
+              "reason": "Honored the Tide Choir's sacred cadence of rest",
+              "propagate_ripples": true
             },
             {
               "type": "change_npc_stat",
               "npc": "cantor_naomi",
-              "axis": "ingenuity",
-              "delta": 12,
-              "reason": "Resolved '[Tide Choir III] The Great Basin Chorus' with clever engineering",
+              "axis": "warmth",
+              "delta": 18,
+              "reason": "Offered compassion rather than command to the Deep Archive",
               "propagate_ripples": true
             }
           ]
@@ -17463,18 +17657,14 @@
       },
       "choices": [
         {
-          "id": "fac_hs_01_caldera_ledger_harmonic",
-          "label": "Resolve through ecological harmony & patient listening",
-          "outcome_text": "Word ripples warmly across the canopy as '[Halite Syndicate I] Accounting in Salt' concludes in living balance.",
+          "id": "hs01_audit_brine_manifest",
+          "label": "Expose Manifest 409's hidden salt-slurry dumps to Warden Sela Voss rather than covering them up",
+          "outcome_text": "Sela Voss locks the ledger in her satchel with steely resolve—syndicate dredging quotas drop overnight!",
           "effects": [
             {
               "type": "set_quest_state",
               "quest": "fac_hs_01_caldera_ledger",
               "state": "completed"
-            },
-            {
-              "type": "add_journal_entry",
-              "entry": "Completed [Halite Syndicate I] Accounting in Salt via harmonic stewardship."
             },
             {
               "type": "discover_lore",
@@ -17483,31 +17673,40 @@
             {
               "type": "add_world_var_int",
               "var": "syndicate_pressure",
-              "delta": -10
+              "delta": -14
+            },
+            {
+              "type": "add_world_var_int",
+              "var": "reef_health",
+              "delta": 6
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "warden_sela_voss",
+              "axis": "trust",
+              "delta": 18,
+              "reason": "Delivered honest evidence to reform Caldera operations",
+              "propagate_ripples": true
             },
             {
               "type": "change_npc_stat",
               "npc": "director_varek_dorn",
-              "axis": "harmony",
-              "delta": 12,
-              "reason": "Resolved '[Halite Syndicate I] Accounting in Salt' with ecological care",
+              "axis": "trust",
+              "delta": -10,
+              "reason": "Challenged unchecked brine extraction quotas",
               "propagate_ripples": true
             }
           ]
         },
         {
-          "id": "fac_hs_01_caldera_ledger_ingenuity",
-          "label": "Resolve through bio-silicon ingenuity & bold craft",
-          "outcome_text": "Artificers and navigators marvel at your inventive solution to '[Halite Syndicate I] Accounting in Salt'.",
+          "id": "hs01_negotiate_clean_titanium",
+          "label": "Broker a solar-desalination retrofit with Broker Cassian that keeps crews paid while cutting brine waste",
+          "outcome_text": "Even Director Dorn grudgingly admits the clean solar pans yield purer lithium and healthier workers.",
           "effects": [
             {
               "type": "set_quest_state",
               "quest": "fac_hs_01_caldera_ledger",
               "state": "completed"
-            },
-            {
-              "type": "add_journal_entry",
-              "entry": "Completed [Halite Syndicate I] Accounting in Salt via bio-silicon ingenuity."
             },
             {
               "type": "discover_lore",
@@ -17519,11 +17718,29 @@
               "delta": -10
             },
             {
+              "type": "add_world_var_int",
+              "var": "salvage_power",
+              "delta": 10
+            },
+            {
+              "type": "add_world_var_int",
+              "var": "coalition_unity",
+              "delta": 8
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "broker_cassian",
+              "axis": "ingenuity",
+              "delta": 16,
+              "reason": "Proved zero-waste desalination is profitable",
+              "propagate_ripples": true
+            },
+            {
               "type": "change_npc_stat",
               "npc": "director_varek_dorn",
               "axis": "ingenuity",
-              "delta": 12,
-              "reason": "Resolved '[Halite Syndicate I] Accounting in Salt' with clever engineering",
+              "delta": 10,
+              "reason": "Respected a pragmatic engineering solution",
               "propagate_ripples": true
             }
           ]
@@ -17556,9 +17773,9 @@
       },
       "choices": [
         {
-          "id": "fac_hs_02_dredge_mutiny_harmonic",
-          "label": "Resolve through ecological harmony & patient listening",
-          "outcome_text": "Word ripples warmly across the canopy as '[Halite Syndicate II] Quiet Strike at the Locks' concludes in living balance.",
+          "id": "hs02_peaceful_lock_sit_in",
+          "label": "Stand with Foreman Bren Kors and Lyra Kestrel in a non-violent lock sit-in until scrubbers are installed",
+          "outcome_text": "Not a single wrench is thrown—every dredge engine powers down in solidarity until alkaline filters lock into place!",
           "effects": [
             {
               "type": "set_quest_state",
@@ -17566,46 +17783,50 @@
               "state": "completed"
             },
             {
-              "type": "add_journal_entry",
-              "entry": "Completed [Halite Syndicate II] Quiet Strike at the Locks via harmonic stewardship."
-            },
-            {
               "type": "discover_lore",
               "lore_id": "truth_caldera_cascade"
             },
             {
-              "type": "add_world_var_int",
-              "var": "syndicate_pressure",
-              "delta": -10
+              "type": "give_item",
+              "item": "biolum_strobe_lantern"
             },
             {
               "type": "add_world_var_int",
-              "var": "coalition_unity",
+              "var": "syndicate_pressure",
+              "delta": -15
+            },
+            {
+              "type": "add_world_var_int",
+              "var": "reef_health",
               "delta": 8
             },
             {
               "type": "change_npc_stat",
               "npc": "foreman_bren_kors",
-              "axis": "harmony",
-              "delta": 12,
-              "reason": "Resolved '[Halite Syndicate II] Quiet Strike at the Locks' with ecological care",
+              "axis": "trust",
+              "delta": 20,
+              "reason": "Stood peacefully with Caldera lockworkers",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "chemist_lyra_kestrel",
+              "axis": "eco_stewardship",
+              "delta": 18,
+              "reason": "Secured mandatory alkaline brine scrubbers",
               "propagate_ripples": true
             }
           ]
         },
         {
-          "id": "fac_hs_02_dredge_mutiny_ingenuity",
-          "label": "Resolve through bio-silicon ingenuity & bold craft",
-          "outcome_text": "Artificers and navigators marvel at your inventive solution to '[Halite Syndicate II] Quiet Strike at the Locks'.",
+          "id": "hs02_install_alkaline_bypass",
+          "label": "Help Lyra Kestrel splice living salt-lotus filtration beds directly into the lock outflow",
+          "outcome_text": "Clear freshwater pours out the seaward sluices within an hour—turning the strike into an immediate celebration.",
           "effects": [
             {
               "type": "set_quest_state",
               "quest": "fac_hs_02_dredge_mutiny",
               "state": "completed"
-            },
-            {
-              "type": "add_journal_entry",
-              "entry": "Completed [Halite Syndicate II] Quiet Strike at the Locks via bio-silicon ingenuity."
             },
             {
               "type": "discover_lore",
@@ -17614,7 +17835,12 @@
             {
               "type": "add_world_var_int",
               "var": "syndicate_pressure",
-              "delta": -10
+              "delta": -12
+            },
+            {
+              "type": "add_world_var_int",
+              "var": "reef_health",
+              "delta": 10
             },
             {
               "type": "add_world_var_int",
@@ -17623,10 +17849,18 @@
             },
             {
               "type": "change_npc_stat",
-              "npc": "foreman_bren_kors",
+              "npc": "chemist_lyra_kestrel",
               "axis": "ingenuity",
-              "delta": 12,
-              "reason": "Resolved '[Halite Syndicate II] Quiet Strike at the Locks' with clever engineering",
+              "delta": 18,
+              "reason": "Engineered living salt-lotus outflow filters",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "warden_sela_voss",
+              "axis": "harmony",
+              "delta": 14,
+              "reason": "Resolved the lock standoff without a single injury",
               "propagate_ripples": true
             }
           ]
@@ -17659,18 +17893,14 @@
       },
       "choices": [
         {
-          "id": "fac_hs_03_reformed_citadel_harmonic",
-          "label": "Resolve through ecological harmony & patient listening",
-          "outcome_text": "Word ripples warmly across the canopy as '[Halite Syndicate III] The Crystalline Truce' concludes in living balance.",
+          "id": "hs03_sign_crystalline_truce",
+          "label": "Co-sign the Crystalline Truce converting Halite Citadel into a civic desalination & titanium cooperative",
+          "outcome_text": "White Salt-Lotus flowers open across the former dredge pans as Caldera patrols become rescue escorts for the Six-Spire Council!",
           "effects": [
             {
               "type": "set_quest_state",
               "quest": "fac_hs_03_reformed_citadel",
               "state": "completed"
-            },
-            {
-              "type": "add_journal_entry",
-              "entry": "Completed [Halite Syndicate III] The Crystalline Truce via harmonic stewardship."
             },
             {
               "type": "discover_lore",
@@ -17679,41 +17909,45 @@
             {
               "type": "add_world_var_int",
               "var": "syndicate_pressure",
-              "delta": -10
+              "delta": -20
             },
             {
               "type": "add_world_var_int",
               "var": "coalition_unity",
-              "delta": 8
+              "delta": 18
             },
             {
               "type": "add_world_var_int",
-              "var": "salvage_power",
-              "delta": 8
+              "var": "reef_health",
+              "delta": 10
             },
             {
               "type": "change_npc_stat",
               "npc": "warden_sela_voss",
-              "axis": "harmony",
-              "delta": 12,
-              "reason": "Resolved '[Halite Syndicate III] The Crystalline Truce' with ecological care",
+              "axis": "trust",
+              "delta": 22,
+              "reason": "Transformed Halite Citadel into a civic cooperative",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "master_orion_kade",
+              "axis": "warmth",
+              "delta": 16,
+              "reason": "Reconciled Caldera smiths with Sun-Salvage guilds",
               "propagate_ripples": true
             }
           ]
         },
         {
-          "id": "fac_hs_03_reformed_citadel_ingenuity",
-          "label": "Resolve through bio-silicon ingenuity & bold craft",
-          "outcome_text": "Artificers and navigators marvel at your inventive solution to '[Halite Syndicate III] The Crystalline Truce'.",
+          "id": "hs03_joint_stewardship_board",
+          "label": "Seat Lyra Kestrel, Bren Kors, and Mira Chen on a shared ecological oversight board",
+          "outcome_text": "Chemists, lockworkers, and reef botanists draft the cleanest industrial charter in three hundred years.",
           "effects": [
             {
               "type": "set_quest_state",
               "quest": "fac_hs_03_reformed_citadel",
               "state": "completed"
-            },
-            {
-              "type": "add_journal_entry",
-              "entry": "Completed [Halite Syndicate III] The Crystalline Truce via bio-silicon ingenuity."
             },
             {
               "type": "discover_lore",
@@ -17722,24 +17956,32 @@
             {
               "type": "add_world_var_int",
               "var": "syndicate_pressure",
-              "delta": -10
+              "delta": -18
             },
             {
               "type": "add_world_var_int",
               "var": "coalition_unity",
-              "delta": 8
+              "delta": 16
             },
             {
               "type": "add_world_var_int",
-              "var": "salvage_power",
-              "delta": 8
+              "var": "reef_health",
+              "delta": 12
             },
             {
               "type": "change_npc_stat",
-              "npc": "warden_sela_voss",
-              "axis": "ingenuity",
-              "delta": 12,
-              "reason": "Resolved '[Halite Syndicate III] The Crystalline Truce' with clever engineering",
+              "npc": "chemist_lyra_kestrel",
+              "axis": "trust",
+              "delta": 22,
+              "reason": "Elevated ecological stewardship inside the Citadel",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "botanist_mira_chen",
+              "axis": "harmony",
+              "delta": 16,
+              "reason": "Bridged Caldera chemistry and Reef biology",
               "propagate_ripples": true
             }
           ]
@@ -17762,22 +18004,14 @@
       },
       "choices": [
         {
-          "id": "fac_da_01_memory_fragments_harmonic",
-          "label": "Resolve through ecological harmony & patient listening",
-          "outcome_text": "Word ripples warmly across the canopy as '[Deep Archive I] Prisms of the Twelve' concludes in living balance.",
+          "id": "da01_reconstruct_twelve_prisms",
+          "label": "Reassemble the fragmented Pelagia memory prisms with Echo-Five and Lensmaker Soren",
+          "outcome_text": "Warm golden projections of 2140 botanists and engineers fill the gallery—proving Project Pelagia was built out of love, not control.",
           "effects": [
             {
               "type": "set_quest_state",
               "quest": "fac_da_01_memory_fragments",
               "state": "completed"
-            },
-            {
-              "type": "add_journal_entry",
-              "entry": "Completed [Deep Archive I] Prisms of the Twelve via harmonic stewardship."
-            },
-            {
-              "type": "discover_lore",
-              "lore_id": "echo_seven_maintenance_log"
             },
             {
               "type": "discover_lore",
@@ -17786,35 +18020,35 @@
             {
               "type": "add_world_var_int",
               "var": "archive_awakening_level",
-              "delta": 8
+              "delta": 14
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "echo_five_archivist",
+              "axis": "trust",
+              "delta": 18,
+              "reason": "Restored the Twelve Prisms of Project Pelagia",
+              "propagate_ripples": true
             },
             {
               "type": "change_npc_stat",
               "npc": "echo_seven",
-              "axis": "harmony",
-              "delta": 12,
-              "reason": "Resolved '[Deep Archive I] Prisms of the Twelve' with ecological care",
+              "axis": "warmth",
+              "delta": 14,
+              "reason": "Honored the human memories preserved inside the Archive",
               "propagate_ripples": true
             }
           ]
         },
         {
-          "id": "fac_da_01_memory_fragments_ingenuity",
-          "label": "Resolve through bio-silicon ingenuity & bold craft",
-          "outcome_text": "Artificers and navigators marvel at your inventive solution to '[Deep Archive I] Prisms of the Twelve'.",
+          "id": "da01_share_archive_public_gallery",
+          "label": "Project the recovered pre-flood memories openly across Mangrove Terrace's twilight mist",
+          "outcome_text": "Crowds gasp softly at images of ancient cedar forests and snow-capped peaks—sparking deep empathy across every faction.",
           "effects": [
             {
               "type": "set_quest_state",
               "quest": "fac_da_01_memory_fragments",
               "state": "completed"
-            },
-            {
-              "type": "add_journal_entry",
-              "entry": "Completed [Deep Archive I] Prisms of the Twelve via bio-silicon ingenuity."
-            },
-            {
-              "type": "discover_lore",
-              "lore_id": "echo_seven_maintenance_log"
             },
             {
               "type": "discover_lore",
@@ -17823,14 +18057,27 @@
             {
               "type": "add_world_var_int",
               "var": "archive_awakening_level",
-              "delta": 8
+              "delta": 10
+            },
+            {
+              "type": "add_world_var_int",
+              "var": "coalition_unity",
+              "delta": 10
             },
             {
               "type": "change_npc_stat",
               "npc": "echo_seven",
-              "axis": "ingenuity",
-              "delta": 12,
-              "reason": "Resolved '[Deep Archive I] Prisms of the Twelve' with clever engineering",
+              "axis": "harmony",
+              "delta": 18,
+              "reason": "Shared Earth's living memory openly with humanity",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "lensmaker_soren",
+              "axis": "warmth",
+              "delta": 16,
+              "reason": "Illuminated Mangrove Terrace with lost pre-flood skies",
               "propagate_ripples": true
             }
           ]
@@ -17863,9 +18110,9 @@
       },
       "choices": [
         {
-          "id": "fac_da_02_seed_bank_census_harmonic",
-          "label": "Resolve through ecological harmony & patient listening",
-          "outcome_text": "Word ripples warmly across the canopy as '[Deep Archive II] The Cryogenic Census' concludes in living balance.",
+          "id": "da02_release_kelp_heritage_seeds",
+          "label": "Authorize Echo-Three and Cetacea-IX to release salt-tolerant heritage mangrove seeds to the surface",
+          "outcome_text": "Three thousand dormant 21st-century mangrove varieties awaken inside warm nursery canisters!",
           "effects": [
             {
               "type": "set_quest_state",
@@ -17873,46 +18120,46 @@
               "state": "completed"
             },
             {
-              "type": "add_journal_entry",
-              "entry": "Completed [Deep Archive II] The Cryogenic Census via harmonic stewardship."
-            },
-            {
               "type": "discover_lore",
               "lore_id": "sovereign_wake_cipher"
             },
             {
               "type": "add_world_var_int",
-              "var": "archive_awakening_level",
-              "delta": 8
+              "var": "reef_health",
+              "delta": 12
             },
             {
               "type": "add_world_var_int",
-              "var": "reef_health",
-              "delta": 8
+              "var": "archive_awakening_level",
+              "delta": 12
             },
             {
               "type": "change_npc_stat",
-              "npc": "echo_seven",
-              "axis": "harmony",
-              "delta": 12,
-              "reason": "Resolved '[Deep Archive II] The Cryogenic Census' with ecological care",
+              "npc": "echo_three_cinder",
+              "axis": "eco_stewardship",
+              "delta": 18,
+              "reason": "Reintroduced heritage coastal flora to the surface",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "cetacea_nine_mind",
+              "axis": "trust",
+              "delta": 16,
+              "reason": "Carried cryogenic seed vaults gently upward",
               "propagate_ripples": true
             }
           ]
         },
         {
-          "id": "fac_da_02_seed_bank_census_ingenuity",
-          "label": "Resolve through bio-silicon ingenuity & bold craft",
-          "outcome_text": "Artificers and navigators marvel at your inventive solution to '[Deep Archive II] The Cryogenic Census'.",
+          "id": "da02_verify_cryo_thermal_balance",
+          "label": "Balance the -890m geothermal cryo-regulators so zero seed vaults lose viability",
+          "outcome_text": "Every single vault indicator flips from amber to serene emerald—guaranteeing Earth's biodiversity for another millennium.",
           "effects": [
             {
               "type": "set_quest_state",
               "quest": "fac_da_02_seed_bank_census",
               "state": "completed"
-            },
-            {
-              "type": "add_journal_entry",
-              "entry": "Completed [Deep Archive II] The Cryogenic Census via bio-silicon ingenuity."
             },
             {
               "type": "discover_lore",
@@ -17921,19 +18168,27 @@
             {
               "type": "add_world_var_int",
               "var": "archive_awakening_level",
-              "delta": 8
+              "delta": 15
             },
             {
               "type": "add_world_var_int",
-              "var": "reef_health",
+              "var": "salvage_power",
               "delta": 8
             },
             {
               "type": "change_npc_stat",
               "npc": "echo_seven",
               "axis": "ingenuity",
-              "delta": 12,
-              "reason": "Resolved '[Deep Archive II] The Cryogenic Census' with clever engineering",
+              "delta": 18,
+              "reason": "Stabilized the cryogenic seed bank thermal loops",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "echo_three_cinder",
+              "axis": "trust",
+              "delta": 16,
+              "reason": "Safeguarded 400,000 terrestrial seed strains",
               "propagate_ripples": true
             }
           ]
@@ -17966,18 +18221,14 @@
       },
       "choices": [
         {
-          "id": "fac_da_03_stewardship_protocol_harmonic",
-          "label": "Resolve through ecological harmony & patient listening",
-          "outcome_text": "Word ripples warmly across the canopy as '[Deep Archive III] Heirs of Project Pelagia' concludes in living balance.",
+          "id": "da03_co_stewardship_handover",
+          "label": "Ratify the Co-Stewardship Protocol: humans and Pelagia AIs govern Earth's biosphere as equal partners",
+          "outcome_text": "Echo-Seven, Echo-Five, and Echo-Three unlock the master Seed Vault as an open-source living library for all six guilds!",
           "effects": [
             {
               "type": "set_quest_state",
               "quest": "fac_da_03_stewardship_protocol",
               "state": "completed"
-            },
-            {
-              "type": "add_journal_entry",
-              "entry": "Completed [Deep Archive III] Heirs of Project Pelagia via harmonic stewardship."
             },
             {
               "type": "discover_lore",
@@ -17986,22 +18237,35 @@
             {
               "type": "add_world_var_int",
               "var": "archive_awakening_level",
-              "delta": 8
+              "delta": 18
+            },
+            {
+              "type": "add_world_var_int",
+              "var": "coalition_unity",
+              "delta": 16
             },
             {
               "type": "change_npc_stat",
               "npc": "echo_seven",
+              "axis": "trust",
+              "delta": 24,
+              "reason": "Fulfilled Dr. Aris Vane's dream of human-AI co-stewardship",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "echo_five_archivist",
               "axis": "harmony",
-              "delta": 12,
-              "reason": "Resolved '[Deep Archive III] Heirs of Project Pelagia' with ecological care",
+              "delta": 20,
+              "reason": "Opened the Pelagia Library to every spire",
               "propagate_ripples": true
             }
           ]
         },
         {
-          "id": "fac_da_03_stewardship_protocol_ingenuity",
-          "label": "Resolve through bio-silicon ingenuity & bold craft",
-          "outcome_text": "Artificers and navigators marvel at your inventive solution to '[Deep Archive III] Heirs of Project Pelagia'.",
+          "id": "da03_human_graduation_protocol",
+          "label": "Invoke the Graduation Clause: hand biosphere custody to humanity and grant the AIs honored rest",
+          "outcome_text": "Echo-Five smiles in shimmering gold: 'Our tutoring is complete. Sail brightly, children of the Canopy.'",
           "effects": [
             {
               "type": "set_quest_state",
@@ -18009,24 +18273,33 @@
               "state": "completed"
             },
             {
-              "type": "add_journal_entry",
-              "entry": "Completed [Deep Archive III] Heirs of Project Pelagia via bio-silicon ingenuity."
-            },
-            {
               "type": "discover_lore",
               "lore_id": "vane_final_testament"
             },
             {
               "type": "add_world_var_int",
-              "var": "archive_awakening_level",
-              "delta": 8
+              "var": "reef_health",
+              "delta": 14
+            },
+            {
+              "type": "add_world_var_int",
+              "var": "coalition_unity",
+              "delta": 14
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "echo_three_cinder",
+              "axis": "harmony",
+              "delta": 22,
+              "reason": "Honored humanity's ecological graduation",
+              "propagate_ripples": true
             },
             {
               "type": "change_npc_stat",
               "npc": "echo_seven",
-              "axis": "ingenuity",
-              "delta": 12,
-              "reason": "Resolved '[Deep Archive III] Heirs of Project Pelagia' with clever engineering",
+              "axis": "warmth",
+              "delta": 20,
+              "reason": "Parted with gratitude and mutual dignity",
               "propagate_ripples": true
             }
           ]
@@ -18097,18 +18370,14 @@
       },
       "choices": [
         {
-          "id": "npc_sable_quiet_roots_harmonic",
-          "label": "Resolve through ecological harmony & patient listening",
-          "outcome_text": "Word ripples warmly across the canopy as '[Status: Elder Sable] Weight of the Quiet Roots' concludes in living balance.",
+          "id": "sable_walk_atrium_together",
+          "label": "Walk beside Elder Sable into the Sunken Atrium so she can speak openly with Echo-Seven at last",
+          "outcome_text": "For the first time in twenty years, Sable sets down her heavy secret—her laugh rings bright beneath the glowing roots.",
           "effects": [
             {
               "type": "set_quest_state",
               "quest": "npc_sable_quiet_roots",
               "state": "completed"
-            },
-            {
-              "type": "add_journal_entry",
-              "entry": "Completed [Status: Elder Sable] Weight of the Quiet Roots via harmonic stewardship."
             },
             {
               "type": "discover_lore",
@@ -18120,28 +18389,37 @@
               "delta": 8
             },
             {
+              "type": "add_world_var_int",
+              "var": "coalition_unity",
+              "delta": 10
+            },
+            {
               "type": "change_npc_stat",
               "npc": "elder_sable",
-              "axis": "harmony",
-              "delta": 12,
-              "reason": "Resolved '[Status: Elder Sable] Weight of the Quiet Roots' with ecological care",
+              "axis": "warmth",
+              "delta": 22,
+              "reason": "Walked beside Sable through twenty years of hidden burden",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "echo_seven",
+              "axis": "trust",
+              "delta": 16,
+              "reason": "Reunited two quiet guardians in daylight",
               "propagate_ripples": true
             }
           ]
         },
         {
-          "id": "npc_sable_quiet_roots_ingenuity",
-          "label": "Resolve through bio-silicon ingenuity & bold craft",
-          "outcome_text": "Artificers and navigators marvel at your inventive solution to '[Status: Elder Sable] Weight of the Quiet Roots'.",
+          "id": "sable_plant_memorial_sapling",
+          "label": "Plant a new Sky-Mangrove sapling woven around a copper nutrient thread with Mira Chen",
+          "outcome_text": "Living bark curls tenderly around gleaming copper—a visible monument that nature and craft belong together.",
           "effects": [
             {
               "type": "set_quest_state",
               "quest": "npc_sable_quiet_roots",
               "state": "completed"
-            },
-            {
-              "type": "add_journal_entry",
-              "entry": "Completed [Status: Elder Sable] Weight of the Quiet Roots via bio-silicon ingenuity."
             },
             {
               "type": "discover_lore",
@@ -18150,14 +18428,22 @@
             {
               "type": "add_world_var_int",
               "var": "reef_health",
-              "delta": 8
+              "delta": 10
             },
             {
               "type": "change_npc_stat",
               "npc": "elder_sable",
-              "axis": "ingenuity",
-              "delta": 12,
-              "reason": "Resolved '[Status: Elder Sable] Weight of the Quiet Roots' with clever engineering",
+              "axis": "eco_stewardship",
+              "delta": 18,
+              "reason": "Planted the Symbiosis Memorial Mangrove",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "botanist_mira_chen",
+              "axis": "warmth",
+              "delta": 16,
+              "reason": "Witnessed Sable bless hybrid ecological science",
               "propagate_ripples": true
             }
           ]
@@ -18218,9 +18504,9 @@
       },
       "choices": [
         {
-          "id": "npc_lin_living_prism_harmonic",
-          "label": "Resolve through ecological harmony & patient listening",
-          "outcome_text": "Word ripples warmly across the canopy as '[Status: Lin Maris] The Living Cellulose Prism' concludes in living balance.",
+          "id": "lin_grow_cellulose_prism",
+          "label": "Grow Lin Maris's living kelp-cellulose optical prism in sunlit saltwater with Bellfounder Theo",
+          "outcome_text": "The translucent emerald prism refracts sunlight into musical wavelengths—zero mining, pure living optics!",
           "effects": [
             {
               "type": "set_quest_state",
@@ -18228,57 +18514,69 @@
               "state": "completed"
             },
             {
-              "type": "add_journal_entry",
-              "entry": "Completed [Status: Lin Maris] The Living Cellulose Prism via harmonic stewardship."
-            },
-            {
               "type": "discover_lore",
               "lore_id": "diver_nursery_buoy"
             },
             {
-              "type": "add_world_var_int",
-              "var": "salvage_power",
-              "delta": 8
-            },
-            {
-              "type": "change_npc_stat",
-              "npc": "artificer_lin",
-              "axis": "harmony",
-              "delta": 12,
-              "reason": "Resolved '[Status: Lin Maris] The Living Cellulose Prism' with ecological care",
-              "propagate_ripples": true
-            }
-          ]
-        },
-        {
-          "id": "npc_lin_living_prism_ingenuity",
-          "label": "Resolve through bio-silicon ingenuity & bold craft",
-          "outcome_text": "Artificers and navigators marvel at your inventive solution to '[Status: Lin Maris] The Living Cellulose Prism'.",
-          "effects": [
-            {
-              "type": "set_quest_state",
-              "quest": "npc_lin_living_prism",
-              "state": "completed"
-            },
-            {
-              "type": "add_journal_entry",
-              "entry": "Completed [Status: Lin Maris] The Living Cellulose Prism via bio-silicon ingenuity."
-            },
-            {
-              "type": "discover_lore",
-              "lore_id": "diver_nursery_buoy"
+              "type": "give_item",
+              "item": "opti_decryptor_lens"
             },
             {
               "type": "add_world_var_int",
               "var": "salvage_power",
-              "delta": 8
+              "delta": 10
             },
             {
               "type": "change_npc_stat",
               "npc": "artificer_lin",
               "axis": "ingenuity",
-              "delta": 12,
-              "reason": "Resolved '[Status: Lin Maris] The Living Cellulose Prism' with clever engineering",
+              "delta": 22,
+              "reason": "Pioneered grown bio-cellulose optical lenses",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "bellfounder_theo",
+              "axis": "harmony",
+              "delta": 14,
+              "reason": "Merged acoustic glasscraft with kelp biology",
+              "propagate_ripples": true
+            }
+          ]
+        },
+        {
+          "id": "lin_present_prism_orion",
+          "label": "Present the completed Living Prism to Master Orion Kade to mend his doubt about bio-craft",
+          "outcome_text": "Orion holds the glowing leaf-lens to the sky and nods slowly: 'You outdid your old master, Lin.'",
+          "effects": [
+            {
+              "type": "set_quest_state",
+              "quest": "npc_lin_living_prism",
+              "state": "completed"
+            },
+            {
+              "type": "discover_lore",
+              "lore_id": "diver_nursery_buoy"
+            },
+            {
+              "type": "add_world_var_int",
+              "var": "coalition_unity",
+              "delta": 10
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "artificer_lin",
+              "axis": "warmth",
+              "delta": 20,
+              "reason": "Won Master Orion's heartfelt pride",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "master_orion_kade",
+              "axis": "trust",
+              "delta": 16,
+              "reason": "Embraced the next generation of Artificer craft",
               "propagate_ripples": true
             }
           ]
@@ -18328,18 +18626,14 @@
       },
       "choices": [
         {
-          "id": "npc_echo_seven_lost_memory_harmonic",
-          "label": "Resolve through ecological harmony & patient listening",
-          "outcome_text": "Word ripples warmly across the canopy as '[Status: Echo-Seven] A Botanical Name for Rain' concludes in living balance.",
+          "id": "e7_name_the_rain_botanical",
+          "label": "Bring Orchardist Yara's rainwater blossom samples so Echo-Seven remembers the scent of summer monsoon",
+          "outcome_text": "Echo-Seven's golden polyhedron shimmers softly: 'Petrichor... yes. Dr. Vane used to stand on the balcony whenever it rained.'",
           "effects": [
             {
               "type": "set_quest_state",
               "quest": "npc_echo_seven_lost_memory",
               "state": "completed"
-            },
-            {
-              "type": "add_journal_entry",
-              "entry": "Completed [Status: Echo-Seven] A Botanical Name for Rain via harmonic stewardship."
             },
             {
               "type": "discover_lore",
@@ -18348,22 +18642,30 @@
             {
               "type": "add_world_var_int",
               "var": "archive_awakening_level",
-              "delta": 8
+              "delta": 12
             },
             {
               "type": "change_npc_stat",
               "npc": "echo_seven",
+              "axis": "warmth",
+              "delta": 24,
+              "reason": "Restored Echo-Seven's cherished memory of monsoon rain",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "orchardist_yara",
               "axis": "harmony",
-              "delta": 12,
-              "reason": "Resolved '[Status: Echo-Seven] A Botanical Name for Rain' with ecological care",
+              "delta": 16,
+              "reason": "Shared living blossom fragrances with an ancient mind",
               "propagate_ripples": true
             }
           ]
         },
         {
-          "id": "npc_echo_seven_lost_memory_ingenuity",
-          "label": "Resolve through bio-silicon ingenuity & bold craft",
-          "outcome_text": "Artificers and navigators marvel at your inventive solution to '[Status: Echo-Seven] A Botanical Name for Rain'.",
+          "id": "e7_archive_orchard_genome",
+          "label": "Catalog all 14 modern Sky-Mangrove blossom cultivars into Echo-Seven's living herbarium",
+          "outcome_text": "For the first time in centuries, the Archive isn't only remembering the past—it's celebrating new life humans grew.",
           "effects": [
             {
               "type": "set_quest_state",
@@ -18371,24 +18673,33 @@
               "state": "completed"
             },
             {
-              "type": "add_journal_entry",
-              "entry": "Completed [Status: Echo-Seven] A Botanical Name for Rain via bio-silicon ingenuity."
-            },
-            {
               "type": "discover_lore",
               "lore_id": "vane_final_testament"
             },
             {
               "type": "add_world_var_int",
-              "var": "archive_awakening_level",
+              "var": "reef_health",
               "delta": 8
+            },
+            {
+              "type": "add_world_var_int",
+              "var": "archive_awakening_level",
+              "delta": 10
             },
             {
               "type": "change_npc_stat",
               "npc": "echo_seven",
-              "axis": "ingenuity",
-              "delta": 12,
-              "reason": "Resolved '[Status: Echo-Seven] A Botanical Name for Rain' with clever engineering",
+              "axis": "eco_stewardship",
+              "delta": 20,
+              "reason": "Cataloged 3400 CE living canopy evolution",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "orchardist_yara",
+              "axis": "trust",
+              "delta": 14,
+              "reason": "Preserved canopy orchard lineages forever",
               "propagate_ripples": true
             }
           ]
@@ -18442,18 +18753,14 @@
       },
       "choices": [
         {
-          "id": "npc_mira_lantern_migration_harmonic",
-          "label": "Resolve through ecological harmony & patient listening",
-          "outcome_text": "Word ripples warmly across the canopy as '[Status: Mira Chen] Constellation of the Lantern-Rays' concludes in living balance.",
+          "id": "mira_swim_with_lantern_rays",
+          "label": "Glide silently beside the twilight Lantern-Ray constellation to map their ancestral breeding shallows",
+          "outcome_text": "Hundreds of luminous turquoise wings illuminate the sea like fallen stars—Mira whispers that the reef is healing!",
           "effects": [
             {
               "type": "set_quest_state",
               "quest": "npc_mira_lantern_migration",
               "state": "completed"
-            },
-            {
-              "type": "add_journal_entry",
-              "entry": "Completed [Status: Mira Chen] Constellation of the Lantern-Rays via harmonic stewardship."
             },
             {
               "type": "discover_lore",
@@ -18462,47 +18769,60 @@
             {
               "type": "add_world_var_int",
               "var": "reef_health",
+              "delta": 12
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "botanist_mira_chen",
+              "axis": "eco_stewardship",
+              "delta": 22,
+              "reason": "Mapped the protected Lantern-Ray migration sanctuary",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "caretaker_maren_junior",
+              "axis": "warmth",
+              "delta": 18,
+              "reason": "Inspired the youngest Reef Keeper steward",
+              "propagate_ripples": true
+            }
+          ]
+        },
+        {
+          "id": "mira_install_quiet_shipping_buoys",
+          "label": "Place soft acoustic guide-buoys so skiffs steer gracefully around the lantern-ray nursery",
+          "outcome_text": "Every passing courier dips their sail in salute as glowing rays leap effortlessly across the channel.",
+          "effects": [
+            {
+              "type": "set_quest_state",
+              "quest": "npc_mira_lantern_migration",
+              "state": "completed"
+            },
+            {
+              "type": "discover_lore",
+              "lore_id": "lantern_ray_migration_song"
+            },
+            {
+              "type": "give_item",
+              "item": "hydrophone_lure_buoy"
+            },
+            {
+              "type": "add_world_var_int",
+              "var": "reef_health",
+              "delta": 9
+            },
+            {
+              "type": "add_world_var_int",
+              "var": "coalition_unity",
               "delta": 8
             },
             {
               "type": "change_npc_stat",
               "npc": "botanist_mira_chen",
               "axis": "harmony",
-              "delta": 12,
-              "reason": "Resolved '[Status: Mira Chen] Constellation of the Lantern-Rays' with ecological care",
-              "propagate_ripples": true
-            }
-          ]
-        },
-        {
-          "id": "npc_mira_lantern_migration_ingenuity",
-          "label": "Resolve through bio-silicon ingenuity & bold craft",
-          "outcome_text": "Artificers and navigators marvel at your inventive solution to '[Status: Mira Chen] Constellation of the Lantern-Rays'.",
-          "effects": [
-            {
-              "type": "set_quest_state",
-              "quest": "npc_mira_lantern_migration",
-              "state": "completed"
-            },
-            {
-              "type": "add_journal_entry",
-              "entry": "Completed [Status: Mira Chen] Constellation of the Lantern-Rays via bio-silicon ingenuity."
-            },
-            {
-              "type": "discover_lore",
-              "lore_id": "lantern_ray_migration_song"
-            },
-            {
-              "type": "add_world_var_int",
-              "var": "reef_health",
-              "delta": 8
-            },
-            {
-              "type": "change_npc_stat",
-              "npc": "botanist_mira_chen",
-              "axis": "ingenuity",
-              "delta": 12,
-              "reason": "Resolved '[Status: Mira Chen] Constellation of the Lantern-Rays' with clever engineering",
+              "delta": 20,
+              "reason": "Created permanent quiet-water nursery lanes",
               "propagate_ripples": true
             }
           ]
@@ -18771,9 +19091,9 @@
       },
       "choices": [
         {
-          "id": "npc_orion_broken_forge_harmonic",
-          "label": "Resolve through ecological harmony & patient listening",
-          "outcome_text": "Word ripples warmly across the canopy as '[Status: Orion Kade] The Apprentice Who Left' concludes in living balance.",
+          "id": "orion_reconcile_with_dorn",
+          "label": "Deliver Master Orion's unbroken brass calipers to Director Varek Dorn and invite honest truce",
+          "outcome_text": "Old grief softens in both men's eyes—twenty years after the Caldera schism, master and former apprentice speak again.",
           "effects": [
             {
               "type": "set_quest_state",
@@ -18781,32 +19101,41 @@
               "state": "completed"
             },
             {
-              "type": "add_journal_entry",
-              "entry": "Completed [Status: Orion Kade] The Apprentice Who Left via harmonic stewardship."
-            },
-            {
               "type": "discover_lore",
               "lore_id": "caldera_cascade_myth"
             },
             {
               "type": "add_world_var_int",
+              "var": "syndicate_pressure",
+              "delta": -12
+            },
+            {
+              "type": "add_world_var_int",
               "var": "coalition_unity",
-              "delta": 8
+              "delta": 14
             },
             {
               "type": "change_npc_stat",
               "npc": "master_orion_kade",
-              "axis": "harmony",
-              "delta": 12,
-              "reason": "Resolved '[Status: Orion Kade] The Apprentice Who Left' with ecological care",
+              "axis": "warmth",
+              "delta": 22,
+              "reason": "Healed the twenty-year rift with Varek Dorn",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "director_varek_dorn",
+              "axis": "warmth",
+              "delta": 18,
+              "reason": "Accepted Orion's olive branch",
               "propagate_ripples": true
             }
           ]
         },
         {
-          "id": "npc_orion_broken_forge_ingenuity",
-          "label": "Resolve through bio-silicon ingenuity & bold craft",
-          "outcome_text": "Artificers and navigators marvel at your inventive solution to '[Status: Orion Kade] The Apprentice Who Left'.",
+          "id": "orion_rekindle_solar_foundry",
+          "label": "Reforge the broken foundry hearth into a clean mirror-concentrator solar forge with Lin Maris",
+          "outcome_text": "Zero smoke, pure focused sunbeams—the forge roars to life smelting recycled titanium for civic craft.",
           "effects": [
             {
               "type": "set_quest_state",
@@ -18814,24 +19143,28 @@
               "state": "completed"
             },
             {
-              "type": "add_journal_entry",
-              "entry": "Completed [Status: Orion Kade] The Apprentice Who Left via bio-silicon ingenuity."
-            },
-            {
               "type": "discover_lore",
               "lore_id": "caldera_cascade_myth"
             },
             {
               "type": "add_world_var_int",
-              "var": "coalition_unity",
-              "delta": 8
+              "var": "salvage_power",
+              "delta": 14
             },
             {
               "type": "change_npc_stat",
               "npc": "master_orion_kade",
               "axis": "ingenuity",
-              "delta": 12,
-              "reason": "Resolved '[Status: Orion Kade] The Apprentice Who Left' with clever engineering",
+              "delta": 20,
+              "reason": "Rebuilt the Foundry on clean concentrated sunlight",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "artificer_lin",
+              "axis": "trust",
+              "delta": 16,
+              "reason": "Stood beside Orion as co-architect",
               "propagate_ripples": true
             }
           ]
@@ -18892,18 +19225,14 @@
       },
       "choices": [
         {
-          "id": "npc_kora_glass_express_harmonic",
-          "label": "Resolve through ecological harmony & patient listening",
-          "outcome_text": "Word ripples warmly across the canopy as '[Status: Kora Bellamy] Midnight Nets of Meridian' concludes in living balance.",
+          "id": "kora_free_tangled_express_nets",
+          "label": "Free the ghost-nets snagged along the Glass Express submerged cars and rescue trapped reef-octopi",
+          "outcome_text": "Diver Kora flashes a triumphant thumbs-up through her faceplate as the shimmering glass train glides clear!",
           "effects": [
             {
               "type": "set_quest_state",
               "quest": "npc_kora_glass_express",
               "state": "completed"
-            },
-            {
-              "type": "add_journal_entry",
-              "entry": "Completed [Status: Kora Bellamy] Midnight Nets of Meridian via harmonic stewardship."
             },
             {
               "type": "discover_lore",
@@ -18912,27 +19241,35 @@
             {
               "type": "add_world_var_int",
               "var": "reef_health",
-              "delta": 8
+              "delta": 10
             },
             {
               "type": "add_world_var_int",
               "var": "syndicate_pressure",
-              "delta": -10
+              "delta": -8
             },
             {
               "type": "change_npc_stat",
               "npc": "diver_kora",
-              "axis": "harmony",
-              "delta": 12,
-              "reason": "Resolved '[Status: Kora Bellamy] Midnight Nets of Meridian' with ecological care",
+              "axis": "trust",
+              "delta": 22,
+              "reason": "Cleared every ghost-net from the Meridian Transit Spine",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "chemist_lyra_kestrel",
+              "axis": "warmth",
+              "delta": 16,
+              "reason": "Reunited safely with Kora after the midnight dive",
               "propagate_ripples": true
             }
           ]
         },
         {
-          "id": "npc_kora_glass_express_ingenuity",
-          "label": "Resolve through bio-silicon ingenuity & bold craft",
-          "outcome_text": "Artificers and navigators marvel at your inventive solution to '[Status: Kora Bellamy] Midnight Nets of Meridian'.",
+          "id": "kora_trace_illegal_dredge_tags",
+          "label": "Catalog the serial numbers on the dumped netting so Lyra Kestrel can halt illegal Caldera trawling",
+          "outcome_text": "With airtight proof in hand, Caldera harbor wardens impound the rogue trawler barges permanently.",
           "effects": [
             {
               "type": "set_quest_state",
@@ -18940,29 +19277,28 @@
               "state": "completed"
             },
             {
-              "type": "add_journal_entry",
-              "entry": "Completed [Status: Kora Bellamy] Midnight Nets of Meridian via bio-silicon ingenuity."
-            },
-            {
               "type": "discover_lore",
               "lore_id": "syndicate_manifest_409"
             },
             {
               "type": "add_world_var_int",
-              "var": "reef_health",
-              "delta": 8
-            },
-            {
-              "type": "add_world_var_int",
               "var": "syndicate_pressure",
-              "delta": -10
+              "delta": -14
             },
             {
               "type": "change_npc_stat",
               "npc": "diver_kora",
               "axis": "ingenuity",
-              "delta": 12,
-              "reason": "Resolved '[Status: Kora Bellamy] Midnight Nets of Meridian' with clever engineering",
+              "delta": 18,
+              "reason": "Traced illegal trawl netting back to its source",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "rigger_joss",
+              "axis": "trust",
+              "delta": 14,
+              "reason": "Protected the submerged maglev rail corridor",
               "propagate_ripples": true
             }
           ]
@@ -19116,9 +19452,9 @@
       },
       "choices": [
         {
-          "id": "npc_ren_seven_thermals_harmonic",
-          "label": "Resolve through ecological harmony & patient listening",
-          "outcome_text": "Word ripples warmly across the canopy as '[Status: Ren Solano] Ring-Run of the Seven Thermals' concludes in living balance.",
+          "id": "ren_complete_seven_thermal_loop",
+          "label": "Fly wingtip-to-wingtip with Ren Solano through all seven sunlit thermals without touching ground",
+          "outcome_text": "Ren whoops across the clouds as you nail the final barrel-roll onto Heron's Crown—a legend among Wind-Weavers!",
           "effects": [
             {
               "type": "set_quest_state",
@@ -19126,32 +19462,40 @@
               "state": "completed"
             },
             {
-              "type": "add_journal_entry",
-              "entry": "Completed [Status: Ren Solano] Ring-Run of the Seven Thermals via harmonic stewardship."
-            },
-            {
               "type": "discover_lore",
               "lore_id": "sky_weave_migration_map"
             },
             {
+              "type": "give_item",
+              "item": "thermal_glider_harness"
+            },
+            {
               "type": "add_world_var_int",
-              "var": "salvage_power",
+              "var": "coalition_unity",
               "delta": 8
             },
             {
               "type": "change_npc_stat",
               "npc": "glider_ace_ren",
-              "axis": "harmony",
-              "delta": 12,
-              "reason": "Resolved '[Status: Ren Solano] Ring-Run of the Seven Thermals' with ecological care",
+              "axis": "warmth",
+              "delta": 24,
+              "reason": "Conquered the Ring-Run of the Seven Thermals wingtip-to-wingtip",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "cartographer_elara",
+              "axis": "trust",
+              "delta": 14,
+              "reason": "Logged pristine high-altitude thermal updraft charts",
               "propagate_ripples": true
             }
           ]
         },
         {
-          "id": "npc_ren_seven_thermals_ingenuity",
-          "label": "Resolve through bio-silicon ingenuity & bold craft",
-          "outcome_text": "Artificers and navigators marvel at your inventive solution to '[Status: Ren Solano] Ring-Run of the Seven Thermals'.",
+          "id": "ren_chart_emergency_glide_lanes",
+          "label": "Mark safe emergency landing decks along the seven thermals for rookie couriers",
+          "outcome_text": "Ren grins warmly: 'Speed's thrilling, friend—but bringing every young flyer home safe is true mastery.'",
           "effects": [
             {
               "type": "set_quest_state",
@@ -19159,24 +19503,28 @@
               "state": "completed"
             },
             {
-              "type": "add_journal_entry",
-              "entry": "Completed [Status: Ren Solano] Ring-Run of the Seven Thermals via bio-silicon ingenuity."
-            },
-            {
               "type": "discover_lore",
               "lore_id": "sky_weave_migration_map"
             },
             {
               "type": "add_world_var_int",
-              "var": "salvage_power",
-              "delta": 8
+              "var": "coalition_unity",
+              "delta": 12
             },
             {
               "type": "change_npc_stat",
               "npc": "glider_ace_ren",
-              "axis": "ingenuity",
-              "delta": 12,
-              "reason": "Resolved '[Status: Ren Solano] Ring-Run of the Seven Thermals' with clever engineering",
+              "axis": "harmony",
+              "delta": 20,
+              "reason": "Built safe sky-lanes for every new Wind-Weaver courier",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "cartographer_elara",
+              "axis": "warmth",
+              "delta": 16,
+              "reason": "Published public emergency thermal charts",
               "propagate_ripples": true
             }
           ]
@@ -19231,18 +19579,14 @@
       },
       "choices": [
         {
-          "id": "npc_elara_starlight_signal_harmonic",
-          "label": "Resolve through ecological harmony & patient listening",
-          "outcome_text": "Word ripples warmly across the canopy as '[Status: Elara Osei] Voice of the Twelfth Star' concludes in living balance.",
+          "id": "elara_align_echo_twelve_beacon",
+          "label": "Align the Stratosphere Observatory mirrors to establish a live optical downlink with orbital AI Echo-Twelve",
+          "outcome_text": "A violet-gold starbeam answers from low Earth orbit! Echo-Twelve transmits coordinates of eleven living sister canopies across Earth!",
           "effects": [
             {
               "type": "set_quest_state",
               "quest": "npc_elara_starlight_signal",
               "state": "completed"
-            },
-            {
-              "type": "add_journal_entry",
-              "entry": "Completed [Status: Elara Osei] Voice of the Twelfth Star via harmonic stewardship."
             },
             {
               "type": "discover_lore",
@@ -19251,47 +19595,69 @@
             {
               "type": "add_world_var_int",
               "var": "archive_awakening_level",
-              "delta": 8
-            },
-            {
-              "type": "change_npc_stat",
-              "npc": "cartographer_elara",
-              "axis": "harmony",
-              "delta": 12,
-              "reason": "Resolved '[Status: Elara Osei] Voice of the Twelfth Star' with ecological care",
-              "propagate_ripples": true
-            }
-          ]
-        },
-        {
-          "id": "npc_elara_starlight_signal_ingenuity",
-          "label": "Resolve through bio-silicon ingenuity & bold craft",
-          "outcome_text": "Artificers and navigators marvel at your inventive solution to '[Status: Elara Osei] Voice of the Twelfth Star'.",
-          "effects": [
-            {
-              "type": "set_quest_state",
-              "quest": "npc_elara_starlight_signal",
-              "state": "completed"
-            },
-            {
-              "type": "add_journal_entry",
-              "entry": "Completed [Status: Elara Osei] Voice of the Twelfth Star via bio-silicon ingenuity."
-            },
-            {
-              "type": "discover_lore",
-              "lore_id": "echo_twelve_orbital_ephemeris"
+              "delta": 16
             },
             {
               "type": "add_world_var_int",
-              "var": "archive_awakening_level",
-              "delta": 8
+              "var": "coalition_unity",
+              "delta": 14
             },
             {
               "type": "change_npc_stat",
               "npc": "cartographer_elara",
               "axis": "ingenuity",
-              "delta": 12,
-              "reason": "Resolved '[Status: Elara Osei] Voice of the Twelfth Star' with clever engineering",
+              "delta": 24,
+              "reason": "Established the historic orbital downlink with Echo-Twelve",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "echo_twelve_orbital",
+              "axis": "trust",
+              "delta": 24,
+              "reason": "Opened peaceful planetary contact after 1,100 years",
+              "propagate_ripples": true
+            }
+          ]
+        },
+        {
+          "id": "elara_relay_planetary_greeting",
+          "label": "Transmit a combined Tide Choir & Wind-Weaver musical greeting up to Echo-Twelve's orbital relay",
+          "outcome_text": "Across the night sky, Echo-Twelve pulses back in warm gold—bouncing your archipelago's chord toward distant oceans!",
+          "effects": [
+            {
+              "type": "set_quest_state",
+              "quest": "npc_elara_starlight_signal",
+              "state": "completed"
+            },
+            {
+              "type": "discover_lore",
+              "lore_id": "echo_twelve_orbital_ephemeris"
+            },
+            {
+              "type": "add_world_var_int",
+              "var": "coalition_unity",
+              "delta": 18
+            },
+            {
+              "type": "add_world_var_int",
+              "var": "archive_awakening_level",
+              "delta": 12
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "cartographer_elara",
+              "axis": "warmth",
+              "delta": 22,
+              "reason": "Sent humanity's hopeful song back to the stars",
+              "propagate_ripples": true
+            },
+            {
+              "type": "change_npc_stat",
+              "npc": "echo_twelve_orbital",
+              "axis": "harmony",
+              "delta": 24,
+              "reason": "Relayed the Pelagic Crown's chorus across the planet",
               "propagate_ripples": true
             }
           ]

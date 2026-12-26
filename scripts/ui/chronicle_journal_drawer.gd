@@ -19,18 +19,22 @@ static func populate_journal_tabs(
 	director: ReactiveWorldDirector,
 	cartridge: Dictionary,
 	revealed_twists: Array = [],
-	reveal_ripple_weights: bool = false
+	reveal_ripple_weights: bool = false,
+	trials_mgr: SolarpunkTrialsAndMilestones = null,
+	on_start_trial: Callable = Callable()
 ) -> NpcRelationGraphView:
-	# Tab Selector Strip
+	# Responsive horizontally scrollable Tab Selector Strip
 	var tabs := HBoxContainer.new()
 	tabs.add_theme_constant_override(&"separation", 6)
 	container.add_child(tabs)
 
+	var ms_count := trials_mgr.get_unlocked_milestone_count() if trials_mgr != null else 0
 	for tab_def in [
 		{"id": "quests", "label": "Quests (%d)" % quests_state.size()},
-		{"id": "lore", "label": "Lore Board (%d)" % discovered_lore.size()},
-		{"id": "roster", "label": "42-NPC Roster"},
-		{"id": "relations", "label": "Relations Web"},
+		{"id": "lore", "label": "Lore (%d)" % discovered_lore.size()},
+		{"id": "roster", "label": "42 NPCs"},
+		{"id": "relations", "label": "Relations"},
+		{"id": "trials", "label": "Trials (%d/12)" % ms_count},
 	]:
 		var btn := Button.new()
 		var tid := str(tab_def["id"])
@@ -55,9 +59,68 @@ static func populate_journal_tabs(
 			container.add_child(graph)
 			graph.configure_graph(cartridge, live_npc_stats, revealed_twists, director, reveal_ripple_weights)
 			return graph
+		"trials":
+			_build_trials_and_milestones_tab(container, trials_mgr, on_start_trial)
+			return null
 		_:
 			_build_quests_tab(container, quests_state, live_world_vars, cartridge)
 			return null
+
+
+static func _build_trials_and_milestones_tab(
+	container: VBoxContainer,
+	trials_mgr: SolarpunkTrialsAndMilestones,
+	on_start_trial: Callable
+) -> void:
+	var hdr := Label.new()
+	hdr.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hdr.text = "Solarpunk Field Trials & Persistent Chronicle Milestones (Preserved across New Voyage+)"
+	container.add_child(hdr)
+
+	var btn_row := HBoxContainer.new()
+	btn_row.add_theme_constant_override(&"separation", 8)
+	container.add_child(btn_row)
+
+	var sky_btn := Button.new()
+	sky_btn.text = "Start Sky-Ring Glide Trial (5 Rings)"
+	sky_btn.pressed.connect(func():
+		if on_start_trial.is_valid():
+			on_start_trial.call("sky_ring_glide")
+	)
+	btn_row.add_child(sky_btn)
+
+	var dive_btn := Button.new()
+	dive_btn.text = "Start Deep-Dive Optical Salvage (4 Prisms)"
+	dive_btn.pressed.connect(func():
+		if on_start_trial.is_valid():
+			on_start_trial.call("dive_optical_salvage")
+	)
+	btn_row.add_child(dive_btn)
+
+	if trials_mgr == null:
+		return
+
+	if not trials_mgr.active_trial_id.is_empty():
+		var active_lbl := Label.new()
+		active_lbl.text = "Active Trial: %s (%d / %d checkpoints | %.1fs)" % [
+			trials_mgr.active_trial_id, trials_mgr.trial_progress, trials_mgr.trial_target, trials_mgr.trial_elapsed_sec
+		]
+		container.add_child(active_lbl)
+
+	var ms_hdr := Label.new()
+	ms_hdr.text = "\nChronicle Milestones (%d / %d Unlocked):" % [
+		trials_mgr.get_unlocked_milestone_count(),
+		SolarpunkTrialsAndMilestones.MILESTONE_CATALOG.size(),
+	]
+	container.add_child(ms_hdr)
+
+	for m in SolarpunkTrialsAndMilestones.MILESTONE_CATALOG:
+		var mid := str(m["id"])
+		var done := trials_mgr.has_milestone(mid)
+		var ml := Label.new()
+		ml.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		ml.text = "%s %s — %s" % ["[UNLOCKED]" if done else "[LOCKED]", str(m["title"]), str(m["desc"])]
+		container.add_child(ml)
 
 
 static func _build_quests_tab(container: VBoxContainer, quests_state: Dictionary, live_world_vars: Dictionary, cartridge: Dictionary) -> void:

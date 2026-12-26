@@ -456,10 +456,67 @@ func _run() -> void:
 					str(spliced), xp_before_splice, prog.total_xp if prog != null else 0
 				])
 
+		# 27. Verify Responsive Mobile HUD (Scrollable Action & Tool Bars)
+		if hud_ctrl == null or not hud_ctrl.has_responsive_mobile_hud():
+			failures.append("Expected CanopyHUDController responsive scrollable mobile action & tool bars")
+
+		# 28. Verify Bespoke Faction & NPC Status Quest Choices Compiled into world.json (All 18 Faction + 8 Iconic NPC Quests)
+		var st_by_id: Dictionary = {}
+		for st_rec in runtime.cartridge_preview.get("storylets", []):
+			if typeof(st_rec) == TYPE_DICTIONARY and st_rec.has("id"):
+				st_by_id[str(st_rec["id"])] = st_rec
+		var bespoke_check_ids := {
+			"fac_rk_03_new_charter": "rk03_charter_living_symbiosis",
+			"fac_sg_03_aegis_refit": "sg03_forge_abyssal_hull_open",
+			"fac_ww_03_sky_convoy_alliance": "ww03_unite_sky_and_sea_flotilla",
+			"fac_tc_03_basin_chorus": "tc03_conduct_six_faction_chorus",
+			"fac_hs_03_reformed_citadel": "hs03_sign_crystalline_truce",
+			"fac_da_03_stewardship_protocol": "da03_co_stewardship_handover",
+			"npc_elara_starlight_signal": "elara_align_echo_twelve_beacon",
+			"npc_sable_quiet_roots": "sable_walk_atrium_together",
+		}
+		for qid_chk in bespoke_check_ids.keys():
+			var expected_cid := str(bespoke_check_ids[qid_chk])
+			var found_cid := false
+			var rec: Dictionary = st_by_id.get(qid_chk, {})
+			for ch in rec.get("choices", []):
+				if typeof(ch) == TYPE_DICTIONARY and str(ch.get("id", "")) == expected_cid:
+					found_cid = true
+			if not found_cid:
+				failures.append("Missing bespoke faction/NPC choice '%s' on storylet '%s'" % [expected_cid, qid_chk])
+
+		# 29. Verify Playable Sky-Ring Glide Trial & Deep-Dive Optical Salvage Sweep + XP Awards
+		var trials_node: SolarpunkTrialsAndMilestones = inst.get_node_or_null("SolarpunkTrialsAndMilestones") as SolarpunkTrialsAndMilestones
+		if trials_node == null:
+			failures.append("SolarpunkTrialsAndMilestones missing from GameMain")
+		else:
+			var xp_pre_sky := prog.total_xp if prog != null else 0
+			inst.call(&"_on_start_trial_requested", "sky_ring_glide")
+			for _r in range(5):
+				trials_node.record_trial_checkpoint()
+			if not trials_node.has_milestone("ms_sky_ring_ace") or (prog != null and prog.total_xp <= xp_pre_sky):
+				failures.append("Sky-Ring Glide Trial failed to unlock ms_sky_ring_ace or award XP")
+
+			var xp_pre_dive := prog.total_xp if prog != null else 0
+			inst.call(&"_on_start_trial_requested", "dive_optical_salvage")
+			for _p in range(4):
+				trials_node.record_trial_checkpoint()
+			if not trials_node.has_milestone("ms_abyssal_archivist") or (prog != null and prog.total_xp <= xp_pre_dive):
+				failures.append("Deep-Dive Optical Salvage Trial failed to unlock ms_abyssal_archivist or award XP")
+
+			# 30. Verify Chronicle Milestones Persist Across Disk Reload & New Voyage+ + Render in Journal Trials Tab
+			inst.call(&"_on_new_voyage_plus_requested")
+			inst.call(&"_on_hud_journal_requested", "trials")
+			hud_ctrl.close_drawer()
+			trials_node.unlocked_milestones.clear()
+			trials_node.load_milestones()
+			if not trials_node.has_milestone("ms_sky_ring_ace") or not trials_node.has_milestone("ms_new_voyage_plus") or not trials_node.has_milestone("ms_harmonic_virtuoso"):
+				failures.append("Milestones failed to persist across disk reload & New Voyage+: %s" % str(trials_node.unlocked_milestones.keys()))
+
 		inst.queue_free()
 
 	if failures.is_empty():
-		print("[Canopy of Salt & Glass | Godot 4.7.2 + LIVE RUST] ALL 26 RELEASE-GRADE TESTS PASSED!")
+		print("[Canopy of Salt & Glass | Godot 4.7.2 + LIVE RUST] ALL 30 RELEASE-GRADE TESTS PASSED!")
 		quit(0)
 	else:
 		for f in failures:

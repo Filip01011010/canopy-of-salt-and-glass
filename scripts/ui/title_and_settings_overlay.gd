@@ -24,7 +24,7 @@ var active_quality: String = "HIGH"
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_build_modal()
 	_build_onboarding_banner()
@@ -33,7 +33,7 @@ func _ready() -> void:
 func _build_modal() -> void:
 	_backdrop = ColorRect.new()
 	_backdrop.name = "TitleBackdrop"
-	_backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_backdrop.color = Color(0.03, 0.14, 0.20, 0.78)
 	_backdrop.visible = false
 	add_child(_backdrop)

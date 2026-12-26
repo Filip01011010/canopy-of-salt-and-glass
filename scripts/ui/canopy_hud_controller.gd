@@ -30,6 +30,8 @@ signal pause_menu_requested()
 signal jump_or_glide_pressed()
 signal joystick_moved(vec: Vector2)
 
+var _action_scroll: ScrollContainer
+var _tool_scroll: ScrollContainer
 var _action_bar: HBoxContainer
 var _tool_bar: HBoxContainer
 var _events_button: Button
@@ -49,7 +51,7 @@ var last_relation_graph: NpcRelationGraphView = null
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_build_quick_action_bar()
 	_build_tool_action_bar()
@@ -68,19 +70,26 @@ func _process(delta: float) -> void:
 
 func _apply_mobile_safe_area() -> void:
 	var safe := DisplayServer.get_display_safe_area()
-	if safe.position.x > 0 and _action_bar != null:
-		_action_bar.offset_left = maxf(16.0, float(safe.position.x) + 8.0)
+	if safe.position.x > 0:
+		if _action_scroll != null:
+			_action_scroll.offset_left = maxf(16.0, float(safe.position.x) + 8.0)
+		if _tool_scroll != null:
+			_tool_scroll.offset_left = maxf(16.0, float(safe.position.x) + 8.0)
+
+
+func has_responsive_mobile_hud() -> bool:
+	return _action_scroll != null and _tool_scroll != null and _action_bar != null and _tool_bar != null
 
 
 func _build_toast_banner() -> void:
 	_toast_panel = PanelContainer.new()
 	_toast_panel.name = "ReactiveToastBanner"
-	_toast_panel.anchor_left = 0.25
-	_toast_panel.anchor_right = 0.75
+	_toast_panel.anchor_left = 0.16
+	_toast_panel.anchor_right = 0.84
 	_toast_panel.anchor_top = 0.0
 	_toast_panel.anchor_bottom = 0.0
 	_toast_panel.offset_top = 56.0
-	_toast_panel.offset_bottom = 96.0
+	_toast_panel.offset_bottom = 98.0
 	_toast_panel.visible = false
 	add_child(_toast_panel)
 
@@ -99,19 +108,26 @@ func show_toast(message: String, duration_sec: float = 3.5) -> void:
 
 
 func _build_tool_action_bar() -> void:
+	_tool_scroll = ScrollContainer.new()
+	_tool_scroll.name = "EquippedToolScroll"
+	_tool_scroll.anchor_left = 0.0
+	_tool_scroll.anchor_right = 1.0
+	_tool_scroll.anchor_top = 1.0
+	_tool_scroll.anchor_bottom = 1.0
+	_tool_scroll.offset_left = 180.0
+	_tool_scroll.offset_top = -164.0
+	_tool_scroll.offset_right = -16.0
+	_tool_scroll.offset_bottom = -118.0
+	_tool_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_tool_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	add_child(_tool_scroll)
+
 	_tool_bar = HBoxContainer.new()
 	_tool_bar.name = "EquippedToolActionBar"
-	_tool_bar.anchor_left = 1.0
-	_tool_bar.anchor_right = 1.0
-	_tool_bar.anchor_top = 1.0
-	_tool_bar.anchor_bottom = 1.0
-	_tool_bar.offset_left = -740.0
-	_tool_bar.offset_top = -160.0
-	_tool_bar.offset_right = -16.0
-	_tool_bar.offset_bottom = -120.0
+	_tool_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_tool_bar.alignment = BoxContainer.ALIGNMENT_END
 	_tool_bar.add_theme_constant_override(&"separation", 6)
-	add_child(_tool_bar)
+	_tool_scroll.add_child(_tool_bar)
 
 
 func update_tool_action_strip(actions: Array[Dictionary]) -> void:
@@ -120,17 +136,20 @@ func update_tool_action_strip(actions: Array[Dictionary]) -> void:
 	for c in _tool_bar.get_children():
 		c.queue_free()
 	var tune_btn := Button.new()
+	tune_btn.custom_minimum_size = Vector2(0, 38)
 	tune_btn.text = "Tune Chime"
 	tune_btn.pressed.connect(func(): minigame_requested.emit("acoustic"))
 	_tool_bar.add_child(tune_btn)
 
 	var splice_btn := Button.new()
+	splice_btn.custom_minimum_size = Vector2(0, 38)
 	splice_btn.text = "Splice Coral"
 	splice_btn.pressed.connect(func(): minigame_requested.emit("coral"))
 	_tool_bar.add_child(splice_btn)
 
 	for act in actions:
 		var btn := Button.new()
+		btn.custom_minimum_size = Vector2(0, 38)
 		btn.text = str(act.get("label", "Use Tool"))
 		var verb := str(act.get("verb", ""))
 		var iid := str(act.get("item_id", ""))
@@ -145,70 +164,88 @@ func update_skills_badge(level: int, available_pts: int) -> void:
 
 
 func _build_quick_action_bar() -> void:
+	_action_scroll = ScrollContainer.new()
+	_action_scroll.name = "CanopyActionScroll"
+	_action_scroll.anchor_top = 1.0
+	_action_scroll.anchor_bottom = 1.0
+	_action_scroll.anchor_left = 0.0
+	_action_scroll.anchor_right = 1.0
+	_action_scroll.offset_left = 16.0
+	_action_scroll.offset_top = -114.0
+	_action_scroll.offset_right = -16.0
+	_action_scroll.offset_bottom = -64.0
+	_action_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_action_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	add_child(_action_scroll)
+
 	_action_bar = HBoxContainer.new()
 	_action_bar.name = "CanopyActionBar"
-	_action_bar.anchor_top = 1.0
-	_action_bar.anchor_bottom = 1.0
-	_action_bar.anchor_left = 0.0
-	_action_bar.anchor_right = 1.0
-	_action_bar.offset_left = 16.0
-	_action_bar.offset_top = -112.0
-	_action_bar.offset_right = -16.0
-	_action_bar.offset_bottom = -68.0
-	_action_bar.add_theme_constant_override(&"separation", 8)
-	add_child(_action_bar)
+	_action_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_action_bar.add_theme_constant_override(&"separation", 6)
+	_action_scroll.add_child(_action_bar)
 
 	var btn_menu := Button.new()
+	btn_menu.custom_minimum_size = Vector2(0, 42)
 	btn_menu.text = "Menu"
 	btn_menu.pressed.connect(func(): pause_menu_requested.emit())
 	_action_bar.add_child(btn_menu)
 
 	var btn_map := Button.new()
+	btn_map.custom_minimum_size = Vector2(0, 42)
 	btn_map.text = "Map"
 	btn_map.pressed.connect(func(): map_requested.emit())
 	_action_bar.add_child(btn_map)
 
 	var btn_travel := Button.new()
+	btn_travel.custom_minimum_size = Vector2(0, 42)
 	btn_travel.text = "Transit"
 	btn_travel.pressed.connect(func(): location_travel_requested.emit("__OPEN_DRAWER__", {}))
 	_action_bar.add_child(btn_travel)
 
 	_events_button = Button.new()
+	_events_button.custom_minimum_size = Vector2(0, 42)
 	_events_button.text = "Stories"
 	_events_button.pressed.connect(func(): storylet_choice_selected.emit("__OPEN_DRAWER__", ""))
 	_action_bar.add_child(_events_button)
 
 	var btn_journal := Button.new()
+	btn_journal.custom_minimum_size = Vector2(0, 42)
 	btn_journal.text = "Chronicle"
 	btn_journal.pressed.connect(func(): journal_requested.emit("quests"))
 	_action_bar.add_child(btn_journal)
 
 	_skills_button = Button.new()
+	_skills_button.custom_minimum_size = Vector2(0, 42)
 	_skills_button.text = "Skills Lv.1 (+1)"
 	_skills_button.pressed.connect(func(): skills_drawer_requested.emit())
 	_action_bar.add_child(_skills_button)
 
 	var btn_summit := Button.new()
+	btn_summit.custom_minimum_size = Vector2(0, 42)
 	btn_summit.text = "Summit"
 	btn_summit.pressed.connect(func(): summit_epilogue_requested.emit())
 	_action_bar.add_child(btn_summit)
 
 	var btn_codex := Button.new()
+	btn_codex.custom_minimum_size = Vector2(0, 42)
 	btn_codex.text = "NPCs"
 	btn_codex.pressed.connect(func(): dialogue_requested.emit("__OPEN_CODEX__", ""))
 	_action_bar.add_child(btn_codex)
 
 	var btn_craft := Button.new()
+	btn_craft.custom_minimum_size = Vector2(0, 42)
 	btn_craft.text = "Craft"
 	btn_craft.pressed.connect(func(): crafting_requested.emit("__OPEN_DRAWER__"))
 	_action_bar.add_child(btn_craft)
 
 	_skiff_button = Button.new()
+	_skiff_button.custom_minimum_size = Vector2(0, 42)
 	_skiff_button.text = "Skiff"
 	_skiff_button.pressed.connect(func(): skiff_toggle_requested.emit())
 	_action_bar.add_child(_skiff_button)
 
 	_glide_button = Button.new()
+	_glide_button.custom_minimum_size = Vector2(0, 42)
 	_glide_button.text = "Jump / Glide"
 	_glide_button.pressed.connect(func(): jump_or_glide_pressed.emit())
 	_action_bar.add_child(_glide_button)
@@ -677,9 +714,11 @@ func show_journal_drawer(
 	director: ReactiveWorldDirector,
 	cartridge: Dictionary,
 	revealed_twists: Array = [],
-	reveal_ripple_weights: bool = false
+	reveal_ripple_weights: bool = false,
+	trials_mgr: SolarpunkTrialsAndMilestones = null,
+	on_start_trial: Callable = Callable()
 ) -> void:
-	_open_drawer("Pelagic Chronicle — Quests, Lore, Cast & Relations")
+	_open_drawer("Pelagic Chronicle — Quests, Lore, Cast, Relations & Trials")
 	var maybe_graph := ChronicleJournalDrawer.populate_journal_tabs(
 		_drawer_body,
 		active_tab,
@@ -691,7 +730,12 @@ func show_journal_drawer(
 		director,
 		cartridge,
 		revealed_twists,
-		reveal_ripple_weights
+		reveal_ripple_weights,
+		trials_mgr,
+		func(trial_id: String):
+			close_drawer()
+			if on_start_trial.is_valid():
+				on_start_trial.call(trial_id)
 	)
 	if maybe_graph != null:
 		last_relation_graph = maybe_graph
