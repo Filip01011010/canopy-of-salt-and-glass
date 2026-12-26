@@ -46,6 +46,9 @@ var _joystick: TouchJoystickPad
 var _toast_panel: PanelContainer
 var _toast_label: Label
 var _toast_timer: float = 0.0
+var compass_minimap: CanopyCompassMinimap = null
+var _proximity_button: Button = null
+var _active_proximity_target: CanopyInteractable = null
 var last_map_view: ArchipelagoMapView = null
 var last_relation_graph: NpcRelationGraphView = null
 
@@ -56,9 +59,72 @@ func _ready() -> void:
 	_build_quick_action_bar()
 	_build_tool_action_bar()
 	_build_touch_controls()
+	_build_compass_and_proximity_prompt()
 	_build_drawer_panel()
 	_build_toast_banner()
 	_apply_mobile_safe_area()
+
+
+func _build_compass_and_proximity_prompt() -> void:
+	compass_minimap = CanopyCompassMinimap.new()
+	compass_minimap.name = "CanopyCompassMinimap"
+	compass_minimap.anchor_left = 1.0
+	compass_minimap.anchor_right = 1.0
+	compass_minimap.anchor_top = 0.0
+	compass_minimap.anchor_bottom = 0.0
+	compass_minimap.offset_left = -142.0
+	compass_minimap.offset_top = 350.0
+	compass_minimap.offset_right = -18.0
+	compass_minimap.offset_bottom = 474.0
+	compass_minimap.nearest_interactable_changed.connect(_on_nearest_interactable_changed)
+	add_child(compass_minimap)
+
+	_proximity_button = Button.new()
+	_proximity_button.name = "ProximityInteractButton"
+	_proximity_button.anchor_left = 0.5
+	_proximity_button.anchor_right = 0.5
+	_proximity_button.anchor_top = 1.0
+	_proximity_button.anchor_bottom = 1.0
+	_proximity_button.offset_left = -170.0
+	_proximity_button.offset_right = 170.0
+	_proximity_button.offset_top = -214.0
+	_proximity_button.offset_bottom = -170.0
+	_proximity_button.visible = false
+	_proximity_button.pressed.connect(trigger_proximity_interact)
+	add_child(_proximity_button)
+
+
+func bind_compass_player(player_ctrl: CanopyPlayerController) -> void:
+	if compass_minimap != null:
+		compass_minimap.bind_player(player_ctrl)
+
+
+func _on_nearest_interactable_changed(item: CanopyInteractable) -> void:
+	_active_proximity_target = item
+	if _proximity_button == null:
+		return
+	if item != null and is_instance_valid(item):
+		_proximity_button.text = "[Tap / E] %s" % item.display_name
+		_proximity_button.visible = true
+	else:
+		_proximity_button.visible = false
+
+
+func trigger_proximity_interact() -> bool:
+	if _active_proximity_target != null and is_instance_valid(_active_proximity_target):
+		_active_proximity_target.on_player_interact()
+		return true
+	return false
+
+
+func is_proximity_prompt_visible() -> bool:
+	return _proximity_button != null and _proximity_button.visible
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
+		if trigger_proximity_interact():
+			get_viewport().set_input_as_handled()
 
 
 func _process(delta: float) -> void:

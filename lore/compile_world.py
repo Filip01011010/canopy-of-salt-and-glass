@@ -32,6 +32,7 @@ from main_story_branches import (
     MAIN_QUEST_BESPOKE_CHOICES,
 )
 from faction_and_npc_branches import FACTION_AND_NPC_BESPOKE_CHOICES
+from side_and_status_branches import SIDE_AND_STATUS_BESPOKE_CHOICES
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DB_DIR = REPO_ROOT / "lore" / "db"
@@ -1031,6 +1032,7 @@ def compile_world() -> dict[str, Any]:
         bespoke_choices = (
             MAIN_QUEST_BESPOKE_CHOICES.get(qid)
             or FACTION_AND_NPC_BESPOKE_CHOICES.get(qid)
+            or SIDE_AND_STATUS_BESPOKE_CHOICES.get(qid)
         )
         choices_payload = (
             bespoke_choices

@@ -120,6 +120,7 @@ func update_onboarding_progress(talked_sable: bool, read_buoy: bool, visited_spi
 
 
 func show_title_menu(save_mgr: SaveSlotManager, is_pause: bool = false) -> void:
+	move_to_front()
 	_clear_body()
 	_backdrop.visible = true
 	if _onboarding_panel != null:
@@ -273,6 +274,8 @@ func show_title_menu(save_mgr: SaveSlotManager, is_pause: bool = false) -> void:
 
 func close_menu() -> void:
 	_backdrop.visible = false
+	if get_parent() != null:
+		get_parent().move_child(self, 0)
 	if not _onboarding_dismissed and _onboarding_panel != null and not _onboarding_lbl.text.is_empty():
 		_onboarding_panel.visible = true
 

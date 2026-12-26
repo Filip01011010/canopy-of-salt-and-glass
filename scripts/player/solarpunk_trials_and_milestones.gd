@@ -152,6 +152,7 @@ func start_sky_ring_trial(origin: Vector3) -> void:
 		mi.material_override = mat
 		mi.position = origin + offsets[i]
 		mi.rotation_degrees = Vector3(90.0, float(i) * 28.0, 0.0)
+		mi.add_to_group(&"trial_checkpoints")
 		_trial_root.add_child(mi)
 		_trial_nodes.append(mi)
 
@@ -191,6 +192,7 @@ func start_dive_salvage_trial(origin: Vector3) -> void:
 		mi.mesh = prism
 		mi.material_override = mat
 		mi.position = origin + offsets[i]
+		mi.add_to_group(&"trial_checkpoints")
 		_trial_root.add_child(mi)
 		_trial_nodes.append(mi)
 

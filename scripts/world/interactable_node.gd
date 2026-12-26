@@ -64,6 +64,7 @@ func attach_character_rig(faction_id: String, seed_offset: float = 0.0) -> void:
 
 func _ready() -> void:
 	_base_y = position.y
+	add_to_group(&"canopy_interactables")
 
 
 func _process(delta: float) -> void:

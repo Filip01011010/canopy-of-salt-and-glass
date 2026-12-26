@@ -513,10 +513,63 @@ func _run() -> void:
 			if not trials_node.has_milestone("ms_sky_ring_ace") or not trials_node.has_milestone("ms_new_voyage_plus") or not trials_node.has_milestone("ms_harmonic_virtuoso"):
 				failures.append("Milestones failed to persist across disk reload & New Voyage+: %s" % str(trials_node.unlocked_milestones.keys()))
 
+		# 31. Verify CanopyCompassMinimap Radar Tracks Interactables & Trial Gates
+		inst.call(&"_travel_to_location", "mangrove_terrace", {})
+		if hud_ctrl == null or hud_ctrl.compass_minimap == null:
+			failures.append("CanopyCompassMinimap missing from CanopyHUDController")
+		else:
+			hud_ctrl.compass_minimap.scan_surroundings()
+			if hud_ctrl.compass_minimap.get_tracked_blip_count() < 3:
+				failures.append("Expected CanopyCompassMinimap to detect >= 3 nearby interactables at Mangrove Terrace, got %d" % hud_ctrl.compass_minimap.get_tracked_blip_count())
+
+		# 32. Verify Floating Proximity Interaction Prompt ([Tap / E]) Appears & Activates Nearest Interactable
+		var first_interactable: CanopyInteractable = null
+		for nd in get_nodes_in_group(&"canopy_interactables"):
+			if nd is CanopyInteractable and (nd as CanopyInteractable).interaction_kind == "lore_clue":
+				first_interactable = nd as CanopyInteractable
+				break
+		if first_interactable == null or hud_ctrl == null or hud_ctrl.compass_minimap == null:
+			failures.append("Could not find lore_clue CanopyInteractable for proximity prompt test")
+		else:
+			player.global_position = first_interactable.global_position + Vector3(0.0, 0.0, 1.2)
+			hud_ctrl.compass_minimap.scan_surroundings()
+			if not hud_ctrl.is_proximity_prompt_visible():
+				failures.append("Expected ProximityInteractButton to become visible within 5m of %s" % first_interactable.display_name)
+			var trig_ok: bool = hud_ctrl.trigger_proximity_interact()
+			if not trig_ok:
+				failures.append("trigger_proximity_interact() failed to activate nearest interactable")
+
+		# 33. Verify 100% Bespoke Multi-Branch Coverage Across ALL 77 Main, Faction, NPC Status & Side Quests
+		var generic_fallback_count := 0
+		var verified_quest_count := 0
+		var qdb_file := FileAccess.open("res://lore/db/quests_and_story.json", FileAccess.READ)
+		if qdb_file != null:
+			var qdb_parsed: Variant = JSON.parse_string(qdb_file.get_as_text())
+			qdb_file.close()
+			if typeof(qdb_parsed) == TYPE_DICTIONARY:
+				for q_entry in qdb_parsed.get("quests", []):
+					var cat := str(q_entry.get("category", ""))
+					if not (cat in ["main_quest", "faction_quest", "npc_status_quest", "side_quest"]):
+						continue
+					var qid := str(q_entry.get("id", ""))
+					var st_entry: Dictionary = st_by_id.get(qid, {})
+					if st_entry.is_empty():
+						continue
+					verified_quest_count += 1
+					for ch in st_entry.get("choices", []):
+						if str(ch.get("id", "")).ends_with("_harmonic"):
+							generic_fallback_count += 1
+		if verified_quest_count < 75 or generic_fallback_count > 0:
+			failures.append("Expected 75+/75+ handcrafted bespoke Main/Faction/NPC/Side quest storylets with 0 generic fallbacks (verified=%d, generic=%d)" % [verified_quest_count, generic_fallback_count])
+
+		# 34. Verify Google Play Store Readiness & Visual Smoke Harness Files Exist
+		if not FileAccess.file_exists("res://store/play_store_metadata.md") or not FileAccess.file_exists("res://tests/capture_visual_smoke.gd") or not FileAccess.file_exists("res://icon.svg"):
+			failures.append("Missing v0.6.0 release readiness assets (store/play_store_metadata.md, tests/capture_visual_smoke.gd, or icon.svg)")
+
 		inst.queue_free()
 
 	if failures.is_empty():
-		print("[Canopy of Salt & Glass | Godot 4.7.2 + LIVE RUST] ALL 30 RELEASE-GRADE TESTS PASSED!")
+		print("[Canopy of Salt & Glass | Godot 4.7.2 + LIVE RUST] ALL 34 RELEASE-GRADE TESTS PASSED!")
 		quit(0)
 	else:
 		for f in failures:

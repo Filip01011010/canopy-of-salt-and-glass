@@ -144,6 +144,8 @@ func _ready() -> void:
 	canopy_hud.jump_or_glide_pressed.connect(_on_hud_jump_or_glide)
 	canopy_hud.joystick_moved.connect(_on_hud_joystick_moved)
 	$HUD.add_child(canopy_hud)
+	if player_body != null:
+		canopy_hud.bind_compass_player(player_body)
 
 	ending_director = EndingEpilogueDirector.new()
 	ending_director.name = "EndingEpilogueDirector"
